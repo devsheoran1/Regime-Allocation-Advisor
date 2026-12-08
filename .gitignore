@@ -10,3 +10,4 @@ data/nifty/*.json
 data/nareit/*.xls
 data/aqr/*.xlsx
 data/cboe/*.csv
+outputs/cache/

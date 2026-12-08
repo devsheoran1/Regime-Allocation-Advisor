@@ -1,0 +1,12 @@
+{
+ "disclaimer": "Educational, not investment advice.",
+ "decisions_log": "DECISIONS.md D18-D33 (provisional items flagged)",
+ "timing": "Decide on the second-to-last trading day, trade at the month-end close, hold one month.",
+ "costs": "10 bp per unit of turnover; borrowing at cash + 50 bp.",
+ "limitations": [
+  "India macro inputs stale after 2025 (D20): India axes neutral.",
+  "Non-ALFRED macro series are latest vintage.",
+  "Chronos-Bolt pretraining may overlap the sample before Nov 2024 (D23).",
+  "Fund NAV smoothing (VWEHX, MERFX) understates daily risk; weekly data used (D18)."
+ ]
+}

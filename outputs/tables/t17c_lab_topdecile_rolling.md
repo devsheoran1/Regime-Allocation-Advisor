@@ -1,0 +1,13 @@
+|                                      |   % of start years in top decile of 53,130 mixes |   rolling 5y CAGR min % |   rolling 5y CAGR median % |   rolling 10y CAGR min % |   rolling 10y CAGR median % |
+|:-------------------------------------|-------------------------------------------------:|------------------------:|---------------------------:|-------------------------:|----------------------------:|
+| Conservative strategic               |                                             15.8 |                     1.5 |                        4.9 |                      3.4 |                         5.4 |
+| Balanced strategic                   |                                             21.1 |                    -0.1 |                        6.0 |                      4.5 |                         6.6 |
+| Growth strategic                     |                                             47.4 |                    -1.8 |                        7.4 |                      4.3 |                         7.7 |
+| Aggressive strategic                 |                                             52.6 |                    -3.0 |                        8.6 |                      4.3 |                         8.6 |
+| 60/40                                |                                             63.2 |                    -0.3 |                        6.9 |                      5.2 |                         7.5 |
+| 1/N (6 buckets)                      |                                              0.0 |                    -0.3 |                        4.6 |                      2.8 |                         4.5 |
+| All equity                           |                                             63.2 |                    -3.8 |                        9.9 |                      4.6 |                         9.6 |
+| 25/25/25/25 eq-bd-comm-cash          |                                              0.0 |                    -0.9 |                        4.3 |                      1.4 |                         3.5 |
+| Hindsight max Sharpe                 |                                             47.4 |                     1.6 |                        2.8 |                      2.0 |                         2.7 |
+| Hindsight min vol (no cash > 20%)    |                                             42.1 |                     1.7 |                        3.0 |                      2.1 |                         2.9 |
+| Hindsight max CAGR with MaxDD > -20% |                                             47.4 |                     1.7 |                        5.1 |                      4.0 |                         5.7 |
