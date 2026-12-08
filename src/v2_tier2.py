@@ -478,14 +478,13 @@ def _v1_bt():
 
 
 # ====================================================================== H1 confidence intervals (checkpoint 2d)
-def t34e_h1_ci(S, n_boot=2000):
-    """Block-bootstrap 90% CI of Brier(AI GMM) - Brier(human phase) on next-month turbulence, common months (D48h, k)."""
+def h1_dists(S, n_boot=2000):
+    """Yield (region, comparison, months, monthly loss differences d, bootstrap means bd) for t34e (D48h, k)."""
     from . import v2_signals as SG
     from .study import _expanding_hit
     from .v2_study import _boot_idx
     od, dd = S["od"], S["dd"]
     tgt = SG.turbulence_target(S["VU"], dd)
-    rows = []
     for r in ("US", "EU", "IN"):
         y = tgt[r]["turb"]
         ph = S["S1"][r]["phase"].where(S["S1"][r]["phase"].isin(SG.PHASES))
@@ -496,10 +495,16 @@ def t34e_h1_ci(S, n_boot=2000):
         idx = _boot_idx(len(df), n_boot, C.SEED)
         for a, b in [("GMM", "Human"), ("VIX twin", "Human"), ("VIX twin", "GMM")]:
             d = L[a] - L[b]
-            bd = d[idx].mean(1)
-            rows.append({"region": r, "comparison": f"Brier {a} - Brier {b}", "months": len(df), "diff": d.mean(),
-                         "90% CI low": np.percentile(bd, 5), "90% CI high": np.percentile(bd, 95),
-                         "P(diff >= 0)": (bd >= 0).mean()})
+            yield r, f"Brier {a} - Brier {b}", len(df), d, d[idx].mean(1)
+
+
+def t34e_h1_ci(S, n_boot=2000):
+    """Block-bootstrap 90% CI of Brier(AI GMM) - Brier(human phase) on next-month turbulence, common months (D48h, k)."""
+    rows = []
+    for r, cmp, n, d, bd in h1_dists(S, n_boot):
+        rows.append({"region": r, "comparison": cmp, "months": n, "diff": d.mean(),
+                     "90% CI low": np.percentile(bd, 5), "90% CI high": np.percentile(bd, 95),
+                     "P(diff >= 0)": (bd >= 0).mean()})
     note = ("H1 confidence intervals: stationary block bootstrap (mean block 12, 2,000 reps) of the monthly Brier-loss "
             "difference on next-month turbulence, months where all three forecasts exist. Negative = first forecast better.")
     T = pd.DataFrame(rows).set_index(["region", "comparison"])

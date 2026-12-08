@@ -41,7 +41,8 @@ TABLES = {
     "tables_forward": {"t42": "t42_forward_view", "t42b": "t42b_mc_calibration"},
     "tables_evidence": {"t34e": "t34e_h1_bootstrap", "t36": "t36_bootstrap_differences",
                         "t47": "t47_placebo", "t39": "t39_deflated_sharpe", "t35": "t35_headline",
-                        "t31a": "t31a_regime_phase_summary", "t44": "t44_alternatives"},
+                        "t31a": "t31a_regime_phase_summary", "t44": "t44_alternatives",
+                        "t50": "t50_ci_levels", "t50b": "t50b_ci_level_counts"},
 }
 V1_TABLE = CODE / "outputs" / "tables" / "t15a_headline.csv"   # v1 global design, appendix
 
@@ -89,6 +90,10 @@ STRUCT = [
     "real data LR on %", "real data GBM on %", "trials N", "expected max Sharpe of N unskilled trials",
     "Deflated Sharpe probability", "CE fee vs 60/40 (bp/yr)", "CE fee vs 1/N (bp/yr)",
     "CE fee vs RP (bp/yr)", "CE fee vs baseline_v1 (VT: GBM + regimes) (bp/yr)",
+    # t50 / t50b (confidence-level robustness, D58)
+    "hypothesis", "metric", "point", "rows",
+    *[f"{lv} {k}" for lv in ("90%", "95%", "99%") for k in ("low", "high", "verdict")],
+    *[f"excl. zero at {lv}" for lv in ("90%", "95%", "99%")],
     # commentary.json
     "model", "generated_at", "status", "today", "backtest", "prompt", "input", "input_sha256",
     "attempts", "raw", "checks", "passed", "final", "detail", "error", "temperature", "prompt_suffix",

@@ -382,8 +382,8 @@ def _boot_idx(n, n_boot, seed):
     return L.stationary_paths(n, n_boot, n, 12, np.random.default_rng(seed))
 
 
-def boot_diff(a, b, gamma, n_boot=2000, seed=C.SEED):
-    """Block-bootstrap 90% CIs of Sharpe and CE differences a - b (same resampled months)."""
+def boot_dists(a, b, gamma, n_boot=2000, seed=C.SEED):
+    """Point Sharpe/CE differences a - b and their block-bootstrap draws (same resampled months)."""
     j = pd.concat([a["ret"] - a["cash"], b["ret"] - b["cash"]], axis=1, join="inner").dropna().values
     idx = _boot_idx(len(j), n_boot, seed)
     A, Bm = j[:, 0][idx], j[:, 1][idx]
@@ -392,6 +392,12 @@ def boot_diff(a, b, gamma, n_boot=2000, seed=C.SEED):
     dS, dC = sr(A) - sr(Bm), 1e4 * (ce(A) - ce(Bm))
     pS = sr(j[:, 0]) - sr(j[:, 1])
     pC = 1e4 * (ce(j[:, 0]) - ce(j[:, 1]))
+    return pS, pC, dS, dC
+
+
+def boot_diff(a, b, gamma, n_boot=2000, seed=C.SEED):
+    """Block-bootstrap 90% CIs of Sharpe and CE differences a - b (same resampled months)."""
+    pS, pC, dS, dC = boot_dists(a, b, gamma, n_boot, seed)
     return {"Sharpe diff": pS, "Sharpe 90% CI low": np.percentile(dS, 5), "Sharpe 90% CI high": np.percentile(dS, 95),
             "CE diff (bp/yr)": pC, "CE 90% CI low": np.percentile(dC, 5), "CE 90% CI high": np.percentile(dC, 95),
             "P(Sharpe diff <= 0)": float((dS <= 0).mean())}

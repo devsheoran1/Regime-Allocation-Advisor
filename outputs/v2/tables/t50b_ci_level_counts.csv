@@ -1,0 +1,13 @@
+hypothesis,region,excl. zero at 90%,excl. zero at 95%,excl. zero at 99%,rows
+H1,US,0,0,0,1
+H1,EU,1,1,1,1
+H1,IN,0,0,0,1
+H2,US,1,0,0,16
+H2,EU,8,3,2,16
+H2,IN,4,2,0,16
+H3,US,0,0,0,16
+H3,EU,0,0,0,16
+H3,IN,8,8,0,16
+H3 (S0 vs benchmark),US,0,0,0,16
+H3 (S0 vs benchmark),EU,2,0,0,16
+H3 (S0 vs benchmark),IN,3,2,1,16

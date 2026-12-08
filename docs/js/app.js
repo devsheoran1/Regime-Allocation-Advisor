@@ -571,6 +571,20 @@ PAGES.forward = async el => {
 };
 
 // ================================================================== 8 EVIDENCE
+const HYP_LABEL = { H1: "H1 AI vs human turbulence call", H2: "H2 AI or blend vs human tilts", H3: "H3 human or AI vs buy-and-hold",
+  "H3 (S0 vs benchmark)": "Buy-and-hold vs 60/40 and 60/20" };
+function ciLevelsCard(T) {
+  if (!T.t50b) return "";
+  const c = T.t50b;
+  const tot = lv => c.reduce((s, x) => s + x[`excl. zero at ${lv}`], 0);
+  const h1 = c.filter(x => x.hypothesis === "H1" && x["excl. zero at 90%"] > 0);
+  const h1txt = h1.map(x => `${REGION_SHORT[x.region]}'s H1 verdict ${x["excl. zero at 99%"] ? "holds at 99%" : x["excl. zero at 95%"] ? "holds at 95% but not 99%" : "holds at 90% only"}`).join("; ");
+  return `<div class="card"><h3>Does the verdict hold at stricter confidence?</h3>
+    ${what("how many intervals exclude zero at the pre-registered 90% level and at 95% and 99%, from the same 2,000 bootstrap draws (Sharpe and CE rows for H2 and H3, the GMM-vs-human Brier row for H1). Stricter levels can only remove verdicts, never add them.",
+      `${n(tot("90%"))} intervals exclude zero at 90%, ${n(tot("95%"))} at 95% and ${n(tot("99%"))} at 99%${h1txt ? "; " + h1txt : ""}. The 90% level remains the primary test.`)}
+    ${table(["Hypothesis", "Region", "Rows", "Excl. zero at 90%", "95%", "99%"],
+      c.map(x => [HYP_LABEL[x.hypothesis] || x.hypothesis, REGION_SHORT[x.region], x.rows, x["excl. zero at 90%"], x["excl. zero at 95%"], x["excl. zero at 99%"]]), { left: [1] })}</div>`;
+}
 PAGES.evidence = async el => {
   const [T, meta] = await Promise.all([J("tables_evidence"), J("meta")]);
   const regs = Object.keys(REGIONS);
@@ -604,6 +618,7 @@ PAGES.evidence = async el => {
     ${what("Sharpe differences vs buy-and-hold (S0) and of S0 vs 60/40, with 90% CIs.",
       regs.map(r => `${REGION_SHORT[r]}: human rules ${words(cnt(r, "S1 - S0"), "", "buy-and-hold").replace(/^ /, "")}; AI ${words(cnt(r, "S2 - S0"), "", "buy-and-hold").replace(/^ /, "")}`).join(". ") + ".")}
     ${table(["Region", "Profile", "S1 − S0", "S2 − S0", "S0 − 60/40"], regs.flatMap(r => PROFILES.map(p => [REGION_SHORT[r], p, cell(d(r, p, "S1 - S0")), cell(d(r, p, "S2 - S0")), cell(d(r, p, "S0 - 60/40"))])), { left: [1] })}</div>
+  ${ciLevelsCard(T)}
   <div class="grid2">
     <div class="card"><h3>Placebo: what does noise look like?</h3>
       ${what("20 simulated datasets per region with unpredictable returns, run through the same pipeline; the range of S2 − S0 Sharpe differences that pure noise produces.",
