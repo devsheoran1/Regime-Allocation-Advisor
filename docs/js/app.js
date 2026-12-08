@@ -11,14 +11,17 @@ const STRATS = ["S0 Buy-and-hold SAA", "S1 Human rules", "S2 AI", "S3 Man + Mach
 const SHORT = { "S0 Buy-and-hold SAA": "S0", "S1 Human rules": "S1", "S2 AI": "S2", "S3 Man + Machine": "S3" };
 const PLAIN = { S0: "buy-and-hold (S0)", S1: "human rules (S1)", S2: "AI (S2)", S3: "man + machine (S3)" };
 const BENCH = ["60/40", "Diversified 60/20", "Permanent", "1/N", "Risk parity"];
-// Okabe-Ito colour-blind-safe palette
+// Strategies: Okabe-Ito colour-blind-safe hues, the same on every page; benchmarks: muted greys with dash patterns
+const ACCENT = "#1f3a5f";
 const COL = {
-  "S0 Buy-and-hold SAA": "#555555", "S1 Human rules": "#E69F00", "S2 AI": "#0072B2", "S3 Man + Machine": "#009E73",
-  "60/40": "#CC79A7", "Diversified 60/20": "#D55E00", "Permanent": "#56B4E9", "1/N": "#9a8a00", "Risk parity": "#999999",
+  "S0 Buy-and-hold SAA": "#5b6472", "S1 Human rules": "#E69F00", "S2 AI": "#0072B2", "S3 Man + Machine": "#009E73",
+  "60/40": "#8a919c", "Diversified 60/20": "#a3a9b2", "Permanent": "#6e7681", "1/N": "#b8bdc4", "Risk parity": "#959ca6",
 };
+const DASH = { "60/40": "dash", "Diversified 60/20": "dot", "Permanent": "dashdot", "1/N": "longdash", "Risk parity": "longdashdot" };
+const FONT = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const ASSET_NAME = { EQ: "Equity", BD_S: "Short bonds", BD_M: "Medium bonds", BD_L: "Long bonds", COMM: "Commodities",
   GOLD: "Gold", ALT: "Alternatives", CASH: "Cash" };
-const ASSET_COL = { EQ: "#0072B2", BD_S: "#a6cee3", BD_M: "#56B4E9", BD_L: "#1f5f8b", COMM: "#E69F00", GOLD: "#F0E442",
+const ASSET_COL = { EQ: "#0072B2", BD_S: "#a6cee3", BD_M: "#56B4E9", BD_L: "#1f5f8b", COMM: "#E69F00", GOLD: "#9C6B30",
   ALT: "#CC79A7", CASH: "#bbbbbb" };
 const PHASE_COL = { Recovery: "#56B4E9", Expansion: "#009E73", Slowdown: "#E69F00", Downturn: "#D55E00", "Neutral (stale)": "#bbbbbb" };
 const PHASES = ["Recovery", "Expansion", "Slowdown", "Downturn"];
@@ -56,8 +59,17 @@ const ciTxt = (lo, hi, d = 3) => `90% CI ${sg(lo, d)} to ${sg(hi, d)}`;
 const excl0 = (lo, hi) => (lo > 0 && hi > 0) || (lo < 0 && hi < 0);
 const monthEnd = ym => ym;  // plotly reads "YYYY-MM"
 
-function what(shows, means) {
-  return `<p class="what"><b>What this shows:</b> ${shows}</p>` + (means ? `<p class="what"><b>What it means:</b> ${means}</p>` : "");
+const sgc = (x, d = 2) => isNum(x) ? `<span class="${x > 0 ? "pos" : x < 0 ? "neg" : ""}">${sg(x, d)}</span>` : "–";
+const shows = t => t ? `<p class="shows"><b>What this shows:</b> ${t}</p>` : "";
+const means = t => t ? `<p class="means"><b>What it means:</b> ${t}</p>` : "";
+// page section: h2, one line "what this shows", the chart/table in a card, one line "what it means" beneath
+const sec = (title, sh, body, mn, id = "") => `<section class="sec"${id ? ` id="${id}"` : ""}><h2>${title}</h2>${shows(sh)}<div class="card">${body}</div>${means(mn)}</section>`;
+// card inside a grid: h3 title, same pattern
+const box = (title, sh, body, mn, cls = "") => `<div class="card ${cls}"><h3>${title}</h3>${shows(sh)}${body}${means(mn)}</div>`;
+const grid = (cols, items, title = "") => `<section class="sec">${title ? `<h2 style="margin-bottom:24px">${title}</h2>` : ""}<div class="grid${cols}">${items.join("")}</div></section>`;
+const kpi = (k, v, c, word = false) => `<div class="kpi"><div class="k">${k}</div><div class="v${word ? " word" : ""}">${v}</div><div class="c">${c}</div></div>`;
+function head(title, lead) {
+  document.getElementById("page-head").innerHTML = `<h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}`;
 }
 function table(head, rows, opts = {}) {
   const th = head.map((h, i) => `<th class="${i === 0 || (opts.left || []).includes(i) ? "l" : ""}">${h}</th>`).join("");
@@ -70,17 +82,19 @@ function deep(a, b) {
   for (const k in b) o[k] = (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object") ? deep(a[k], b[k]) : b[k];
   return o;
 }
+const AX = { gridcolor: "#efede9", zerolinecolor: "#cfcac2", showline: true, linecolor: "#d6d2cb", mirror: false, ticks: "", automargin: true,
+  tickfont: { size: 12, color: "#5b6472" }, title: { font: { size: 12, color: "#5b6472" } } };
 const BASE = {
-  margin: { l: 52, r: 12, t: 10, b: 40 }, font: { family: "-apple-system, Segoe UI, Roboto, Arial, sans-serif", size: 12, color: "#1d2430" },
-  paper_bgcolor: "#fff", plot_bgcolor: "#fff", legend: { orientation: "h", y: -0.16, x: 0 },
-  xaxis: { gridcolor: "#eef0f3", zerolinecolor: "#c9ced5", automargin: true }, yaxis: { gridcolor: "#eef0f3", zerolinecolor: "#c9ced5", automargin: true },
-  hovermode: "closest",
+  margin: { l: 56, r: 16, t: 12, b: 44 }, font: { family: FONT, size: 13, color: "#14171c" },
+  paper_bgcolor: "#fff", plot_bgcolor: "#fff", legend: { orientation: "h", y: -0.18, x: 0, font: { size: 12 } },
+  xaxis: AX, yaxis: Object.assign({}, AX, { showline: true }),
+  hovermode: "closest", hoverlabel: { font: { family: FONT, size: 12 }, bgcolor: "#fff", bordercolor: "#d6d2cb" },
 };
 function plot(id, traces, layout = {}) {
   const el = document.getElementById(id);
   if (!el) return;
   if (!window.Plotly) { el.innerHTML = '<p class="note">The chart library (Plotly, from a CDN) did not load.</p>'; return; }
-  Plotly.react(el, traces, deep(BASE, layout), { displayModeBar: false, responsive: true });
+  Plotly.react(el, traces, deep(JSON.parse(JSON.stringify(BASE)), layout), { displayModeBar: false, responsive: true });
 }
 function seg(id, items, cur, onPick) {
   const el = document.getElementById(id);
@@ -148,8 +162,8 @@ function commentaryBox(com, r) {
     const checks = Object.entries(a.checks).map(([k, v]) => `${k}: ${v.passed ? "pass" : "FAIL"}${v.detail ? " (" + esc(v.detail) + ")" : ""}`).join("<br>");
     return `<p><b>Attempt ${i + 1}</b> (${a.passed ? "passed" : "failed"})</p><pre>${esc(a.raw)}</pre><p>${checks}</p>`;
   }).join("");
-  return `<div class="ai-box" id="ai-box">
-    <div class="ai-title">AI-generated summary (Gemini) — every number checked against the data</div>
+  return `<section class="sec"><div class="ai-box" id="ai-box">
+    <div class="ai-title">AI-generated summary · Gemini · numbers checked against the data</div>
     ${para("today", "Today")}${para("backtest", "Backtest")}
     <details class="trace"><summary>Show trace</summary>
       <p>Model <code>${esc(com.model)}</code>, generated ${esc(com.generated_at)}, temperature 0. Input SHA-256 <code>${esc(c.input_sha256)}</code>.</p>
@@ -158,7 +172,7 @@ function commentaryBox(com, r) {
       <p><b>Validator results</b> (format, numbers, banned words, significance, length)</p>${attempts}
     </details>
     <p class="note">Display only: no generated text feeds any data, signal, weight or result.</p>
-  </div>`;
+  </div></section>`;
 }
 
 PAGES.today = async el => {
@@ -167,8 +181,8 @@ PAGES.today = async el => {
   const turb = T.P_turb >= 0.5;
   const strip = Object.keys(REGIONS).map(r => {
     const x = t.regions[r];
-    return `<div class="cell ${r === R ? "on" : ""}" data-r="${r}"><div class="kicker">${REGION_SHORT[r]}</div>
-      Human: <b>${x.human_phase}</b> · AI: <b>${n(Math.round(x.P_turb * 100) + "%")}</b> turbulent</div>`;
+    return `<div class="cell ${r === R ? "on" : ""}" data-r="${r}"><div class="kicker">${REGIONS[r]}</div>
+      Human phase <b>${x.human_phase}</b> · AI ${n(Math.round(x.P_turb * 100) + "%")} turbulent</div>`;
   }).join("");
   const flags = [
     `Growth score ${T.growth_score >= T.growth_score_3m_ago ? "rising" : "falling"} and ${T.growth_score >= 0 ? "above" : "below"} zero`,
@@ -186,43 +200,49 @@ PAGES.today = async el => {
   const eq = k => w(W[k].EQ);
   const pr = meta.profiles[P];
 
+  head("Today", `Where each region stands at the last decision date (${meta.signals_as_of}, for the holding month ${meta.holding_month_label}), and what each strategy holds as a result.`);
+  const eqDiff = Math.round(W.S1.EQ * 100) - Math.round(W.S0.EQ * 100);
   el.innerHTML = `
-  <p class="page-intro">Where each region stands at the last decision date (${meta.signals_as_of}, for the holding month ${meta.holding_month_label}), and what each strategy holds as a result.</p>
-  <div class="strip">${strip}</div>
+  <div class="kpis">
+    ${kpi(`Human phase, ${REGION_SHORT[R]}`, T.human_phase, `Lumholdt four phases; growth score ${T.growth_score >= T.growth_score_3m_ago ? "rising" : "falling"}, ${T.growth_score >= 0 ? "above" : "below"} zero`, true)}
+    ${kpi(`AI turbulence probability, ${REGION_SHORT[R]}`, n(Math.round(T.P_turb * 100) + "%"), `Gaussian mixture on ${REGION_SHORT[R]} market data; reads <b>${turb ? "turbulent" : "calm"}</b>`)}
+    ${kpi("AI return-model gate", T.ai_gate_on ? "Open" : "Closed", T.ai_gate_on ? "the models beat their simple twin this year" : "the models did not beat their simple twin, so AI return tilts are zero", true)}
+    ${kpi(`Equity, human rules (${P})`, n(eq("S1")), `vs ${n(eq("S0"))} buy-and-hold (${eqDiff === 0 ? "no change" : (eqDiff > 0 ? "+" : "−") + Math.abs(eqDiff) + " pp"})`)}
+  </div>
   ${commentaryBox(com, R)}
-  <div class="grid2">
-    <div class="card"><div class="kicker">Human framework (Lumholdt four phases)</div>
-      <div class="big"><span class="pill" style="background:${PHASE_COL[T.human_phase]}33;border-color:${PHASE_COL[T.human_phase]}">${T.human_phase}</span></div>
-      <ul class="flags">${flags.map(x => `<li>${x}</li>`).join("")}</ul></div>
-    <div class="card"><div class="kicker">AI regime model (Gaussian mixture on ${REGION_SHORT[R]} data)</div>
-      <div class="big">${n(Math.round(T.P_turb * 100) + "%")} <span style="font-size:15px;font-weight:400">probability of a turbulent regime</span></div>
+  <section class="sec"><h2>All three regions</h2>${shows("the human phase and the AI turbulence probability side by side; click a region to select it.")}<div class="strip">${strip}</div></section>
+  ${grid(2, [
+    box("Human framework (detail)", "Lumholdt's four phases from the real-time growth score, plus the overlays.",
+      `<div class="big"><span class="pill" style="background:${PHASE_COL[T.human_phase]}26;border-color:${PHASE_COL[T.human_phase]}">${T.human_phase}</span></div>
+      <ul class="flags">${flags.map(x => `<li>${x}</li>`).join("")}</ul>`),
+    box("AI regime model (detail)", `a Gaussian mixture fitted on ${REGION_SHORT[R]} market data only.`,
+      `<div class="big">${n(Math.round(T.P_turb * 100) + "%")} <small>probability of a turbulent regime</small></div>
       <ul class="flags"><li>Read: <b>${turb ? "turbulent" : "calm"}</b> (above or below 50%)</li>
-      <li>AI return-model gate this year: ${T.ai_gate_on ? "open (models beat their simple twin)" : "closed (models did not beat their simple twin, so AI return tilts are zero)"}</li></ul></div>
-  </div>
-  <div class="card"><h3>Today's weights: ${P} investor, ${REGION_SHORT[R]}</h3>
-    ${what(`portfolio weights for the holding month ${meta.holding_month_label} under the four strategies.`,
-      `equity is ${n(eq("S0"))} under ${PLAIN.S0}, ${n(eq("S1"))} under ${PLAIN.S1}, ${n(eq("S2"))} under ${PLAIN.S2} and ${n(eq("S3"))} under ${PLAIN.S3}; cash takes up what the tilts remove (${n(w(W.S0.CASH))} to ${n(w(W.S1.CASH))} for S0 vs S1).`)}
-    <div id="ch-weights" class="chart small"></div>
-    ${table(["Asset", ...STRATS.map(s => SHORT[s])], rows)}
-  </div>
-  <div class="card soft" id="quiz-card"><h3>Find your profile</h3>
-    <p class="what">Answer five questions; the result sets the investor profile on every page. You can also pick a profile directly at the top.</p>
+      <li>AI return-model gate this year: ${T.ai_gate_on ? "open (models beat their simple twin)" : "closed (models did not beat their simple twin, so AI return tilts are zero)"}</li></ul>`),
+  ])}
+  ${sec(`Today's weights: ${P} investor, ${REGION_SHORT[R]}`, `portfolio weights for the holding month ${meta.holding_month_label} under the four strategies.`,
+    `<div id="ch-weights" class="chart small"></div>${table(["Asset", ...STRATS.map(s => SHORT[s])], rows)}`,
+    `equity is ${n(eq("S0"))} under ${PLAIN.S0}, ${n(eq("S1"))} under ${PLAIN.S1}, ${n(eq("S2"))} under ${PLAIN.S2} and ${n(eq("S3"))} under ${PLAIN.S3}; cash takes up what the tilts remove (${n(w(W.S0.CASH))} to ${n(w(W.S1.CASH))} for S0 vs S1).`)}
+  <section class="sec" id="quiz-card"><h2>Find your profile</h2>${shows("answer five questions; the result sets the investor profile on every page. You can also pick a profile directly at the top.")}
+  <div class="card">
     <div class="quiz">${QUIZ.map(([q, opts], i) => `<div><label for="q${i + 1}">Q${i + 1}. ${q}</label>
       <select id="q${i + 1}"><option value="">Choose…</option>${opts.map((o, j) => `<option value="${j + 1}">${o}</option>`).join("")}</select></div>`).join("")}</div>
     <div class="qres" id="q-result">Answer all five questions to see your profile.</div>
-    <details style="margin-top:10px"><summary>How this works</summary>
+    <details style="margin-top:24px"><summary>How this works</summary>
       ${table(["Question", "Scores 1", "2", "3", "4"], QUIZ.map(([q, o], i) => [`Q${i + 1} ${q}`, ...o]), { left: [1, 2, 3, 4] })}
-      <p class="what">Total 5–8 = Conservative; 9–12 = Balanced; 13–16 = Growth; 17–20 = Aggressive.
+      <p class="note">Total 5–8 = Conservative; 9–12 = Balanced; 13–16 = Growth; 17–20 = Aggressive.
       <b>Loss cap:</b> the profile can never be riskier than the one implied by Q5 alone (1 = Conservative, 2 = Balanced, 3 = Growth, 4 = Aggressive),
       because Q5 matches the profiles' maximum-drawdown limits (${PROFILES.map(p => n(meta.profiles[p].maxdd + "%")).join(" / ")}).</p>
+      <div style="height:16px"></div>
       ${table(["Profile", "Risk target σ*", "Equity range", "Tactical band", "Cash", "Risk aversion γ", "Max drawdown limit"],
         PROFILES.map(p => { const x = meta.profiles[p]; return [p, n(x.sigma + "%"), `${n(x.eq_lo + "%")}–${n(x.eq_hi + "%")}`, `±${n(x.band)} pp`, n(x.cash + "%"), n(x.gamma), n(x.maxdd + "%")]; }))}
       <p class="note">Selected now: ${P} (σ* ${pr.sigma}%, γ ${pr.gamma}).</p>
     </details>
-  </div>`;
+  </div></section>`;
   el.querySelectorAll(".strip .cell").forEach(c => c.onclick = () => { S.region = c.dataset.r; save(); render(); });
-  plot("ch-weights", traces, { barmode: "stack", height: 240, margin: { l: 130 }, xaxis: { range: [0, 100], ticksuffix: "%" },
-    yaxis: { autorange: "reversed" }, legend: { y: -0.25 } });
+  const narrow = window.innerWidth < 600;
+  plot("ch-weights", traces, { barmode: "stack", height: narrow ? 380 : 260, margin: { l: narrow ? 104 : 130 }, xaxis: { range: [0, 100], ticksuffix: "%", showline: false },
+    yaxis: { autorange: "reversed", showline: false }, legend: narrow ? { y: -0.18, orientation: "h", font: { size: 11 } } : { y: -0.22 }, bargap: 0.35 });
   const sel = [1, 2, 3, 4, 5].map(i => document.getElementById("q" + i));
   const upd = () => {
     const ans = sel.map(s => +s.value);
@@ -231,7 +251,7 @@ PAGES.today = async el => {
     const q = scoreQuiz(ans);
     out.innerHTML = `Total score <b>${q.total}</b> → <b id="q-profile">${q.profile}</b>` +
       (q.binds ? `<br><span class="note" id="q-capnote">Loss cap applied: your total points to ${q.byTotal}, but your answer to Q5 limits you to ${q.cap}.</span>` : "") +
-      ` <button class="primary" id="q-apply" type="button" style="margin-left:10px">Use ${q.profile}</button>`;
+      ` <button class="primary" id="q-apply" type="button">Use ${q.profile}</button>`;
     document.getElementById("q-apply").onclick = () => { S.profile = q.profile; save(); render(); };
   };
   sel.forEach(s => s.onchange = upd);
@@ -243,8 +263,10 @@ PAGES.strategies = async el => {
   const R = S.region, P = S.profile, tog = S.toggle;
   const nav = tog === "a" ? st[R][P] : tg[tog][R][P];
   const months = st.months;
-  const traces = STRATS.map(s => ({ x: months, y: nav[s], name: s, mode: "lines", line: { color: COL[s], width: s === "S0 Buy-and-hold SAA" ? 2.4 : 1.8 } }))
-    .concat(BENCH.map(b => ({ x: months, y: st[R].Benchmark[b], name: b, mode: "lines", line: { color: COL[b], width: 1.2, dash: "dot" },
+  const traces = STRATS.map(s => ({ x: months, y: nav[s], name: s, mode: "lines", line: { color: COL[s], width: s === "S0 Buy-and-hold SAA" ? 2.4 : 1.9 },
+      hovertemplate: `${SHORT[s]}: %{y:.2f} ${CCY[R]}<extra>%{x|%b %Y}</extra>` }))
+    .concat(BENCH.map(b => ({ x: months, y: st[R].Benchmark[b], name: b, mode: "lines", line: { color: COL[b], width: 1.4, dash: DASH[b] },
+      hovertemplate: `${b}: %{y:.2f} ${CCY[R]}<extra>%{x|%b %Y}</extra>`,
       visible: ["60/40", "Permanent"].includes(b) ? true : "legendonly" })));
   // stats rows
   const t35 = T.t35.filter(r => r.region === R && r.profile === P);
@@ -252,7 +274,8 @@ PAGES.strategies = async el => {
     T.t41.filter(r => r.toggle === TOGGLE_T41[tog] && r.region === R && r.profile === P);
   const bench = t35.filter(r => r.strategy.startsWith("Benchmark: "));
   const statRows = main.concat(bench).map(r => ({ hl: false, cells: [
-    `<span class="swatch" style="background:${COL[r.strategy.replace("Benchmark: ", "")]}"></span>${r.strategy.replace("Benchmark: ", "")}`,
+    r.strategy.startsWith("Benchmark: ") ? `<span class="swatch dash" style="border-color:${COL[r.strategy.replace("Benchmark: ", "")]}"></span>${r.strategy.replace("Benchmark: ", "")}`
+      : `<span class="swatch" style="background:${COL[r.strategy]}"></span>${r.strategy}`,
     pc(r["CAGR %"]), pc(r["Vol %"]), f(r.Sharpe), pc(r["Max DD %"]), pc(r["CE at profile gamma %"], 2), f(r["Turnover /yr"]) ] }));
   const best = main.reduce((a, b) => (b.Sharpe > a.Sharpe ? b : a));
   statRows[main.indexOf(best)].hl = true;
@@ -264,47 +287,50 @@ PAGES.strategies = async el => {
   const label = { "S2 - S1": "AI minus human", "S1 - S0": "Human minus buy-and-hold", "S2 - S0": "AI minus buy-and-hold" };
   const tl = meta.toggle_labels;
 
+  head("Human vs AI", `Four ways to run the same ${P} portfolio in ${REGIONS[R]}: buy-and-hold (S0), the human Lumholdt rules (S1), the AI regime and return models (S2), and a 50/50 blend (S3). All are monthly, net of 10 bp costs, with the same bands and data.`);
+  const mr = k => main.find(r => r.strategy === STRATS[k]);
   el.innerHTML = `
-  <p class="page-intro">Four ways to run the same ${P} portfolio in ${REGIONS[R]}: buy-and-hold (S0), the human Lumholdt rules (S1), the AI regime and return models (S2), and a 50/50 blend (S3). All are monthly, net of 10 bp costs, with the same bands and data.</p>
-  <div class="controls" style="padding-top:0"><div><span class="ctl-label">Real assets in the SAA (the 5% alternatives sleeve is unchanged)</span>
-    <span class="seg" id="seg-toggle"></span></div></div>
-  <div class="card"><h3>Growth of 1 ${CCY[R]}</h3>
-    ${what("cumulative net return of each strategy and five benchmarks (dotted). Click a legend entry to show or hide a line.",
-      `${n(SHORT[best.strategy])} had the best risk-adjusted return (Sharpe ratio ${n(f(best.Sharpe))}, return per unit of volatility) with a worst peak-to-trough fall of ${n(pc(best["Max DD %"]))}.`)}
-    <div id="ch-cum" class="chart" style="min-height:380px"></div></div>
-  <div class="card"><h3>Statistics, ${tl[tog]}</h3>
-    ${what(`annual return (CAGR), volatility, Sharpe ratio, maximum drawdown, certainty-equivalent return at the profile's risk aversion (γ = ${meta.profiles[P].gamma}) and turnover per year.`,
-      `the highlighted row has the highest Sharpe of S0–S3. ${tog === "a" ? "" : "Benchmarks do not use the SAA's real-asset split, so their rows are the same under every option."}`)}
-    ${table(["Strategy", "CAGR", "Vol", "Sharpe", "Max DD", "CE (γ)", "Turnover /yr"], statRows)}</div>
-  <div class="card"><h3>Is the difference real? Bootstrap intervals for Sharpe differences</h3>
-    ${tog === "a" ? what("the Sharpe ratio difference between two strategies with its 90% block-bootstrap interval (2,000 resamples). An interval that crosses zero means the difference is within the range of chance.",
-      `AI minus human is ${n(sg(d21["Sharpe diff"], 3))} (${n(ciTxt(d21["Sharpe 90% CI low"], d21["Sharpe 90% CI high"]))}): ${verdict(d21)}.`) + `<div id="ch-boot" class="chart small"></div>` +
-      table(["Comparison", "Sharpe diff", "90% CI", "CE diff (bp/yr)", "90% CI"], t36.map(r => [label[r.comparison] + ` (${r.comparison.replace(" - ", " − ")})`,
-        sg(r["Sharpe diff"], 3), `${sg(r["Sharpe 90% CI low"], 3)} to ${sg(r["Sharpe 90% CI high"], 3)}`, sg(r["CE diff (bp/yr)"], 0), `${sg(r["CE 90% CI low"], 0)} to ${sg(r["CE 90% CI high"], 0)}`]))
-      : `<p class="what">Bootstrap intervals were computed for the default real-asset mix (${tl.a}) only. Switch the option above back to see them.</p>`}
+  <div class="kpis">
+    ${kpi("Highest Sharpe of S0–S3", SHORT[best.strategy], `Sharpe ratio ${n(f(best.Sharpe))} (${tl[tog]})`, true)}
+    ${kpi("Sharpe, human rules (S1)", n(f(mr(1).Sharpe)), `vs ${n(f(mr(0).Sharpe))} buy-and-hold and ${n(f(mr(2).Sharpe))} AI`)}
+    ${kpi("Max drawdown, human rules (S1)", n(pc(mr(1)["Max DD %"])), `vs ${n(pc(mr(0)["Max DD %"]))} buy-and-hold (S0)`)}
+    ${tog === "a" ? kpi("AI minus human, Sharpe", n(sg(d21["Sharpe diff"], 3)), `${n(ciTxt(d21["Sharpe 90% CI low"], d21["Sharpe 90% CI high"]))}`)
+      : kpi("Sharpe, AI (S2)", n(f(mr(2).Sharpe)), `vs ${n(f(mr(1).Sharpe))} human rules; intervals exist for the default real-asset mix only`)}
   </div>
-  <div class="card"><h3>Crisis replays</h3>
-    ${what("each strategy rebased to 1 at the start of three stress windows (60/40 dotted).",
-      tog === "a" && P === "Balanced" ? "total returns over each window (Balanced profile, from the subperiod table) are listed under each chart." : "the charts follow the selected profile and option; the subperiod table with exact window returns covers the Balanced profile with the default mix.")}
-    <div class="grid3">${CRISES.map((c, i) => `<div><div class="kicker">${c[3]}</div><div id="ch-cr${i}" class="chart small"></div><div class="note" id="cr-note${i}"></div></div>`).join("")}</div>
-  </div>`;
+  <div class="controls sub-controls" style="margin-top:40px"><div><span class="ctl-label">Real assets in the SAA (the 5% alternatives sleeve is unchanged)</span>
+    <span class="seg" id="seg-toggle"></span></div></div>
+  ${sec(`Growth of 1 ${CCY[R]}`, "cumulative net return of each strategy and five benchmarks (grey, dashed). Click a legend entry to show or hide a line.",
+    `<div id="ch-cum" class="chart" style="min-height:400px"></div>`,
+    `${n(SHORT[best.strategy])} had the best risk-adjusted return (Sharpe ratio ${n(f(best.Sharpe))}, return per unit of volatility) with a worst peak-to-trough fall of ${n(pc(best["Max DD %"]))}.`)}
+  ${sec(`Statistics, ${tl[tog]}`, `annual return (CAGR), volatility, Sharpe ratio, maximum drawdown, certainty-equivalent return at the profile's risk aversion (γ = ${meta.profiles[P].gamma}) and turnover per year.`,
+    table(["Strategy", "CAGR", "Vol", "Sharpe", "Max DD", "CE (γ)", "Turnover /yr"], statRows),
+    `the highlighted row has the highest Sharpe of S0–S3. ${tog === "a" ? "" : "Benchmarks do not use the SAA's real-asset split, so their rows are the same under every option."}`)}
+  ${tog === "a" ? sec("Is the difference real?", "the Sharpe ratio difference between two strategies with its 90% block-bootstrap interval (2,000 resamples). An interval that crosses zero means the difference is within the range of chance.",
+      `<div id="ch-boot" class="chart small"></div>` +
+      table(["Comparison", "Sharpe diff", "90% CI", "CE diff (bp/yr)", "90% CI"], t36.map(r => [label[r.comparison] + ` (${r.comparison.replace(" - ", " − ")})`,
+        sgc(r["Sharpe diff"], 3), `${sg(r["Sharpe 90% CI low"], 3)} to ${sg(r["Sharpe 90% CI high"], 3)}`, sgc(r["CE diff (bp/yr)"], 0), `${sg(r["CE 90% CI low"], 0)} to ${sg(r["CE 90% CI high"], 0)}`])),
+      `AI minus human is ${n(sg(d21["Sharpe diff"], 3))} (${n(ciTxt(d21["Sharpe 90% CI low"], d21["Sharpe 90% CI high"]))}): ${verdict(d21)}.`)
+    : sec("Is the difference real?", "", `<p class="note" style="margin:0">Bootstrap intervals were computed for the default real-asset mix (${tl.a}) only. Switch the option above back to see them.</p>`)}
+  ${sec("Crisis replays", "each strategy rebased to 1 at the start of three stress windows (60/40 grey, dashed).",
+    `<div class="grid3">${CRISES.map((c, i) => `<div><h3>${c[3]}</h3><div id="ch-cr${i}" class="chart small"></div><div class="note" id="cr-note${i}"></div></div>`).join("")}</div>`,
+    tog === "a" && P === "Balanced" ? "total returns over each window (Balanced profile, from the subperiod table) are listed under each chart." : "the charts follow the selected profile and option; the subperiod table with exact window returns covers the Balanced profile with the default mix.")}`;
   seg("seg-toggle", ["a", "b", "c"].map(k => [k, tl[k]]), tog, k => { S.toggle = k; save(); render(); });
-  plot("ch-cum", traces, { height: 380, yaxis: { title: { text: "growth of 1" } }, legend: { y: -0.12 } });
+  plot("ch-cum", traces, { height: 400, yaxis: { title: { text: `growth of 1 ${CCY[R]}` } }, xaxis: { showline: true }, legend: { y: -0.12 } });
   if (tog === "a") {
     const yl = t36.map(r => label[r.comparison]);
-    plot("ch-boot", [{ type: "scatter", mode: "markers", y: yl, x: t36.map(r => r["Sharpe diff"]), marker: { size: 10, color: "#0072B2" },
+    plot("ch-boot", [{ type: "scatter", mode: "markers", y: yl, x: t36.map(r => r["Sharpe diff"]), marker: { size: 10, color: ACCENT },
       error_x: { type: "data", symmetric: false, array: t36.map(r => r["Sharpe 90% CI high"] - r["Sharpe diff"]),
-        arrayminus: t36.map(r => r["Sharpe diff"] - r["Sharpe 90% CI low"]), color: "#0072B2", thickness: 2, width: 6 },
-      hovertemplate: "%{y}: %{x:.3f}<extra></extra>" }],
-      { height: 200, margin: { l: 170 }, xaxis: { zeroline: true, zerolinewidth: 2, title: { text: "Sharpe difference" } }, yaxis: { autorange: "reversed" }, showlegend: false });
+        arrayminus: t36.map(r => r["Sharpe diff"] - r["Sharpe 90% CI low"]), color: ACCENT, thickness: 2, width: 6 },
+      hovertemplate: "%{y}: Sharpe difference %{x:+.3f}<extra></extra>" }],
+      { height: 210, margin: { l: 180 }, xaxis: { zeroline: true, zerolinewidth: 1.5, title: { text: "Sharpe difference (90% CI)" } }, yaxis: { autorange: "reversed", showline: false }, showlegend: false });
   }
   CRISES.forEach(([key, a, b], i) => {
     const i0 = months.indexOf(a), i1 = months.indexOf(b);
     const xs = [months[i0 - 1]].concat(months.slice(i0, i1 + 1));
     const series = STRATS.map(s => [s, nav[s]]).concat([["60/40", st[R].Benchmark["60/40"]]]);
     plot(`ch-cr${i}`, series.map(([s, y]) => ({ x: xs, y: y.slice(i0 - 1, i1 + 1).map(v => v / y[i0 - 1]), name: SHORT[s] || s, mode: "lines",
-      line: { color: COL[s], width: 1.6, dash: s === "60/40" ? "dot" : "solid" }, hovertemplate: `${SHORT[s] || s}: %{y:.3f}<extra></extra>` })),
-      { height: 220, showlegend: i === 0, legend: { y: -0.3, font: { size: 10 } }, margin: { l: 40, b: 30 }, xaxis: { tickformat: "%b %y" } });
+      line: { color: COL[s], width: 1.7, dash: s === "60/40" ? DASH["60/40"] : "solid" }, hovertemplate: `${SHORT[s] || s}: %{y:.3f} (start = 1)<extra>%{x|%b %Y}</extra>` })),
+      { height: 260, showlegend: true, legend: { y: -0.28, font: { size: 11 } }, margin: { l: 44, b: 36 }, xaxis: { tickformat: "%b %y" } });
     if (tog === "a" && P === "Balanced") {
       const rr = T.t37.filter(r => r.region === R && r.period === key);
       document.getElementById(`cr-note${i}`).innerHTML = "Total return: " + STRATS.concat(["60/40"]).map(s => {
@@ -356,49 +382,40 @@ PAGES.regimes = async el => {
   const pairNames = [...new Set(t33b.map(r => r.pair))];
   const corrOf = (p, a, s) => (t33b.find(r => r.pair === p && r.asset === a && r["joint state"] === s) || {})["corr (USD)"];
 
+  head("Regimes", `Two ways of reading the market in ${REGIONS[R]}: the AI's monthly probability of a turbulent regime, and the human Lumholdt phase.`);
   el.innerHTML = `
-  <p class="page-intro">Two ways of reading the market in ${REGIONS[R]}: the AI's monthly probability of a turbulent regime, and the human Lumholdt phase (coloured strip).</p>
-  <div class="card"><h3>Regime timeline</h3>
-    ${what("the AI turbulence probability at each decision date (line) above the human phase (coloured strip at the bottom).",
-      `the AI called ${n(pc(turb["% of months"], 0))} of months turbulent, in spells of ${n(f(turb["avg duration (months)"], 1))} months on average; human phases last ${hu.filter(r => r.state !== "Neutral (stale)").map(r => n(f(r["avg duration (months)"], 1))).join(", ")} months (${hu.filter(r => r.state !== "Neutral (stale)").map(r => r.state).join(", ")}).`)}
-    <div id="ch-tl" class="chart" style="min-height:340px"></div></div>
-  <div class="grid2">
-    <div class="card"><h3>Months in each state</h3>
-      ${what("how often each state occurs and how long a spell lasts.")}
-      ${table(["Classifier", "State", "Months", "% of months", "Avg spell (months)"], sum.map(r => [r.classifier, r.state, r.months, pc(r["% of months"]), f(r["avg duration (months)"], 1)]), { left: [1] })}</div>
-    <div class="card"><h3>Asset Sharpe ratios, calm vs turbulent (AI)</h3>
-      ${what("each asset's annualised Sharpe ratio in months the AI labelled calm or turbulent.",
-        `equity's excess return is ${n(pc(eqC["mean excess % ann."]))} a year in calm months and ${n(pc(eqT["mean excess % ann."]))} in turbulent months, with volatility ${n(pc(eqC["vol % ann."]))} vs ${n(pc(eqT["vol % ann."]))}.`)}
-      <div id="ch-ai-assets" class="chart small"></div></div>
-  </div>
-  <div class="card"><h3>Asset Sharpe ratios by human phase</h3>
-    ${what("each asset's Sharpe ratio in months of each Lumholdt phase.")}<div id="ch-ph-assets" class="chart small"></div></div>
-  <div class="card"><h3>Correlations: calm vs turbulent months (AI regime)</h3>
-    ${what("monthly home-currency return correlations between asset classes in each AI state.",
-      `the equity–long bond correlation is ${n(f(ceq("Calm", "EQ", bondL)))} in calm months and ${n(f(ceq("Turbulent", "EQ", bondL)))} in turbulent months; equity–gold ${n(f(ceq("Calm", "EQ", "GOLD")))} vs ${n(f(ceq("Turbulent", "EQ", "GOLD")))}.`)}
-    <div class="grid2"><div><div class="kicker">Calm</div>${heat(cor[`${R}|Calm`], order, R)}</div><div><div class="kicker">Turbulent</div>${heat(cor[`${R}|Turbulent`], order, R)}</div></div>
-    <p class="note">Correlations by human phase were not part of the frozen study outputs; the phase view above uses Sharpe ratios instead.</p></div>
-  <h2 style="margin-top:24px">Cross-region panel</h2>
-  <div class="grid2">
-    <div class="card"><h3>Do the regions agree?</h3>
-      ${what("how often two regions' AI models give the same regime, and Cohen's kappa (agreement beyond chance; 0 = chance, 1 = perfect).",
-        `the pairs agree in ${pairs.map(p => `${p.r.pair} ${n(pc(p.r["% months same AI regime"], 0))}`).join(", ")} of months, with kappa ${pairs.map(p => n(f(p.r["Cohen's kappa"]))).join(", ")}.`)}
-      ${table(["Pair", "Same AI regime", "Cohen's kappa"], pairs.map(p => [p.r.pair, pc(p.r["% months same AI regime"]), f(p.r["Cohen's kappa"])]))}</div>
-    <div class="card"><h3>Lead-lag of turbulence probabilities</h3>
-      ${what("correlation of the first region's P_turb at month t with the second region's at t−3 … t+3.",
-        `for US–Europe the correlation is ${n(f(usEu.ys[2]))} with Europe at t−1, ${n(f(usEu.ys[3]))} at the same month and ${n(f(usEu.ys[4]))} at t+1.`)}
-      <div id="ch-lag" class="chart small"></div></div>
-  </div>
-  <div class="card"><h3>Diversification when both regions are turbulent</h3>
-    ${what("equity and long-bond correlations between two regions (in USD) in months when both AI models say calm vs both say turbulent.",
-      `equity correlations rise from ${pairNames.map(p => `${n(f(corrOf(p, "equity", "both calm")))} to ${n(f(corrOf(p, "equity", "both turbulent")))} (${p})`).join(", ")}: diversification across regions shrinks when it is needed most.`)}
-    <div id="ch-both" class="chart small"></div></div>`;
+  ${sec("Regime timeline", "the AI turbulence probability at each decision date (line) above the human phase (coloured strip at the bottom).",
+    `<div id="ch-tl" class="chart" style="min-height:360px"></div>`,
+    `the AI called ${n(pc(turb["% of months"], 0))} of months turbulent, in spells of ${n(f(turb["avg duration (months)"], 1))} months on average; human phases last ${hu.filter(r => r.state !== "Neutral (stale)").map(r => n(f(r["avg duration (months)"], 1))).join(", ")} months (${hu.filter(r => r.state !== "Neutral (stale)").map(r => r.state).join(", ")}).`)}
+  ${grid(2, [
+    box("Months in each state", "how often each state occurs and how long a spell lasts.",
+      table(["Classifier", "State", "Months", "Share", "Avg spell"], sum.map(r => [r.classifier, r.state, r.months, pc(r["% of months"]), f(r["avg duration (months)"], 1)]), { left: [1] })),
+    box("Asset Sharpe ratios, calm vs turbulent (AI)", "each asset's annualised Sharpe ratio in months the AI labelled calm or turbulent.",
+      `<div id="ch-ai-assets" class="chart small"></div>`,
+      `equity's excess return is ${n(pc(eqC["mean excess % ann."]))} a year in calm months and ${n(pc(eqT["mean excess % ann."]))} in turbulent months, with volatility ${n(pc(eqC["vol % ann."]))} vs ${n(pc(eqT["vol % ann."]))}.`),
+  ], "How often, and what each state is worth")}
+  ${sec("Asset Sharpe ratios by human phase", "each asset's Sharpe ratio in months of each Lumholdt phase.", `<div id="ch-ph-assets" class="chart small"></div>`)}
+  ${sec("Correlations: calm vs turbulent months (AI regime)", "monthly home-currency return correlations between asset classes in each AI state.",
+    `<div class="grid2"><div><h3 style="margin-bottom:12px">Calm</h3>${heat(cor[`${R}|Calm`], order, R)}</div><div><h3 style="margin-bottom:12px">Turbulent</h3>${heat(cor[`${R}|Turbulent`], order, R)}</div></div>
+    <p class="note">Correlations by human phase were not part of the frozen study outputs; the phase view above uses Sharpe ratios instead.</p>`,
+    `the equity–long bond correlation is ${n(f(ceq("Calm", "EQ", bondL)))} in calm months and ${n(f(ceq("Turbulent", "EQ", bondL)))} in turbulent months; equity–gold ${n(f(ceq("Calm", "EQ", "GOLD")))} vs ${n(f(ceq("Turbulent", "EQ", "GOLD")))}.`)}
+  ${grid(2, [
+    box("Do the regions agree?", "how often two regions' AI models give the same regime, and Cohen's kappa (agreement beyond chance; 0 = chance, 1 = perfect).",
+      table(["Pair", "Same AI regime", "Cohen's kappa"], pairs.map(p => [p.r.pair, pc(p.r["% months same AI regime"]), f(p.r["Cohen's kappa"])])),
+      `the pairs agree in ${pairs.map(p => `${p.r.pair} ${n(pc(p.r["% months same AI regime"], 0))}`).join(", ")} of months, with kappa ${pairs.map(p => n(f(p.r["Cohen's kappa"]))).join(", ")}.`),
+    box("Lead-lag of turbulence probabilities", "correlation of the first region's P_turb at month t with the second region's at t−3 … t+3.",
+      `<div id="ch-lag" class="chart small"></div>`,
+      `for US–Europe the correlation is ${n(f(usEu.ys[2]))} with Europe at t−1, ${n(f(usEu.ys[3]))} at the same month and ${n(f(usEu.ys[4]))} at t+1.`),
+  ], "Cross-region panel")}
+  ${sec("Diversification when both regions are turbulent", "equity and long-bond correlations between two regions (in USD) in months when both AI models say calm vs both say turbulent.",
+    `<div id="ch-both" class="chart small"></div>`,
+    `equity correlations rise from ${pairNames.map(p => `${n(f(corrOf(p, "equity", "both calm")))} to ${n(f(corrOf(p, "equity", "both turbulent")))} (${p})`).join(", ")}: diversification across regions shrinks when it is needed most.`)}`;
 
   plot("ch-tl", [{ x: G.dates, y: G.P_turb, name: "AI P(turbulent)", mode: "lines", line: { color: "#0072B2", width: 1.6 } }].concat(phaseLegend),
     { height: 340, shapes, yaxis: { range: [-0.1, 1.02], tickformat: ".0%", title: { text: "P(turbulent)" } }, legend: { y: -0.14 } });
-  plot("ch-ai-assets", bars("AI regime", ["Calm", "Turbulent"]), { barmode: "group", height: 260, yaxis: { title: { text: "Sharpe" } } });
+  plot("ch-ai-assets", bars("AI regime", ["Calm", "Turbulent"]), { barmode: "group", height: 300, legend: { y: -0.4 }, xaxis: { tickangle: -30 }, yaxis: { title: { text: "Sharpe" } } });
   plot("ch-ph-assets", bars("Human phase", PHASES), { barmode: "group", height: 280, yaxis: { title: { text: "Sharpe" } } });
-  plot("ch-lag", pairs.map((p, i) => ({ x: lags.map(l => "t" + l), y: p.ys, name: p.r.pair, mode: "lines+markers", line: { color: ["#0072B2", "#E69F00", "#009E73"][i] }, connectgaps: false })),
+  plot("ch-lag", pairs.map((p, i) => ({ x: lags.map(l => "t" + l), y: p.ys, name: p.r.pair, mode: "lines+markers", line: { color: [ACCENT, "#8a919c", "#56B4E9"][i], width: 2 }, marker: { size: 6 }, connectgaps: false, hovertemplate: `${p.r.pair} %{x}: %{y:.2f}<extra></extra>` })),
     { height: 250, yaxis: { title: { text: "correlation" } } });
   const cats = pairNames.flatMap(p => ["equity", "long bond"].map(a => `${p} ${a}`));
   plot("ch-both", ["both calm", "both turbulent"].map((s, i) => ({ type: "bar", name: s, x: cats,
@@ -415,22 +432,19 @@ PAGES.bonds = async el => {
   const g = s => (aiR.find(r => r.state === s) || {})["long minus short % ann."];
   const bar = (rs, color) => [{ type: "bar", x: rs.map(r => `${r.state} (${r.months} m)`), y: rs.map(r => r["long minus short % ann."]), marker: { color: rs.map(r => typeof color === "function" ? color(r) : color) }, hovertemplate: "%{x}: %{y:.1f}% a year<extra></extra>" }];
   const best = ph.reduce((a, b) => (b["long minus short % ann."] > a["long minus short % ann."] ? b : a));
+  head("Bonds and duration", `Does it pay to hold long bonds instead of short ones in a given state? Long-minus-short bond excess return, % a year, by the state at the decision date (${REGIONS[R]}).`);
   el.innerHTML = `
-  <p class="page-intro">Does it pay to hold long bonds instead of short ones in a given state? Long-minus-short bond excess return, % a year, by the state at the decision date (${REGIONS[R]}).</p>
   ${R === "IN" ? '<div class="callout">No medium-tenor Indian bond index with history before 2018 was accessible; India uses a long bond and T-bills.</div>' : ""}
-  <div class="card"><h3>By AI regime</h3>
-    ${what("long-minus-short bond return in months the AI called calm vs turbulent.",
-      `long bonds beat short bonds by ${n(pc(g("Turbulent")))} a year after a turbulent signal and by ${n(pc(g("Calm")))} after a calm one.`)}
-    <div id="ch-b-ai" class="chart small"></div></div>
-  <div class="card"><h3>By human phase</h3>
-    ${what("the same spread by Lumholdt phase (labels give the number of months).",
-      `the best phase for duration was ${best.state} (${n(pc(best["long minus short % ann."]))} a year over ${n(best.months)} months).`)}
-    <div id="ch-b-ph" class="chart small"></div></div>
-  <div class="card"><h3>By human phase × inflation overlay</h3>
-    ${what("the spread split by whether the inflation overlay read high, low or none (no signal) inflation.",
-      "small cells (few months) are noisy; read them as description, not as a rule.")}
-    <div id="ch-b-px" class="chart" style="min-height:320px"></div>
-    ${table(["State", "Months", "Short", "Medium", "Long", "Long − short"], px.map(r => [r.state, r.months, pc(r["BD_S excess % ann."]), pc(r["BD_M excess % ann."]), pc(r["BD_L excess % ann."]), pc(r["long minus short % ann."])]))}</div>`;
+  ${grid(2, [
+    box("By AI regime", "long-minus-short bond return in months the AI called calm vs turbulent.", `<div id="ch-b-ai" class="chart small"></div>`,
+      `long bonds beat short bonds by ${n(pc(g("Turbulent")))} a year after a turbulent signal and by ${n(pc(g("Calm")))} after a calm one.`),
+    box("By human phase", "the same spread by Lumholdt phase (labels give the number of months).", `<div id="ch-b-ph" class="chart small"></div>`,
+      `the best phase for duration was ${best.state} (${n(pc(best["long minus short % ann."]))} a year over ${n(best.months)} months).`),
+  ], "Long minus short, by state")}
+  ${sec("By human phase × inflation overlay", "the spread split by whether the inflation overlay read high, low or none (no signal) inflation.",
+    `<div id="ch-b-px" class="chart" style="min-height:340px"></div>
+    ${table(["State", "Months", "Short", "Medium", "Long", "Long − short"], px.map(r => [r.state, r.months, pc(r["BD_S excess % ann."]), pc(r["BD_M excess % ann."]), pc(r["BD_L excess % ann."]), pc(r["long minus short % ann."])]))}`,
+    "small cells (few months) are noisy; read them as description, not as a rule.")}`;
   plot("ch-b-ai", bar(aiR, r => r.state === "Calm" ? "#56B4E9" : "#D55E00"), { height: 240, yaxis: { ticksuffix: "%" }, showlegend: false });
   plot("ch-b-ph", bar(ph, r => PHASE_COL[r.state] || "#bbb"), { height: 260, yaxis: { ticksuffix: "%" }, showlegend: false });
   plot("ch-b-px", bar(px, r => PHASE_COL[r.state.split(" | ")[0]] || "#bbb"), { height: 330, yaxis: { ticksuffix: "%" }, showlegend: false, xaxis: { tickangle: -35 } });
@@ -447,22 +461,20 @@ PAGES.alts = async el => {
   const sl = T.t44.find(r => r.series.startsWith("ALT sleeve"));
   const worst = fac.reduce((a, x) => (x["Turb-Calm"] < a["Turb-Calm"] ? x : a));
   const bestF = fac.reduce((a, x) => (x["Turb-Calm"] > a["Turb-Calm"] ? x : a));
+  head("Alternatives, factors and sectors", "How the alternatives sleeve, equity factors and sectors behaved in each regime and phase.");
   el.innerHTML = `
   <div class="callout info"><b>Descriptive only.</b> These tables describe history; they are not tested, and no strategy uses them.</div>
-  <div class="card"><h3>Alternatives (monthly, USD)</h3>
-    ${what(`return, risk and correlation with ${REGION_SHORT[R]} equity (converted to ${REGION_SHORT[R]} currency) for each alternative.`,
-      `the 5% ALT sleeve had a Sharpe ratio of ${n(f(sl.Sharpe))} and a worst drawdown of ${n(pc(sl["MaxDD %"]))}, but its correlation with US equity is ${n(f(sl["corr US equity"]))}, so it diversified less than its name suggests.`)}
-    ${table(["Series", "Sample", "CAGR", "Vol", "Sharpe", "Max DD", "Skew", `Corr ${REGION_SHORT[R]} equity`],
-      T.t44.map(r => [r.series, `${r.first} – ${r.last}`, pc(r["CAGR %"]), pc(r["vol %"]), f(r.Sharpe), pc(r["MaxDD %"]), f(r.skew), f(r[ck])]), { left: [1] })}</div>
-  <div class="card"><h3>Alternatives by ${REGION_SHORT[R]} AI regime</h3>
-    ${what(`excess return a year in months the ${REGION_SHORT[R]} AI model called calm vs turbulent.`)}<div id="ch-alt" class="chart small"></div></div>
-  <div class="card"><h3>Factors and sectors by regime and phase (${REGION_SHORT[R]})</h3>
-    ${what("mean excess return (% a year) of equity factors and sectors in each AI state and human phase.",
-      `${worst.series} has the largest turbulent-minus-calm gap (${n(pc(worst["Turb-Calm"]))} a year) and ${bestF.series} the most positive (${n(pc(bestF["Turb-Calm"]))}).`)}
-    <div id="ch-fac" class="chart"></div>
-    ${table(["Series", "Sample", "All", "Calm", "Turbulent", "Turb − calm", ...PHASES], fac.map(r => [r.series, r.sample, f(r.all, 1), f(r.Calm, 1), f(r.Turbulent, 1), f(r["Turb-Calm"], 1), ...PHASES.map(p => f(r[p], 1))]), { left: [1] })}</div>`;
+  ${sec("Alternatives (monthly, USD)", `return, risk and correlation with ${REGION_SHORT[R]} equity (converted to ${REGION_SHORT[R]} currency) for each alternative.`,
+    table(["Series", "Sample", "CAGR", "Vol", "Sharpe", "Max DD", "Skew", `Corr ${REGION_SHORT[R]} equity`],
+      T.t44.map(r => [r.series, `${r.first} – ${r.last}`, pc(r["CAGR %"]), pc(r["vol %"]), f(r.Sharpe), pc(r["MaxDD %"]), f(r.skew), f(r[ck])]), { left: [1] }),
+    `the 5% ALT sleeve had a Sharpe ratio of ${n(f(sl.Sharpe))} and a worst drawdown of ${n(pc(sl["MaxDD %"]))}, but its correlation with US equity is ${n(f(sl["corr US equity"]))}, so it diversified less than its name suggests.`)}
+  ${sec(`Alternatives by ${REGION_SHORT[R]} AI regime`, `excess return a year in months the ${REGION_SHORT[R]} AI model called calm vs turbulent.`, `<div id="ch-alt" class="chart small"></div>`)}
+  ${sec(`Factors and sectors by regime and phase (${REGION_SHORT[R]})`, "mean excess return (% a year) of equity factors and sectors in each AI state and human phase.",
+    `<div id="ch-fac" class="chart"></div>
+    ${table(["Series", "Sample", "All", "Calm", "Turbulent", "Turb − calm", ...PHASES], fac.map(r => [r.series, r.sample, f(r.all, 1), f(r.Calm, 1), f(r.Turbulent, 1), sgc(r["Turb-Calm"], 1), ...PHASES.map(p => f(r[p], 1))]), { left: [1] })}`,
+    `${worst.series} has the largest turbulent-minus-calm gap (${n(pc(worst["Turb-Calm"]))} a year) and ${bestF.series} the most positive (${n(pc(bestF["Turb-Calm"]))}).`)}`;
   plot("ch-alt", ["Calm", "Turbulent"].map((s, i) => ({ type: "bar", name: s, x: ser, y: ser.map(x => (b.find(r => r.series === x && r.state === s) || {})["excess ret % ann"] ?? null),
-    marker: { color: i ? "#D55E00" : "#56B4E9" } })), { barmode: "group", height: 300, yaxis: { ticksuffix: "%" }, xaxis: { tickangle: -25 } });
+    marker: { color: i ? "#D55E00" : "#56B4E9" } })), { barmode: "group", height: 400, legend: { y: -0.62 }, yaxis: { ticksuffix: "%" }, xaxis: { tickangle: -25 } });
   plot("ch-fac", [{ type: "bar", x: fac.map(r => r.series), y: fac.map(r => r["Turb-Calm"]), marker: { color: fac.map(r => r["Turb-Calm"] >= 0 ? "#009E73" : "#D55E00") },
     hovertemplate: "%{x}: %{y:.1f}% a year<extra>turbulent − calm</extra>" }], { height: 300, yaxis: { ticksuffix: "%", title: { text: "turbulent − calm" } }, xaxis: { tickangle: -35 }, showlegend: false });
 };
@@ -486,23 +498,20 @@ PAGES.lab = async el => {
   if (!S[key]) S[key] = A.map(a => Math.round(10 * (c6040["w " + a] || 0)) * 10);
   let wts = S[key];
   if (!L._idx.has(wts.join(","))) wts = S[key] = A.map(a => Math.round(10 * (c6040["w " + a] || 0)) * 10);
+  head("Build your own", `Mix the ${REGION_SHORT[R]} investor's assets in 10% steps and see how that mix would have done, against every other mix on the grid.`);
   el.innerHTML = `
   <div class="callout"><b>Hindsight warning.</b> ${esc(L.hindsight_warning)} Sample ${L.sample[0]} to ${L.sample[1]}; ${n(N.toLocaleString("en-US"))} mixes.</div>
-  <div class="grid2">
-    <div class="card"><h3>Your mix (${REGION_SHORT[R]})</h3>
-      ${what("weights in 10% steps; cash takes whatever is left so the mix sums to 100%.")}
-      <div class="sliders" id="sliders"></div>
-      <div class="stats" id="lab-stats"></div>
-      <p class="what" id="lab-means"></p></div>
-    <div class="card"><h3>Where it sits in the grid</h3>
-      ${what("every grid mix by volatility and annual return (grey), your mix (blue), and reference portfolios.",
-        `60/40 beats ${n(pc(c6040["pct of grid with lower Sharpe"], 0))} of the grid on Sharpe and the Permanent portfolio ${n(pc(perm["pct of grid with lower Sharpe"], 0))}.`)}
-      <div id="ch-lab" class="chart" style="min-height:380px"></div>
-      <p class="note">The four SAA profile points come from the backtest (${"S0 buy-and-hold"}, annual SAA reviews, Jan 2006 onwards), so their sample differs from the grid's. The Permanent portfolio (25% each) is not on the 10% grid.</p></div>
-  </div>
-  <div class="card"><h3>Reference mixes</h3>
-    ${table(["Mix", "CAGR", "Vol", "Sharpe", "Max DD", "Beats % of grid (Sharpe)"], c4.map(r => [r.mix, pc(r["CAGR %"]), pc(r["Vol %"]), f(r.Sharpe), pc(r["Max DD %"]), pc(r["pct of grid with lower Sharpe"])]))
-      + table(["SAA profile (S0, backtest)", "CAGR", "Vol", "Sharpe", "Max DD"], saa.map(r => [r.profile, pc(r["CAGR %"]), pc(r["Vol %"]), f(r.Sharpe), pc(r["Max DD %"])]))}</div>`;
+  ${grid(2, [
+    box(`Your mix (${REGION_SHORT[R]})`, "weights in 10% steps; cash takes whatever is left so the mix sums to 100%.",
+      `<div class="sliders" id="sliders"></div><div class="stats" id="lab-stats"></div><p class="means" id="lab-means"></p>`),
+    box("Where it sits in the grid", "every grid mix by volatility and annual return (grey), your mix (navy), and reference portfolios.",
+      `<div id="ch-lab" class="chart" style="min-height:380px"></div>
+      <p class="note">The four SAA profile points come from the backtest (S0 buy-and-hold, annual SAA reviews, Jan 2006 onwards), so their sample differs from the grid's. The Permanent portfolio (25% each) is not on the 10% grid.</p>`,
+      `60/40 beats ${n(pc(c6040["pct of grid with lower Sharpe"], 0))} of the grid on Sharpe and the Permanent portfolio ${n(pc(perm["pct of grid with lower Sharpe"], 0))}.`),
+  ])}
+  ${sec("Reference mixes", "standard mixes on the same sample, and the four SAA profiles from the backtest.",
+    table(["Mix", "CAGR", "Vol", "Sharpe", "Max DD", "Beats % of grid (Sharpe)"], c4.map(r => [r.mix, pc(r["CAGR %"]), pc(r["Vol %"]), f(r.Sharpe), pc(r["Max DD %"]), pc(r["pct of grid with lower Sharpe"])]))
+      + table(["SAA profile (S0, backtest)", "CAGR", "Vol", "Sharpe", "Max DD"], saa.map(r => [r.profile, pc(r["CAGR %"]), pc(r["Vol %"]), f(r.Sharpe), pc(r["Max DD %"])])))}`;
   const nonCash = A.filter(a => a !== "CASH");
   document.getElementById("sliders").innerHTML = A.map((a, i) => `<div class="slider-row"><span>${assetName(a, R)}</span>
     <input type="range" min="0" max="100" step="10" value="${wts[i]}" id="sl-${a}" ${a === "CASH" ? "disabled" : ""} aria-label="${assetName(a, R)} weight">
@@ -516,12 +525,12 @@ PAGES.lab = async el => {
     document.getElementById("lab-means").innerHTML = `<b>What it means:</b> this mix's Sharpe ratio is higher than ${n(pct)} of the grid (a range because grid Sharpe ratios are stored rounded, so ties are possible). Remember the grid ranks the past with hindsight; it does not pick a winner for the future.`;
     A.forEach((a, k) => { document.getElementById("v-" + a).textContent = wts[k] + "%"; document.getElementById("sl-" + a).value = wts[k]; });
     plot("ch-lab", [
-      { type: "scatter", mode: "markers", x: M["Vol %"], y: M["CAGR %"], marker: { size: 3, color: "rgba(120,128,140,0.18)" }, name: "Grid mixes", hoverinfo: "skip" },
+      { type: "scatter", mode: "markers", x: M["Vol %"], y: M["CAGR %"], marker: { size: 3, color: "rgba(120,128,140,0.16)" }, name: "Grid mixes", hoverinfo: "skip" },
       { type: "scatter", mode: "markers+text", x: c4.map(r => r["Vol %"]), y: c4.map(r => r["CAGR %"]), text: c4.map(r => /^(60\/40|Permanent)/.test(r.mix) ? r.mix.split(" (")[0] : ""),
-        customdata: c4.map(r => r.mix), textposition: "middle right", textfont: { size: 11 }, marker: { size: 9, color: "#E69F00", symbol: "diamond" }, name: "Reference mixes", hovertemplate: "%{customdata}<extra></extra>" },
+        customdata: c4.map(r => r.mix), textposition: "middle right", textfont: { size: 11, color: "#3a414c" }, marker: { size: 9, color: "#3a414c", symbol: "diamond" }, name: "Reference mixes", hovertemplate: "%{customdata}: CAGR %{y:.1f}%, vol %{x:.1f}%<extra></extra>" },
       { type: "scatter", mode: "markers", x: saa.map(r => r["Vol %"]), y: saa.map(r => r["CAGR %"]), customdata: saa.map(r => r.profile),
-        marker: { size: 9, color: "#009E73", symbol: "square" }, name: "SAA profiles (backtest)", hovertemplate: "SAA %{customdata}<extra></extra>" },
-      { type: "scatter", mode: "markers", x: [M["Vol %"][i]], y: [M["CAGR %"][i]], marker: { size: 15, color: "#0072B2", line: { color: "#fff", width: 2 } }, name: "Your mix" },
+        marker: { size: 9, color: COL["S0 Buy-and-hold SAA"], symbol: "square" }, name: "SAA profiles (backtest)", hovertemplate: "SAA %{customdata}: CAGR %{y:.1f}%, vol %{x:.1f}%<extra></extra>" },
+      { type: "scatter", mode: "markers", x: [M["Vol %"][i]], y: [M["CAGR %"][i]], marker: { size: 15, color: ACCENT, line: { color: "#fff", width: 2 } }, name: "Your mix", hovertemplate: "Your mix: CAGR %{y:.1f}%, vol %{x:.1f}%<extra></extra>" },
     ], { height: 380, xaxis: { type: "linear", title: { text: "volatility % a year" } }, yaxis: { type: "linear", title: { text: "CAGR %" } }, legend: { y: -0.2 } });
   };
   nonCash.forEach(a => {
@@ -548,26 +557,25 @@ PAGES.forward = async el => {
   const x = fan[0].map((_, i) => i + 1);
   const band = (lo, hi, c, name) => [{ x, y: fan[hi], mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
     { x, y: fan[lo], mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: c, name }];
+  head("Forward view", `Five-year scenarios for a ${P} investor in ${REGIONS[R]}, built from each strategy's own past returns.`);
   el.innerHTML = `
   <div class="callout"><b>Scenario analysis, not a forecast.</b> The fan resamples the strategy's own past monthly returns in blocks, weighted towards months whose regime looked like today's (P_turb ${n(Math.round(row["P_turb today"] * 100) + "%")}).</div>
-  <div class="controls" style="padding-top:0"><div><span class="ctl-label">Strategy</span><span class="seg" id="seg-fan"></span></div></div>
-  <div class="card"><h3>Five-year wealth fan: ${P}, ${REGION_SHORT[R]}, ${PLAIN[s]}</h3>
-    ${what("the median path of 1 unit invested (line), the middle 50% of scenarios (dark band) and 90% of scenarios (light band).",
-      `the median scenario returns ${n(pc(row["median ann. %"]))} a year; the bad (5th percentile) case ${n(pc(row["bad (5th pct) ann. %"]))} and the good (95th) ${n(pc(row["good (95th pct) ann. %"]))}. ${n(pc(row["P(loss over 5y) %"]))} of scenarios lose money over five years.`)}
-    <div id="ch-fan" class="chart" style="min-height:360px"></div></div>
-  <div class="grid2">
-    <div class="card"><h3>Scenario statistics</h3>
-      ${table(["Measure", "Value"], [["Chance of a loss over 5 years", pc(row["P(loss over 5y) %"])], ["Bad case (5th pct), % a year", pc(row["bad (5th pct) ann. %"])],
+  <div class="controls sub-controls" style="margin-top:32px"><div><span class="ctl-label">Strategy</span><span class="seg" id="seg-fan"></span></div></div>
+  ${sec(`Five-year wealth fan: ${P}, ${REGION_SHORT[R]}, ${PLAIN[s]}`, "the median path of 1 unit invested (line), the middle 50% of scenarios (dark band) and 90% of scenarios (light band).",
+    `<div id="ch-fan" class="chart" style="min-height:380px"></div>`,
+    `the median scenario returns ${n(pc(row["median ann. %"]))} a year; the bad (5th percentile) case ${n(pc(row["bad (5th pct) ann. %"]))} and the good (95th) ${n(pc(row["good (95th pct) ann. %"]))}. ${n(pc(row["P(loss over 5y) %"]))} of scenarios lose money over five years.`)}
+  ${grid(2, [
+    box("Scenario statistics", "", table(["Measure", "Value"], [["Chance of a loss over 5 years", pc(row["P(loss over 5y) %"])], ["Bad case (5th pct), % a year", pc(row["bad (5th pct) ann. %"])],
         ["Median, % a year", pc(row["median ann. %"])], ["Good case (95th pct), % a year", pc(row["good (95th pct) ann. %"])], ["Median max drawdown", pc(row["median max DD %"])],
-        ["Chance the drawdown exceeds the profile limit", pc(row["P(max DD worse than tolerance) %"])]])}</div>
-    <div class="card"><h3>Calibration: did past bands hold?</h3>
-      ${what("from each of " + n(cal.starts) + " past start months, a band built only from earlier data, checked against what happened next.",
-        `actual 5-year outcomes fell inside the 5–95% band ${n(pc(cal.coverage_pct))} of the time (target 90%), below it ${n(pc(cal.below_pct))} and above it ${n(pc(cal.above_pct))}.`)}</div>
-  </div>`;
+        ["Chance the drawdown exceeds the profile limit", pc(row["P(max DD worse than tolerance) %"])]])),
+    box("Calibration: did past bands hold?", "from each of " + n(cal.starts) + " past start months, a band built only from earlier data, checked against what happened next.", "",
+      `actual 5-year outcomes fell inside the 5–95% band ${n(pc(cal.coverage_pct))} of the time (target 90%), below it ${n(pc(cal.below_pct))} and above it ${n(pc(cal.above_pct))}.`),
+  ], "Scenario detail")}`;
   seg("seg-fan", ["S0", "S1", "S2", "S3"].map(k => [k, PLAIN[k]]), s, k => { S.fanStrat = k; save(); render(); });
-  plot("ch-fan", band(0, 4, "rgba(0,114,178,0.12)", "5–95%").concat(band(1, 3, "rgba(0,114,178,0.28)", "25–75%"))
-    .concat([{ x, y: fan[2], mode: "lines", line: { color: "#0072B2", width: 2.2 }, name: "median" }]),
-    { height: 360, xaxis: { title: { text: "months ahead" } }, yaxis: { title: { text: "wealth (start = 1)" } } });
+  const fc = COL[full], rgba = a => `rgba(${parseInt(fc.slice(1, 3), 16)},${parseInt(fc.slice(3, 5), 16)},${parseInt(fc.slice(5, 7), 16)},${a})`;
+  plot("ch-fan", band(0, 4, rgba(0.13), "5–95%").concat(band(1, 3, rgba(0.3), "25–75%"))
+    .concat([{ x, y: fan[2], mode: "lines", line: { color: fc, width: 2.2 }, name: "median", hovertemplate: "month %{x}: median wealth %{y:.2f}<extra></extra>" }]),
+    { height: 380, xaxis: { title: { text: "months ahead" } }, yaxis: { title: { text: "wealth (start = 1)" } } });
 };
 
 // ================================================================== 8 EVIDENCE
@@ -579,11 +587,10 @@ function ciLevelsCard(T) {
   const tot = lv => c.reduce((s, x) => s + x[`excl. zero at ${lv}`], 0);
   const h1 = c.filter(x => x.hypothesis === "H1" && x["excl. zero at 90%"] > 0);
   const h1txt = h1.map(x => `${REGION_SHORT[x.region]}'s H1 verdict ${x["excl. zero at 99%"] ? "holds at 99%" : x["excl. zero at 95%"] ? "holds at 95% but not 99%" : "holds at 90% only"}`).join("; ");
-  return `<div class="card"><h3>Does the verdict hold at stricter confidence?</h3>
-    ${what("how many intervals exclude zero at the pre-registered 90% level and at 95% and 99%, from the same 2,000 bootstrap draws (Sharpe and CE rows for H2 and H3, the GMM-vs-human Brier row for H1). Stricter levels can only remove verdicts, never add them.",
-      `${n(tot("90%"))} intervals exclude zero at 90%, ${n(tot("95%"))} at 95% and ${n(tot("99%"))} at 99%${h1txt ? "; " + h1txt : ""}. The 90% level remains the primary test.`)}
-    ${table(["Hypothesis", "Region", "Rows", "Excl. zero at 90%", "95%", "99%"],
-      c.map(x => [HYP_LABEL[x.hypothesis] || x.hypothesis, REGION_SHORT[x.region], x.rows, x["excl. zero at 90%"], x["excl. zero at 95%"], x["excl. zero at 99%"]]), { left: [1] })}</div>`;
+  return sec("Does the verdict hold at stricter confidence?", "how many intervals exclude zero at the pre-registered 90% level and at 95% and 99%, from the same 2,000 bootstrap draws (Sharpe and CE rows for H2 and H3, the GMM-vs-human Brier row for H1). Stricter levels can only remove verdicts, never add them.",
+    table(["Hypothesis", "Region", "Rows", "Excl. zero at 90%", "95%", "99%"],
+      c.map(x => [HYP_LABEL[x.hypothesis] || x.hypothesis, REGION_SHORT[x.region], x.rows, x["excl. zero at 90%"], x["excl. zero at 95%"], x["excl. zero at 99%"]]), { left: [1] }),
+    `${n(tot("90%"))} intervals exclude zero at 90%, ${n(tot("95%"))} at 95% and ${n(tot("99%"))} at 99%${h1txt ? "; " + h1txt : ""}. The 90% level remains the primary test.`);
 }
 PAGES.evidence = async el => {
   const [T, meta] = await Promise.all([J("tables_evidence"), J("meta")]);
@@ -595,59 +602,54 @@ PAGES.evidence = async el => {
     const rows = PROFILES.map(p => d(r, p, c));
     return { pos: rows.filter(x => x["Sharpe 90% CI low"] > 0).length, neg: rows.filter(x => x["Sharpe 90% CI high"] < 0).length };
   };
-  const cell = x => `${sg(x["Sharpe diff"], 3)} <span class="note">[${sg(x["Sharpe 90% CI low"], 3)}, ${sg(x["Sharpe 90% CI high"], 3)}]</span>`;
+  const cell = x => `${sgc(x["Sharpe diff"], 3)} <span class="note">[${sg(x["Sharpe 90% CI low"], 3)}, ${sg(x["Sharpe 90% CI high"], 3)}]</span>`;
   const words = (c, a, b) => c.neg ? `${a} worse in ${n(c.neg)} of 4 profiles` + (c.pos ? `, better in ${n(c.pos)}` : "") : c.pos ? `${a} better in ${n(c.pos)} of 4 profiles` : `${a} no different from ${b} in any profile`;
   const plac = regs.map(r => ({ r, p: T.t47.find(x => x.region === r), real: d(r, "Balanced", "S2 - S0") }));
   const dsr = T.t39.filter(x => x.profile === "Balanced" && STRATS.includes(x.strategy));
   const stale = (T.t31a.find(x => x.region === "IN" && x.state === "Neutral (stale)") || {}).months;
   const alt = T.t44.find(x => x.series.startsWith("ALT sleeve"));
+  head("Does the evidence agree?", "The three pre-registered hypotheses, tested per region with 90% block-bootstrap intervals. An interval that includes zero means no clear difference.");
   el.innerHTML = `
-  <p class="page-intro">The three pre-registered hypotheses, tested per region with 90% block-bootstrap intervals. An interval that includes zero means "no clear difference".</p>
-  <div class="card"><h3>H1 — Does the AI predict next-month turbulence better than the human phase read?</h3>
-    ${what("Brier score difference (AI minus human; lower Brier is better, so a positive value means the AI forecast was worse).",
-      regs.map((r, i) => `${REGION_SHORT[r]}: <span class="tag ${h1v(h1[i])[0]}">${h1v(h1[i])[1]}</span> (${n(sg(h1[i].diff, 3))}, ${n(ciTxt(h1[i]["90% CI low"], h1[i]["90% CI high"]))})`).join("; ") + ".")}
-    ${table(["Region", "Months", "AI − human Brier", "90% CI", "Verdict"], regs.map((r, i) => [REGIONS[r], h1[i].months, sg(h1[i].diff, 3), `${sg(h1[i]["90% CI low"], 3)} to ${sg(h1[i]["90% CI high"], 3)}`,
-      `<span class="tag ${h1v(h1[i])[0]}">${h1v(h1[i])[1]}</span>` + (excl0(h1[i]["90% CI low"], h1[i]["90% CI high"]) ? " (interval excludes zero)" : " (interval includes zero)")]))}</div>
-  <div class="card"><h3>H2 — Do AI tilts beat human rule tilts (same bands, data and costs)?</h3>
-    ${what("Sharpe difference S2 − S1 (AI minus human) and S3 − S1 (man + machine minus human) with 90% CIs, every region and profile.",
-      regs.map(r => `${REGION_SHORT[r]}: ${words(cnt(r, "S2 - S1"), "AI", "human rules")}`).join("; ") + ".")}
-    ${table(["Region", "Profile", "S2 − S1 Sharpe [90% CI]", "S3 − S1 Sharpe [90% CI]", "S2 − S1 CE bp/yr [90% CI]"],
+  ${sec("H1: does the AI predict next-month turbulence better than the human phase read?", "Brier score difference (AI minus human; lower Brier is better, so a positive value means the AI forecast was worse).",
+    table(["Region", "Months", "AI − human Brier", "90% CI", "Verdict"], regs.map((r, i) => [REGIONS[r], h1[i].months, sg(h1[i].diff, 3), `${sg(h1[i]["90% CI low"], 3)} to ${sg(h1[i]["90% CI high"], 3)}`,
+      `<span class="tag ${h1v(h1[i])[0]}">${h1v(h1[i])[1]}</span>` + (excl0(h1[i]["90% CI low"], h1[i]["90% CI high"]) ? " (interval excludes zero)" : " (interval includes zero)")])),
+    regs.map((r, i) => `${REGION_SHORT[r]}: <span class="tag ${h1v(h1[i])[0]}">${h1v(h1[i])[1]}</span> (${n(sg(h1[i].diff, 3))}, ${n(ciTxt(h1[i]["90% CI low"], h1[i]["90% CI high"]))})`).join("; ") + ".")}
+  ${sec("H2: do AI tilts beat human rule tilts (same bands, data and costs)?", "Sharpe difference S2 − S1 (AI minus human) and S3 − S1 (man + machine minus human) with 90% CIs, every region and profile.",
+    table(["Region", "Profile", "S2 − S1 Sharpe [90% CI]", "S3 − S1 Sharpe [90% CI]", "S2 − S1 CE bp/yr [90% CI]"],
       regs.flatMap(r => PROFILES.map(p => { const a = d(r, p, "S2 - S1"), b = d(r, p, "S3 - S1");
-        return [REGION_SHORT[r], p, cell(a), cell(b), `${sg(a["CE diff (bp/yr)"], 0)} <span class="note">[${sg(a["CE 90% CI low"], 0)}, ${sg(a["CE 90% CI high"], 0)}]</span>`]; })), { left: [1] })}</div>
-  <div class="card"><h3>H3 — Does either beat buy-and-hold and the benchmarks?</h3>
-    ${what("Sharpe differences vs buy-and-hold (S0) and of S0 vs 60/40, with 90% CIs.",
-      regs.map(r => `${REGION_SHORT[r]}: human rules ${words(cnt(r, "S1 - S0"), "", "buy-and-hold").replace(/^ /, "")}; AI ${words(cnt(r, "S2 - S0"), "", "buy-and-hold").replace(/^ /, "")}`).join(". ") + ".")}
-    ${table(["Region", "Profile", "S1 − S0", "S2 − S0", "S0 − 60/40"], regs.flatMap(r => PROFILES.map(p => [REGION_SHORT[r], p, cell(d(r, p, "S1 - S0")), cell(d(r, p, "S2 - S0")), cell(d(r, p, "S0 - 60/40"))])), { left: [1] })}</div>
+        return [REGION_SHORT[r], p, cell(a), cell(b), `${sgc(a["CE diff (bp/yr)"], 0)} <span class="note">[${sg(a["CE 90% CI low"], 0)}, ${sg(a["CE 90% CI high"], 0)}]</span>`]; })), { left: [1] }),
+    regs.map(r => `${REGION_SHORT[r]}: ${words(cnt(r, "S2 - S1"), "AI", "human rules")}`).join("; ") + ".")}
+  ${sec("H3: does either beat buy-and-hold and the benchmarks?", "Sharpe differences vs buy-and-hold (S0) and of S0 vs 60/40, with 90% CIs.",
+    table(["Region", "Profile", "S1 − S0", "S2 − S0", "S0 − 60/40"], regs.flatMap(r => PROFILES.map(p => [REGION_SHORT[r], p, cell(d(r, p, "S1 - S0")), cell(d(r, p, "S2 - S0")), cell(d(r, p, "S0 - 60/40"))])), { left: [1] }),
+    regs.map(r => `${REGION_SHORT[r]}: human rules ${words(cnt(r, "S1 - S0"), "", "buy-and-hold").replace(/^ /, "")}; AI ${words(cnt(r, "S2 - S0"), "", "buy-and-hold").replace(/^ /, "")}`).join(". ") + ".")}
   ${ciLevelsCard(T)}
-  <div class="grid2">
-    <div class="card"><h3>Placebo: what does noise look like?</h3>
-      ${what("20 simulated datasets per region with unpredictable returns, run through the same pipeline; the range of S2 − S0 Sharpe differences that pure noise produces.",
-        plac.map(x => `${REGION_SHORT[x.r]} real ${n(sg(x.real["Sharpe diff"], 3))} vs noise 5th–95th ${n(sg(x.p["S2-S0 p5"], 3))} to ${n(sg(x.p["S2-S0 p95"], 3))}${x.real["Sharpe diff"] < x.p["S2-S0 p5"] ? " (below the noise range)" : ""}`).join("; ") + ". The AI return gate opened on noise in " + plac.map(x => n(pc(x.p["any gate on % (mean)"], 0))).join(" / ") + " of years.")}
-      ${table(["Region", "Gate on, noise (% yrs)", "Gate on, real LR / GBM", "S2 − S0 noise p5–p95", "S2 − S0 real (Balanced)"], plac.map(x => [REGION_SHORT[x.r], pc(x.p["any gate on % (mean)"]), `${pc(x.p["real data LR on %"])} / ${pc(x.p["real data GBM on %"])}`, `${sg(x.p["S2-S0 p5"], 3)} to ${sg(x.p["S2-S0 p95"], 3)}`, sg(x.real["Sharpe diff"], 3)]))}</div>
-    <div class="card"><h3>Deflated Sharpe ratio (Balanced)</h3>
-      ${what(`the probability that a Sharpe ratio beats the best of ${n(dsr[0]["trials N"])} unskilled trials (every variant tried, v1 and v2).`,
-        `the luck benchmark is a Sharpe of ${n(f(dsr[0]["expected max Sharpe of N unskilled trials"]))}.`)}
-      ${table(["Region", "Strategy", "Sharpe", "Deflated Sharpe prob."], dsr.map(x => [REGION_SHORT[x.region], SHORT[x.strategy], f(x.Sharpe), f(x["Deflated Sharpe probability"])]))}</div>
-  </div>
-  <div class="card"><h3>Limitations</h3>
-    <ul class="flags">
+  ${grid(1, [
+    box("Placebo: what does noise look like?", "20 simulated datasets per region with unpredictable returns, run through the same pipeline; the range of S2 − S0 Sharpe differences that pure noise produces.",
+      table(["Region", "Gate on, noise (% yrs)", "Gate on, real LR / GBM", "S2 − S0 noise p5–p95", "S2 − S0 real (Balanced)"], plac.map(x => [REGION_SHORT[x.r], pc(x.p["any gate on % (mean)"]), `${pc(x.p["real data LR on %"])} / ${pc(x.p["real data GBM on %"])}`, `${sg(x.p["S2-S0 p5"], 3)} to ${sg(x.p["S2-S0 p95"], 3)}`, sgc(x.real["Sharpe diff"], 3)])),
+      plac.map(x => `${REGION_SHORT[x.r]} real ${n(sg(x.real["Sharpe diff"], 3))} vs noise 5th–95th ${n(sg(x.p["S2-S0 p5"], 3))} to ${n(sg(x.p["S2-S0 p95"], 3))}${x.real["Sharpe diff"] < x.p["S2-S0 p5"] ? " (below the noise range)" : ""}`).join("; ") + ". The AI return gate opened on noise in " + plac.map(x => n(pc(x.p["any gate on % (mean)"], 0))).join(" / ") + " of years."),
+    box("Deflated Sharpe ratio (Balanced)", `the probability that a Sharpe ratio beats the best of ${n(dsr[0]["trials N"])} unskilled trials (every variant tried, v1 and v2).`,
+      table(["Region", "Strategy", "Sharpe", "Deflated Sharpe prob."], dsr.map(x => [REGION_SHORT[x.region], SHORT[x.strategy], f(x.Sharpe), f(x["Deflated Sharpe probability"])])),
+      `the luck benchmark is a Sharpe of ${n(f(dsr[0]["expected max Sharpe of N unskilled trials"]))}.`),
+  ], "Luck checks")}
+  ${sec("Limitations", "", `<ul class="flags" style="margin:0">
       <li><b>Holiday fix (D52).</b> A bug blanked 21-day inputs around European and Indian holidays; fixed before this freeze, and the before/after is logged.</li>
       <li><b>India macro is stale from 2025:</b> the human phase reads "Neutral (stale)" in ${n(stale)} months.</li>
       <li><b>India has no medium-tenor bond:</b> no medium-tenor Indian bond index with history before 2018 was accessible (CCIL is geo-restricted from where the study ran); India uses a long bond and T-bills.</li>
       <li><b>Chronos not rerun:</b> the v1 Chronos volatility cache was verified unchanged (D54) and not rerun for v2.</li>
       <li><b>CVSIX labelling:</b> Calamos Market Neutral Income is a relative-value fund with convertible-arbitrage heritage, not pure convertible arbitrage.</li>
       <li><b>Alternatives are not very alternative:</b> the ALT sleeve's correlation with US equity is ${n(f(alt["corr US equity"]))}.</li>
-    </ul></div>
-  <details class="card"><summary>Appendix: v1 global design (robustness)</summary>
-    ${what("the original single-portfolio design (nine global asset classes, volatility targeting with ML forecasts), kept frozen as a robustness check.")}
-    ${table(["Profile", "Strategy", "CAGR", "Vol", "Sharpe", "Max DD", "CE (γ)"], T.v1.map(x => [x.profile, x.strategy, pc(x["CAGR %"]), pc(x["Vol %"]), f(x.Sharpe), pc(x["Max DD %"]), pc(x["CE at profile gamma %"], 2)]), { left: [1] })}</details>`;
+    </ul>`)}
+  <section class="sec"><details class="card"><summary>Appendix: v1 global design (robustness)</summary>
+    ${shows("the original single-portfolio design (nine global asset classes, volatility targeting with ML forecasts), kept frozen as a robustness check.")}
+    ${table(["Profile", "Strategy", "CAGR", "Vol", "Sharpe", "Max DD", "CE (γ)"], T.v1.map(x => [x.profile, x.strategy, pc(x["CAGR %"]), pc(x["Vol %"]), f(x.Sharpe), pc(x["Max DD %"]), pc(x["CE at profile gamma %"], 2)]), { left: [1] })}</details></section>`;
 };
 
 // ================================================================== 9 METHODS
 PAGES.methods = async el => {
   const meta = await J("meta");
+  head("Methods and AI use", "How the data become signals, signals become weights, and weights become the results on this site.");
   el.innerHTML = `
-  <div class="card"><h3>Pipeline</h3>
+  ${sec("Pipeline", "", `
     <div class="pipe">
       <div class="box"><b>Data</b>Monthly home-currency returns; first-release macro; daily market series. Only data dated on or before each decision date.</div><span class="arrow">→</span>
       <div class="box"><b>Signals</b>Growth and inflation scores, local volatility, trend, turbulence inputs.</div><span class="arrow">→</span>
@@ -656,27 +658,25 @@ PAGES.methods = async el => {
       <div class="box"><b>Gate</b>AI tilts only when the models beat a simple twin.</div><span class="arrow">→</span>
       <div class="box"><b>Weights</b>Tilts inside the profile's bands; ex-ante risk check; S3 blends S1 and S2.</div><span class="arrow">→</span>
       <div class="box"><b>Evaluation</b>Net returns, bootstrap intervals, Deflated Sharpe, placebo, Monte Carlo.</div>
-    </div></div>
-  <div class="grid2">
-    <div class="card"><h3>The gate in three lines</h3>
-      <ol class="flags" style="padding-left:18px;list-style:decimal">
+    </div>`)}
+  ${grid(2, [
+    box("The gate in three lines", "", `<ol class="flags" style="padding-left:18px;list-style:decimal">
         <li>Each January, each AI return model is scored on past data against a simple rule-based twin.</li>
         <li>If no model beats the twin, the AI return tilt for that year is zero (the AI stays at the strategic weights).</li>
         <li>If a model passes, its probability is shrunk towards 50% and turned into a tilt inside the same bands the human uses.</li>
-      </ol></div>
-    <div class="card"><h3>Look-ahead protections</h3>
-      <ul class="flags">
+      </ol>`),
+    box("Look-ahead protections", "", `<ul class="flags">
         <li>Walk-forward: models refit each January on an expanding window only.</li>
         <li>Macro data enter at first release, with publication lags.</li>
         <li>Weights decided at month-end trade the next day; costs on every non-cash leg.</li>
         <li>A unit test perturbs every input after a cut-off date and checks that nothing dated before it moves.</li>
         <li>Every variant tried is counted in the Deflated Sharpe trial count.</li>
-      </ul></div>
-  </div>
-  <div class="card"><h3>Generative AI disclosure</h3>
+      </ul>`),
+  ], "How it works")}
+  <section class="sec"><h2>Generative AI disclosure</h2><div class="card">
     <ul class="flags">
       <li><b>Claude (Anthropic)</b> was used for coding assistance and review. Every design choice and result was checked by the author.</li>
       <li><b>Gemini (Google)</b> writes the display-only summary on the Today page. Its input is built only from the frozen tables, every number it writes is checked against that input, and the full prompt and validator trace are shown. No generated text enters any data, signal, weight or result.</li>
     </ul>
-    <p class="note">Data on this site: ${esc(meta.built_from)}. Raw index levels and raw returns of licensed series are not published here; only portfolio values and aggregated statistics.</p></div>`;
+    <p class="note">Data on this site: ${esc(meta.built_from)}. Raw index levels and raw returns of licensed series are not published here; only portfolio values and aggregated statistics.</p></div></section>`;
 };

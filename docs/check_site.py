@@ -4,7 +4,7 @@
 
 Serves docs/ on a local port, then: loads every tab (no console errors, every JSON fetch OK),
 tests the questionnaire with three answer sets, saves 1280x800 screenshots to
-outputs/v2/figures/dashboard_<page>.png, and spot-checks 20 random numbers shown on the site
+outputs/v2/figures/dashboard_<page>.png (plus a 375 px full-page dashboard_today_mobile.png), and spot-checks 20 random numbers shown on the site
 against paper_numbers_v2.json and the docs/data JSON. Exit 1 on any failure.
 """
 import functools
@@ -125,6 +125,8 @@ def main():
             mob.goto(url + "#" + name)
             mob.wait_for_function("!document.querySelector('#page .loading')", timeout=15000)
             mob.wait_for_timeout(400)
+            if name == "today":
+                mob.screenshot(path=str(FIG / "dashboard_today_mobile.png"), full_page=True)
             sw = mob.evaluate("document.documentElement.scrollWidth")
             if sw > 376:
                 fails.append(f"mobile: {name} scrolls horizontally ({sw}px)")

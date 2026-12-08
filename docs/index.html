@@ -5,31 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human vs AI Allocation</title>
 <meta name="description" content="Educational research dashboard: a human macro framework (Lumholdt's four phases) vs AI regime models for US, European and Indian investors.">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
 <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
 <script defer src="js/app.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <div class="brand">Human vs AI <span>· regime-aware allocation for US, European and Indian investors</span></div>
-    <div class="status" id="status">Loading data…</div>
+<header class="site-head">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">Human vs AI <span>Regime-aware allocation · US, Europe, India</span></div>
+      <div class="status" id="status">Loading data…</div>
+    </div>
   </div>
+  <nav class="tabs" aria-label="Pages">
+    <div class="wrap" id="nav">
+      <a href="#today" data-page="today">Today</a>
+      <a href="#strategies" data-page="strategies">Human vs AI</a>
+      <a href="#regimes" data-page="regimes">Regimes</a>
+      <a href="#bonds" data-page="bonds">Bonds</a>
+      <a href="#alts" data-page="alts">Alternatives</a>
+      <a href="#lab" data-page="lab">Build your own</a>
+      <a href="#forward" data-page="forward">Forward view</a>
+      <a href="#evidence" data-page="evidence">Evidence</a>
+      <a href="#methods" data-page="methods">Methods</a>
+    </div>
+  </nav>
 </header>
-<nav class="tabs" aria-label="Pages">
-  <div class="wrap" id="nav">
-    <a href="#today" data-page="today">Today</a>
-    <a href="#strategies" data-page="strategies">Human vs AI</a>
-    <a href="#regimes" data-page="regimes">Regimes</a>
-    <a href="#bonds" data-page="bonds">Bonds and duration</a>
-    <a href="#alts" data-page="alts">Alternatives, factors, sectors</a>
-    <a href="#lab" data-page="lab">Build your own</a>
-    <a href="#forward" data-page="forward">Forward view</a>
-    <a href="#evidence" data-page="evidence">Does the evidence agree?</a>
-    <a href="#methods" data-page="methods">Methods and AI use</a>
-  </div>
-</nav>
 <div class="wrap">
+  <div class="page-head" id="page-head"></div>
   <div class="controls" id="controls">
     <div><span class="ctl-label">Region</span><span class="seg" id="seg-region"></span></div>
     <div id="ctl-profile"><span class="ctl-label">Investor profile</span><span class="seg" id="seg-profile"></span></div>
