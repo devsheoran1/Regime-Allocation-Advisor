@@ -21,30 +21,30 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
 DATA = CODE / "docs" / "data"
-TAB = CODE / "outputs" / "v2" / "tables"
 API = "https://generativelanguage.googleapis.com/v1beta"
 
-PROMPT = '''You are writing a short summary for an educational research dashboard that compares a human macro framework (Lumholdt's four business-cycle phases) with AI regime models for a {INVESTOR} investor in {REGION}. Readers are intelligent non-specialists.
+PROMPT = '''You are writing the "Today's view" box on an educational research dashboard, for a {INVESTOR} investor in {REGION}. Readers are intelligent non-specialists.
 
 Use ONLY the facts in DATA. Rules:
-1. Every number you write must be copied exactly as it appears in DATA. Do not round, convert, add, subtract or compute anything new.
+1. Every number and date you write must be copied exactly as it appears in DATA. Do not round, convert, add, subtract or compute anything new.
 2. Describe, never advise: do not use buy, sell, should, recommend, consider, opportunity, or any instruction to the reader.
 3. Do not predict: do not use will, expect, likely to, going forward, outlook, forecast.
-4. Only call a difference "statistically clear" if its ci_excludes_zero is true; if false, say the difference "is within the range of chance".
+4. Do not call anything statistically clear or significant.
 5. Do not explain causes or name events, assets or data that are not in DATA.
-6. Plain English. If you use a technical term (Sharpe ratio, drawdown), explain it in a few words the first time.
+6. Plain English, using the names exactly as DATA writes them.
 
-Return JSON with exactly two fields:
-"today": max 90 words, 3 sentences: (a) what the human framework and the AI each say about the current regime, with dates; (b) how the four strategies' allocations differ today as a result; (c) one sentence on what this does not tell the reader.
-"backtest": max 120 words, 4 sentences: (a) which strategy had the best risk-adjusted return (Sharpe) and its max drawdown; (b) human rules vs AI, with whether the difference is statistically clear; (c) how the strategies compare with buy-and-hold; (d) one plain takeaway about what the evidence shows, without advice.
+Return JSON with exactly one field, "view": at most 2 sentences and at most 50 words in total.
+Sentence 1: what the economy (the phase) and the markets (the AI turbulence probability) say, with the date.
+Sentence 2: how the four managed strategies are positioned in equities today.
 
 DATA:
 {DATA}
 '''
 REGION_TEXT = {"US": "the United States", "EU": "Europe", "IN": "India"}
 REGION_NAME = {"US": "United States", "EU": "Europe", "IN": "India"}
-FIELDS = ("today", "backtest")
-MAX_WORDS = {"today": 90, "backtest": 120}
+FIELDS = ("view",)
+MAX_WORDS = {"view": 50}
+MAX_SENTENCES = {"view": 2}
 BANNED = ["buy", "sell", "should", "recommend", "consider", "opportunity", "will", "expect",
           "likely to", "going forward", "outlook", "forecast"]
 # "Buy-and-hold" is the name of strategy S0 in DATA, not an instruction: it is exempt from "buy" (D55 i)
@@ -103,7 +103,7 @@ def validate(text_json, data_json):
         out = None
         fail("format", "output", f"not JSON ({e.__class__.__name__})")
     if out is not None and (not isinstance(out, dict) or set(out) != set(FIELDS)):
-        fail("format", "output", f"fields {sorted(out) if isinstance(out, dict) else type(out).__name__}, need exactly today, backtest")
+        fail("format", "output", f"fields {sorted(out) if isinstance(out, dict) else type(out).__name__}, need exactly view")
         out = None
     if out is None:
         for c in CHECKS[1:]:
@@ -148,60 +148,33 @@ def validate(text_json, data_json):
         nw = len(text.split())
         if nw > MAX_WORDS[f]:
             fail("length", f, f"{nw} words > {MAX_WORDS[f]}")
+        if len(_sentences(text)) > MAX_SENTENCES[f]:
+            fail("length", f, f"{len(_sentences(text))} sentences > {MAX_SENTENCES[f]}")
     res["fields"] = {f: f not in bad_fields for f in FIELDS}
     res["passed"] = all(res[c]["passed"] for c in CHECKS)
     return res
 
 
 # ------------------------------------------------------------------ input
-def _pct(x, d=1):
-    return f"{x:.{d}f}%"
-
-
-def _sg(x, d=3):
-    return f"{x:+.{d}f}"
-
-
 def build_input(region):
-    import pandas as pd
+    """Today's facts only, every number already formatted as the site shows it."""
     today = json.loads((DATA / "today.json").read_text())
     meta = json.loads((DATA / "meta.json").read_text())
-    t35 = pd.read_csv(TAB / "t35_headline.csv")
-    t36 = pd.read_csv(TAB / "t36_bootstrap_differences.csv")
     T = today["regions"][region]
     W = T["weights"]["Balanced"]
-    names = {"S0": "Buy-and-hold", "S1": "Human rules", "S2": "AI", "S3": "Man + machine (50/50 blend of S1 and S2)"}
-    full = {"S0": "S0 Buy-and-hold SAA", "S1": "S1 Human rules", "S2": "S2 AI", "S3": "S3 Man + Machine"}
-    rows = []
-    for k in ["S0", "S1", "S2", "S3"]:
-        w = W[k]
-        r = t35[(t35.region == region) & (t35.profile == "Balanced") & (t35.strategy == full[k])].iloc[0]
-        rows.append({
-            "code": k, "name": names[k],
-            "equity_weight_today": f"{round(100 * w.get('EQ', 0))}%",
-            "bond_weight_today": f"{round(100 * sum(v for a, v in w.items() if a.startswith('BD_')))}%",
-            "real_asset_weight_today": f"{round(100 * (w.get('COMM', 0) + w.get('GOLD', 0)))}%",
-            "sharpe_ratio": f"{r['Sharpe']:.2f}", "annual_return_cagr": _pct(r["CAGR %"]),
-            "max_drawdown": _pct(r["Max DD %"]), "certainty_equivalent_return": _pct(r["CE at profile gamma %"], 2),
-        })
-    diffs = []
-    for comp, label, kw in [("S2 - S1", "AI minus human rules (S2 - S1), Sharpe ratio", (("ai", "s2"), ("human", "s1"))),
-                            ("S1 - S0", "Human rules minus buy-and-hold (S1 - S0), Sharpe ratio", (("human", "s1"), ("buy-and-hold", "s0")))]:
-        r = t36[(t36.region == region) & (t36.profile == "Balanced") & (t36.comparison == comp)].iloc[0]
-        lo, hi = r["Sharpe 90% CI low"], r["Sharpe 90% CI high"]
-        diffs.append({"name": label, "value": _sg(r["Sharpe diff"]), "ci_level": "90%", "ci_low": _sg(lo), "ci_high": _sg(hi),
-                      "ci_excludes_zero": bool((lo > 0 and hi > 0) or (lo < 0 and hi < 0)), "keywords": [list(k) for k in kw]})
+    names = {"S0": "Buy-and-hold", "S1": "Human analyst", "S2": "AI model", "S3": "Human + AI"}
+    phase = "Neutral (data not current)" if T["human_phase"].startswith("Neutral") else T["human_phase"]
+    p = T["P_turb"]
+    switches = [n for n, on in [("stress switch", T["stress_override"]), ("trend switch", T["below_10m_sma"]),
+                                ("inflation overlay", T["inflation_overlay"] != "none")] if on]
     return {
-        "region": REGION_NAME[region], "investor_profile": "Balanced",
-        "as_of": {"signals_date": meta["signals_as_of"], "holding_month": meta["holding_month_label"],
-                  "market_data_through": meta["market_data_through"],
-                  "backtest_window": f"{meta['backtest_start']} to {meta['backtest_end']}"},
-        "human_framework": {"name": "Lumholdt four business-cycle phases", "current_phase": T["human_phase"]},
-        "ai_model": {"name": "Gaussian mixture regime model", "probability_of_turbulent_regime": f"{round(100 * T['P_turb'])}%",
-                     "reading": "turbulent" if T["P_turb"] >= 0.5 else "calm"},
-        "strategies": rows,
-        "differences": diffs,
-        "costs": "net of trading costs",
+        "region": REGION_NAME[region],
+        "dates": {"signals_as_of": meta["signals_as_of"], "holding_month": meta["holding_month_label"]},
+        "economy_phase_read_by_human_analyst": phase,
+        "markets_ai_turbulence_probability": f"{round(100 * p)}%",
+        "markets_reading": "Calm" if p < 0.4 else "Stressed" if p > 0.6 else "Uncertain",
+        "human_analyst_active_safety_switches": switches or ["none"],
+        "equity_weight_today": {names[k]: f"{round(100 * W[k].get('EQ', 0))}%" for k in names},
     }
 
 
@@ -233,7 +206,10 @@ def generate(key, model, prompt):
     import requests
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-    r = requests.post(f"{API}/models/{model}:generateContent", json=body, headers={"x-goog-api-key": key}, timeout=120)
+    try:
+        r = requests.post(f"{API}/models/{model}:generateContent", json=body, headers={"x-goog-api-key": key}, timeout=60)
+    except requests.exceptions.RequestException as e:
+        raise RuntimeError(e.__class__.__name__)
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     parts = r.json()["candidates"][0]["content"]["parts"]
@@ -268,7 +244,7 @@ def main():
                         raw = generate(key, model, full)
                         break
                     except RuntimeError as e:      # quota or unavailable: next model down the list
-                        print(f"{model}: {e}; trying the next model")
+                        print(f"{model}: {e}; trying the next model", flush=True)
                         models.remove(model)
                         model = None
                         if not models:

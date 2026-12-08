@@ -48,6 +48,8 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | `src/volmodels.py` | EWMA, HAR, gradient-boosting and LSTM forecasts, walk-forward with embargo and inner tuning |
 | `src/portfolio.py` | Equal-risk-contribution weights, vol targeting, regime correlations, daily backtest |
 | `src/evaluation.py` | Performance metrics, QLIKE, Diebold-Mariano, block-bootstrap Sharpe tests |
+| `02_download_extension.py`, `03_download_more.py` | Extension downloads (Europe, India, FX, macro, factors; more assets, ISM, forecasts, Chronos weights) into `data/extension/` and `data/more/` |
+| `08_download_macro.py` | Public series for the dashboard macro table into `data/macro_snapshot/` (display only) |
 | `04_download_cp1.py` | Checkpoint 1 downloads; one folder per provider under `data/`, each with `SHA256.txt` and `download_log.txt` |
 | `05_audit.py` | Data audit (coverage, gaps, stale prices, outliers, cross-source reconciliation, price vs total return) |
 | `src/sources.py` | Parsers for every raw file (read-only) |
@@ -114,6 +116,7 @@ python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuse
 | `src/v2_engine.py` | Profiles (D39), SAA reviews (D40), tactical rules and risk check (D41), benchmarks, toggles (D42) |
 | `src/v2_study.py` | Tasks T1-T9: tables t30-t43, dashboard JSON, `paper_numbers_v2.json` |
 | `src/v2_figures.py` | Figures f30-f34 |
+| `src/v2_ci_levels.py` | t50: 95% and 99% intervals from the same bootstrap draws as the 90% tests (D58) |
 | `src/v2_tier2.py` | Tier 2 (T10-T14): alternatives, factors/sectors, regional lab, placebo, EWMA robustness, v1 badge fixes, H1 CIs |
 
 | Output | Content |
@@ -126,19 +129,21 @@ python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuse
 | `t34e`, `t44*`-`t48*` | H1 bootstrap CIs; alternatives lab; factors and sectors by regime; regional Allocation Lab; placebo; EWMA lambda robustness and v1 badge fixes |
 | `outputs/v2/figures/f30`-`f34` | Regime timelines, correlation heatmaps, cross-region P_turb, cumulative returns, CE difference S2-S1 |
 | `outputs/v2/dashboard/` | regimes, strategies, correlations, montecarlo, today, toggles, lab_US/EU/IN (JSON, each < 5 MB; schema in its README) |
+| `t50*` | Confidence-level robustness (D58) |
+| `paper/build_paper.py`, `paper/check_paper.py` | Paper build and checks |
 | `t49_fix_impact.md` | Internal: before/after of the D52 holiday fix (not a paper table) |
 | `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
 
-## Dashboard (Part B, GitHub Pages)
+## Dashboard (GitHub Pages)
 
 Static site in `docs/` over the frozen v2.1 outputs (no build step, no model runs). See `docs/README.md`.
 
 ```bash
 python run_all.py --dashboard          # copy frozen outputs into docs/data; licensing whitelist + size checks
-python docs/make_commentary.py         # optional Gemini summary (display only, validated); then --dashboard again
+python docs/make_commentary.py         # optional Gemini "Today's view" (display only, validated); then --dashboard again
 python -m tests.test_commentary_validator
-python docs/check_site.py              # headless check + screenshots outputs/v2/figures/dashboard_*.png
-cd docs && python -m http.server 8000  # view locally
+python docs/check_site.py              # headless check + screenshots outputs/v2/figures/dashboard_v3_*.png
+cd docs && python -m http.server 8765  # view locally
 ```
 
 ## Leakage controls

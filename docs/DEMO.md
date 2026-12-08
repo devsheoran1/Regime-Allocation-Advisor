@@ -1,15 +1,14 @@
 # 60-second demo (defense)
 
-Start the site before the slot: `cd docs && python3 -m http.server 8765`, open http://localhost:8765,
-profile **Balanced**. If anything fails, show the screenshots in `outputs/v2/figures/dashboard_*.png`
-(same order as below; `dashboard_today_mobile.png` is the 375 px phone view).
+Start the site before the slot: `cd docs && python3 -m http.server 8765`, open http://localhost:8765.
+If anything fails, show the screenshots in `outputs/v2/figures/dashboard_v3_*.png` (same order).
 
 | # | Click | Say (one sentence) | Fallback screenshot |
 |---|---|---|---|
-| 1 | **Today** (US selected; point at the three region tiles) | "For each region the human Lumholdt phase and the AI's turbulence probability sit side by side, and here is what each strategy holds this month because of them." | `dashboard_today.png` |
-| 2 | **Human vs AI** → region **Europe** | "Same bands, data and costs: in Europe the AI tilts trail the human rules, and the bootstrap interval for that gap excludes zero, so it is not luck." | `dashboard_strategies.png` (US view; Europe numbers on the Evidence page) |
-| 3 | **Regimes** → scroll to **Cross-region panel** | "The regions agree on the regime about three months in four, and when both are turbulent their equity markets move together, so diversification shrinks exactly when it is needed." | `dashboard_regimes.png` |
-| 4 | **Evidence** (page title "Does the evidence agree?") | "Across the three hypotheses the AI is never clearly better: worse than the human read in Europe, no better in the US and India, and a placebo on pure noise shows what luck alone looks like." | `dashboard_evidence.png` |
+| 1 | **Landing** | "I gave a human macro framework and AI models the same money, limits and data, and asked which reads the market better." | `dashboard_v3_landing.png` |
+| 2 | **Find your mix**, answer quickly (United States, then the third option each time, then "Up to 22%") | "Six questions put you in one of four risk profiles, and your largest tolerated decline caps it." | `dashboard_v3_quiz_result.png` |
+| 3 | **See your options**, click **Human analyst** | "The human rules had a smaller drawdown than buy-and-hold, but ended with less money, and the risk-adjusted gaps are within chance." | `dashboard_v3_options_top.png`, `dashboard_v3_options_chart.png` |
+| 4 | Scroll to **Market mood today** and the macro table | "Today the economy reads one way and markets another, and these are the public numbers behind it." | `dashboard_v3_options_mood.png`, `dashboard_v3_options_macro.png` |
+| 5 | **The verdict**, open the second question | "The AI was never clearly better, and in Europe it was worse even at 99% confidence." | `dashboard_v3_verdict.png` |
 
-Time check: about 15 seconds per stop. Do not switch profiles during the demo; every page follows the
-profile chosen at the top.
+Time check: about 12 seconds per stop.

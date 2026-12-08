@@ -18,6 +18,9 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import macro_snapshot  # noqa: E402
+
 CODE = Path(__file__).resolve().parents[1]
 V2 = CODE / "outputs" / "v2"
 DASH = V2 / "dashboard"
@@ -28,22 +31,22 @@ OUT = DOCS / "data"
 COPY = ["today", "regimes", "strategies", "toggles", "correlations", "montecarlo",
         "lab_US", "lab_EU", "lab_IN"]
 
-# frozen tables per tab (file stem -> name in the JSON)
+# frozen tables per page (file stem -> name in the JSON)
 TABLES = {
-    "tables_strategies": {"t35": "t35_headline", "t36": "t36_bootstrap_differences",
-                          "t37": "t37_subperiods", "t41": "t41_toggles"},
+    "tables_options": {"t35": "t35_headline", "t36": "t36_bootstrap_differences", "t37": "t37_subperiods",
+                       "t38": "t38_by_regime_phase", "t42": "t42_forward_view"},
+    "tables_verdict": {"t34e": "t34e_h1_bootstrap", "t35": "t35_headline", "t36": "t36_bootstrap_differences",
+                       "t39": "t39_deflated_sharpe", "t50": "t50_ci_levels", "t50b": "t50b_ci_level_counts"},
     "tables_regimes": {"t31a": "t31a_regime_phase_summary", "t32a": "t32a_asset_stats_by_state",
                        "t33a": "t33a_cross_region_regimes", "t33b": "t33b_cross_region_correlations"},
     "tables_bonds": {"t40": "t40_duration_by_state"},
-    "tables_alts": {"t44": "t44_alternatives", "t44b": "t44b_alternatives_by_regime",
+    "tables_alts": {"t41": "t41_toggles", "t44": "t44_alternatives", "t44b": "t44b_alternatives_by_regime",
                     "t45": "t45_factors_by_regime"},
     "tables_lab": {"t46": "t46_lab_candidates", "t35": "t35_headline"},
     "tables_forward": {"t42": "t42_forward_view", "t42b": "t42b_mc_calibration"},
-    "tables_evidence": {"t34e": "t34e_h1_bootstrap", "t36": "t36_bootstrap_differences",
-                        "t47": "t47_placebo", "t39": "t39_deflated_sharpe", "t35": "t35_headline",
-                        "t31a": "t31a_regime_phase_summary", "t44": "t44_alternatives",
-                        "t50": "t50_ci_levels", "t50b": "t50b_ci_level_counts"},
+    "tables_methods": {"t31a": "t31a_regime_phase_summary", "t47": "t47_placebo", "t50b": "t50b_ci_level_counts"},
 }
+CRISES = {"GFC Oct07-Mar09": ("2007-10", "2009-03"), "COVID Feb-Apr 2020": ("2020-02", "2020-04"), "2022": ("2022-01", "2022-12")}
 V1_TABLE = CODE / "outputs" / "tables" / "t15a_headline.csv"   # v1 global design, appendix
 
 # D39 profile settings (shown on the site; from DECISIONS.md, not a result)
@@ -69,7 +72,7 @@ STRUCT = [
     "note", "fans", "table", "hindsight_warning", "sample", "assets", "grid_weights", "grid_metrics",
     "candidates", "market_data_through", "signals_as_of", "holding_month_label", "backtest_start",
     "backtest_end", "repo_url", "profiles", "sigma", "eq_lo", "eq_hi", "band", "cash", "gamma",
-    "maxdd", "built_from", "v1", "toggle_labels", "a",
+    "maxdd", "built_from", "v1", "a",
     # table columns (frozen v2 tables)
     "region", "profile", "strategy", "classifier", "state", "months", "% of months",
     "avg duration (months)", "asset", "mean excess % ann.", "vol % ann.", "Sharpe", "pair",
@@ -97,11 +100,13 @@ STRUCT = [
     # commentary.json
     "model", "generated_at", "status", "today", "backtest", "prompt", "input", "input_sha256",
     "attempts", "raw", "checks", "passed", "final", "detail", "error", "temperature", "prompt_suffix",
-    "fields", "format", "numbers", "banned", "significance", "length",
-] + [f"w {a}" for a in ASSETS] + [f"corr P_turb {x}(t) vs {y}(t{s})" for x, y in
+    "fields", "format", "numbers", "banned", "significance", "length", "view",
+]
+# public macro (D63): official statistics and policy/market rates for the display-only snapshot
+PUBLIC_MACRO = ["key", "group", "label", "unit", "note", "values"] + [f"w {a}" for a in ASSETS] + [f"corr P_turb {x}(t) vs {y}(t{s})" for x, y in
                                   [("US", "EU"), ("US", "IN"), ("EU", "IN")]
                                   for s in ["-3", "-2", "-1", "+0", "+1", "+2", "+3"]]
-ALLOWED_KEYS = set(STRUCT) | set(STRATS) | set(BENCH) | set(ASSETS) | set(SCORES) | set(PROFILES)
+ALLOWED_KEYS = set(STRUCT) | set(PUBLIC_MACRO) | set(STRATS) | set(BENCH) | set(ASSETS) | set(SCORES) | set(PROFILES)
 ALLOWED_PATTERNS = [re.compile(p) for p in [
     rf"^{REG} \| {PROF} \| S[0-3]$",              # Monte Carlo fan keys
     rf"^{REG}\|(Calm|Turbulent)$",                 # correlations.json keys
@@ -140,6 +145,25 @@ def licensing_check(obj, path, errors, parent="", fname=""):
 
 
 # ---------------------------------------------------------------- helpers
+def check_crisis_slices(strat):
+    """The site computes crisis returns from NAV slices; for Balanced they must equal t37 as printed."""
+    t37 = pd.read_csv(TAB / "t37_subperiods.csv")
+    months = strat["months"]
+    n = 0
+    for r in ("US", "EU", "IN"):
+        navs = {**strat[r]["Balanced"], **strat[r]["Benchmark"]}
+        for period, (a, b) in CRISES.items():
+            for name, nav in navs.items():
+                row = t37[(t37.region == r) & (t37.period == period) & (t37.strategy == name)]
+                if row.empty:
+                    continue
+                got = 100 * (nav[months.index(b)] / nav[months.index(a) - 1] - 1)
+                want = row["total return %"].iloc[0]
+                assert f"{got:.1f}" == f"{want:.1f}", f"crisis return {r} {name} {period}: {got:.4f} vs t37 {want:.4f}"
+                n += 1
+    assert n >= 36, f"only {n} crisis returns checked against t37"
+    return n
+
 def nan_to_null(o):
     if isinstance(o, float) and o != o:
         return None
@@ -179,7 +203,7 @@ def build():
         (OUT / f"{f}.json").write_text(json.dumps(nan_to_null(obj), separators=(",", ":"), allow_nan=False))
     for name, tabs in TABLES.items():
         data = {k: records(TAB / f"{stem}.csv") for k, stem in tabs.items()}
-        if name == "tables_evidence":
+        if name == "tables_methods":
             data["v1"] = records(V1_TABLE)
         (OUT / f"{name}.json").write_text(json.dumps(data, separators=(",", ":")))
 
@@ -187,6 +211,10 @@ def build():
     today = json.loads((DASH / "today.json").read_text())
     last = strat["months"][-1]
     y, m = map(int, last.split("-"))
+    n_crisis = check_crisis_slices(strat)
+    (OUT / "macro.json").write_text(json.dumps(macro_snapshot.build(), separators=(",", ":"), ensure_ascii=False))
+    for old in ("tables_strategies", "tables_evidence"):
+        (OUT / f"{old}.json").unlink(missing_ok=True)
     meta = {
         "market_data_through": f"{calendar.monthrange(y, m)[1]} {calendar.month_abbr[m]} {y}",
         "signals_as_of": day_label(today["decision_date"]),
@@ -195,8 +223,6 @@ def build():
         "backtest_end": month_label(last),
         "repo_url": "REPO_URL",
         "profiles": PROFILES,
-        "toggle_labels": {"a": "Commodities 5% + Gold 5%", "b": "Commodities 10% + Gold 0%",
-                          "c": "Commodities 0% + Gold 10%"},
         "built_from": "outputs/v2 (v2.1 freeze a894a95)",
     }
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
@@ -220,7 +246,7 @@ def build():
         print("BUILD FAILED:\n  " + "\n  ".join(sorted(set(errors))[:30]))
         sys.exit(1)
     n = len(list(OUT.glob("*.json")))
-    print(f"docs/data: {n} JSON files, docs/ {total / 1e6:.1f} MB; licensing whitelist OK; "
+    print(f"docs/data: {n} JSON files, docs/ {total / 1e6:.1f} MB; licensing whitelist OK; {n_crisis} crisis returns = t37; "
           f"header: data {meta['market_data_through']} | signals {meta['signals_as_of']} | "
           f"backtest {meta['backtest_start']} - {meta['backtest_end']}")
 

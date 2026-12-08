@@ -3,47 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human vs AI Allocation</title>
-<meta name="description" content="Educational research dashboard: a human macro framework (Lumholdt's four phases) vs AI regime models for US, European and Indian investors.">
+<title>Man vs Machine: regime-aware asset allocation</title>
+<meta name="description" content="Educational research dashboard: a human macro framework against AI regime models for US, euro-area and Indian investors.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<script defer src="js/format.js"></script>
 <script defer src="js/app.js"></script>
+<script defer src="js/explore.js"></script>
 </head>
 <body>
 <header class="site-head">
-  <div class="topbar">
-    <div class="wrap">
-      <div class="brand">Human vs AI <span>Regime-aware allocation · US, Europe, India</span></div>
-      <div class="status" id="status">Loading data…</div>
+  <div class="wrap head-row">
+    <div class="head-left">
+      <a class="brand" href="#home">Man vs Machine<span>Regime-aware asset allocation</span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#quiz" data-nav="mix">Find your mix</a>
+        <a href="#verdict" data-nav="verdict">The verdict</a>
+        <a href="#regimes" data-nav="explore">Explore the research</a>
+      </nav>
     </div>
+    <p class="status" id="status">Loading data…</p>
   </div>
-  <nav class="tabs" aria-label="Pages">
-    <div class="wrap" id="nav">
-      <a href="#today" data-page="today">Today</a>
-      <a href="#strategies" data-page="strategies">Human vs AI</a>
-      <a href="#regimes" data-page="regimes">Regimes</a>
-      <a href="#bonds" data-page="bonds">Bonds</a>
-      <a href="#alts" data-page="alts">Alternatives</a>
-      <a href="#lab" data-page="lab">Build your own</a>
-      <a href="#forward" data-page="forward">Forward view</a>
-      <a href="#evidence" data-page="evidence">Evidence</a>
-      <a href="#methods" data-page="methods">Methods</a>
-    </div>
-  </nav>
 </header>
-<div class="wrap">
-  <div class="page-head" id="page-head"></div>
-  <div class="controls" id="controls">
-    <div><span class="ctl-label">Region</span><span class="seg" id="seg-region"></span></div>
-    <div id="ctl-profile"><span class="ctl-label">Investor profile</span><span class="seg" id="seg-profile"></span></div>
-  </div>
-  <main id="page"><div class="loading">Loading…</div></main>
-</div>
+<main class="wrap" id="page"><div class="loading">Loading…</div></main>
 <footer>
-  <div class="wrap">For educational purposes only. Not investment advice. Past performance is not indicative of future results. · <a id="repo-link" href="REPO_URL">Code on GitHub</a></div>
+  <div class="wrap"><p>© 2026 Dev Sheoran · IE Business School · For educational purposes only. Not investment advice. Past performance is not indicative of future results. · <a id="repo-link" href="REPO_URL">Code on GitHub</a></p></div>
 </footer>
 </body>
 </html>

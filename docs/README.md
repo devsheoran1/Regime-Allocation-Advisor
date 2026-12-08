@@ -25,39 +25,53 @@ Then open http://localhost:8765 (if port 8765 is busy, use 8766 and open that po
 ## Rebuild the data and the commentary
 
 ```bash
+python 08_download_macro.py            # only to refresh the public macro files in data/macro_snapshot/ (needs FRED_API_KEY)
 python run_all.py --dashboard          # = python docs/build_data.py: copy frozen outputs to docs/data, licensing + size checks
-python docs/make_commentary.py         # optional: Gemini summary (needs GEMINI_API_KEY in .env), then rerun --dashboard
+python docs/make_commentary.py         # optional: Gemini "Today's view" (needs GEMINI_API_KEY in .env), then rerun --dashboard
 python -m tests.test_commentary_validator
-python docs/check_site.py              # Playwright: every tab, console errors, quiz, screenshots, number spot check, phone width
+python docs/check_site.py              # headless checks + screenshots (needs Playwright with Chromium)
 ```
 
 `build_data.py` fails if any JSON key is off its whitelist, if a long numeric series sits under a key
 that is not a portfolio NAV, a regime probability, a Monte Carlo fan or a lab grid metric (so no raw
 index levels or raw monthly returns of MSCI, NSE/Nifty, Nareit, Cboe or AQR series are published),
-if a file exceeds 5 MB, or if `docs/` exceeds 25 MB.
+if a crisis return computed from the NAVs differs from the frozen sub-period table, if a file exceeds
+5 MB, or if `docs/` exceeds 25 MB.
+
+`check_site.py` checks every page at 1280 px and 375 px, the risk-profile quiz, that no internal label
+is on screen, that every number came through `js/format.js`, that 30 random numbers trace to the data,
+and the column badges for all 12 market and profile combinations.
+
+## Pages
+
+| Address | Page |
+| --- | --- |
+| `#home` | The question, three findings, market mood for the three markets |
+| `#quiz` | Six questions, one per screen, giving a risk profile |
+| `#options` | Four managed strategies and two benchmarks: table, evidence, growth chart, market mood, macro table, five-year range |
+| `#verdict` | Four questions by three markets, with the numbers behind each answer |
+| `#regimes`, `#bonds`, `#alts`, `#lab`, `#forward`, `#methods` | Explore the research |
+
+The chosen market and profile are in the address (`?r=US&p=Balanced`), so links can be shared.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `css/site.css`, `js/app.js` | The site (nine pages, hash routing, lazy-loaded data per tab) |
-| `data/*.json` | Built by `build_data.py` from `outputs/v2/dashboard` and `outputs/v2/tables` (plus v1 `t15a` for the appendix) |
+| `index.html`, `css/site.css` | Page shell and styles |
+| `js/format.js` | The only place numbers are formatted |
+| `js/app.js`, `js/explore.js` | Guided pages and research pages (hash routing, data loaded on demand) |
+| `data/*.json` | Built by `build_data.py` from `outputs/v2/dashboard` and `outputs/v2/tables` (plus v1 `t15a`) |
+| `data/macro.json` | Public macro table, built by `macro_snapshot.py`; display only, feeds nothing |
 | `data/commentary.json` | Gemini output with the full trace: model id, prompt, input and its SHA-256, raw outputs, validator results |
-| `build_data.py` | Data build, licensing whitelist, size checks |
 | `make_commentary.py` | Gemini call (temperature 0, JSON output) and the validator `validate(text_json, data_json)` |
-| `check_site.py` | Headless QA; writes `outputs/v2/figures/dashboard_*.png` |
+| `check_site.py` | Headless QA; writes `outputs/v2/figures/dashboard_v3_*.png` |
 | `DEMO.md` | 60-second click path for the defense |
 
-## Design (D59, presentation only)
+## Design (D63, presentation only)
 
-Inter (Google Fonts, system-ui fallback) with tabular figures for every number; type scale h1 44 px,
-h2 26 px, h3 17 px, body 16 px, meta 13 px; warm off-white page (#F7F6F3), white cards with 14 px
-radius and 1 px hairlines; one accent, deep navy #1F3A5F (11.5:1 on white). Strategy colours are the
-same on every page (S0 grey, S1 orange, S2 blue, S3 green, Okabe-Ito); benchmarks are grey and dashed.
-Tabs: Today · Human vs AI · Regimes · Bonds · Alternatives · Build your own · Forward view · Evidence ·
-Methods. Every section follows the same pattern: h2, "What this shows", the chart or table in a card,
-"What it means" beneath. All design tokens are CSS variables at the top of `css/site.css`.
-
-Header dates (market data, signals, backtest window) are read from the data, never typed. Every
-"What it means" sentence is a template filled from the JSON at render time. The Gemini text is
-display-only: it never feeds data, signals, weights or results.
+Inter with tabular figures; warm off-white page (#F7F6F3), white cards with 16 px radius; one accent,
+navy #1F3A5F. Strategy colours are the same everywhere; benchmarks are dashed. Public names only on
+screen: Buy-and-hold, Human analyst, AI model, Human + AI, 60/40, All-weather (the Methods page maps
+them to the technical terms once). Header dates are read from the data. Every verdict word and every
+summary sentence is computed from the data at render time. The Gemini text is display-only.

@@ -43,10 +43,5 @@
    "maxdd": -42
   }
  },
- "toggle_labels": {
-  "a": "Commodities 5% + Gold 5%",
-  "b": "Commodities 10% + Gold 0%",
-  "c": "Commodities 0% + Gold 10%"
- },
  "built_from": "outputs/v2 (v2.1 freeze a894a95)"
 }
