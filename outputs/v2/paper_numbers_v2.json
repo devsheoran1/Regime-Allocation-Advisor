@@ -2941,7 +2941,7 @@
  },
  {
   "name": "EU Conservative S2 AI Sharpe",
-  "value": 0.4804745899170211,
+  "value": 0.4847051835821548,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -2953,7 +2953,7 @@
  },
  {
   "name": "EU Conservative S2 AI CAGR %",
-  "value": 3.945333744782875,
+  "value": 3.9774476059600827,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -2977,7 +2977,7 @@
  },
  {
   "name": "EU Conservative S2 AI CE at profile gamma %",
-  "value": 1.0998549189222537,
+  "value": 1.1231268915710593,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -2989,7 +2989,7 @@
  },
  {
   "name": "EU Conservative S3 Man + Machine Sharpe",
-  "value": 0.5569852546676491,
+  "value": 0.5600811721424793,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3001,7 +3001,7 @@
  },
  {
   "name": "EU Conservative S3 Man + Machine CAGR %",
-  "value": 4.367944862084916,
+  "value": 4.39442149176148,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3025,7 +3025,7 @@
  },
  {
   "name": "EU Conservative S3 Man + Machine CE at profile gamma %",
-  "value": 1.5492214908581443,
+  "value": 1.566813801402333,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3037,7 +3037,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 Sharpe diff",
-  "value": -0.11883014727516805,
+  "value": -0.11459955361003432,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3049,7 +3049,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 Sharpe 90% CI low",
-  "value": -0.21264850585402992,
+  "value": -0.2098612455689356,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3061,7 +3061,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 Sharpe 90% CI high",
-  "value": -0.017028644669840578,
+  "value": -0.012470260737636484,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3073,7 +3073,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 CE diff (bp/yr)",
-  "value": -68.60627456330936,
+  "value": -66.27907729842879,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3085,7 +3085,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 CE 90% CI low",
-  "value": -143.64681162395095,
+  "value": -142.33670167006883,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3097,7 +3097,7 @@
  },
  {
   "name": "EU Conservative S2 - S1 CE 90% CI high",
-  "value": -9.10248684411903,
+  "value": -6.301949892382835,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3109,7 +3109,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 Sharpe diff",
-  "value": -0.042319482524539986,
+  "value": -0.03922356504970981,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3121,7 +3121,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 Sharpe 90% CI low",
-  "value": -0.10224720285251324,
+  "value": -0.10080914755914311,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3133,7 +3133,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 Sharpe 90% CI high",
-  "value": 0.020831143874175766,
+  "value": 0.024312817136711597,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3145,7 +3145,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 CE diff (bp/yr)",
-  "value": -23.669617369720292,
+  "value": -21.910386315301434,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3157,7 +3157,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 CE 90% CI low",
-  "value": -67.22758147459703,
+  "value": -65.67472569683714,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3169,7 +3169,7 @@
  },
  {
   "name": "EU Conservative S3 - S1 CE 90% CI high",
-  "value": 12.960849291814414,
+  "value": 14.966846504945728,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3253,7 +3253,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 Sharpe diff",
-  "value": -0.0218479025998225,
+  "value": -0.01761730893468877,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3265,7 +3265,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 Sharpe 90% CI low",
-  "value": -0.06802479872528082,
+  "value": -0.06469214364981242,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3277,7 +3277,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 Sharpe 90% CI high",
-  "value": 0.020526841072303584,
+  "value": 0.02333835655265833,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3289,7 +3289,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 CE diff (bp/yr)",
-  "value": -9.810271308584966,
+  "value": -7.4830740437044,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3301,7 +3301,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 CE 90% CI low",
-  "value": -38.723686476516896,
+  "value": -36.55784752454953,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3313,7 +3313,7 @@
  },
  {
   "name": "EU Conservative S2 - S0 CE 90% CI high",
-  "value": 19.555672564416568,
+  "value": 21.31907071819191,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3565,7 +3565,7 @@
  },
  {
   "name": "EU Balanced S2 AI Sharpe",
-  "value": 0.4528867510882121,
+  "value": 0.4553605960098677,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3577,7 +3577,7 @@
  },
  {
   "name": "EU Balanced S2 AI CAGR %",
-  "value": 4.761600375195063,
+  "value": 4.789033432178069,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3601,7 +3601,7 @@
  },
  {
   "name": "EU Balanced S2 AI CE at profile gamma %",
-  "value": 1.6911646948675874,
+  "value": 1.7110833434146135,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3613,7 +3613,7 @@
  },
  {
   "name": "EU Balanced S3 Man + Machine Sharpe",
-  "value": 0.5233822590088844,
+  "value": 0.524131407961248,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3625,7 +3625,7 @@
  },
  {
   "name": "EU Balanced S3 Man + Machine CAGR %",
-  "value": 5.266314946653661,
+  "value": 5.280215521623011,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3649,7 +3649,7 @@
  },
  {
   "name": "EU Balanced S3 Man + Machine CE at profile gamma %",
-  "value": 2.27055766137413,
+  "value": 2.2772379599640704,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -3901,7 +3901,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 Sharpe diff",
-  "value": -0.11400763640363765,
+  "value": -0.111533791481982,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3913,7 +3913,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 Sharpe 90% CI low",
-  "value": -0.17819415169570002,
+  "value": -0.17590708032093585,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3925,7 +3925,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 Sharpe 90% CI high",
-  "value": -0.040557435741844054,
+  "value": -0.036165104758844185,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3937,7 +3937,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 CE diff (bp/yr)",
-  "value": -87.3060206298995,
+  "value": -85.3141557751969,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3949,7 +3949,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 CE 90% CI low",
-  "value": -183.27954297673622,
+  "value": -182.1913262871815,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3961,7 +3961,7 @@
  },
  {
   "name": "EU Balanced S2 - S1 CE 90% CI high",
-  "value": -12.71385957335756,
+  "value": -10.72755219641078,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3973,7 +3973,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 Sharpe diff",
-  "value": -0.04351212848296537,
+  "value": -0.04276297953060171,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3985,7 +3985,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 Sharpe 90% CI low",
-  "value": -0.0868812194757172,
+  "value": -0.08667085975404012,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -3997,7 +3997,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 Sharpe 90% CI high",
-  "value": 0.003921378674431592,
+  "value": 0.00420176491686979,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4009,7 +4009,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 CE diff (bp/yr)",
-  "value": -29.366723979245243,
+  "value": -28.698694120251194,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4021,7 +4021,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 CE 90% CI low",
-  "value": -89.3296068349562,
+  "value": -88.14789936093024,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4033,7 +4033,7 @@
  },
  {
   "name": "EU Balanced S3 - S1 CE 90% CI high",
-  "value": 18.678793415572066,
+  "value": 19.204677461692334,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4117,7 +4117,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 Sharpe diff",
-  "value": -0.022831151763849367,
+  "value": -0.020357306842193723,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4129,7 +4129,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 Sharpe 90% CI low",
-  "value": -0.06950186031696046,
+  "value": -0.06788386391123533,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4141,7 +4141,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 Sharpe 90% CI high",
-  "value": 0.01965497242934121,
+  "value": 0.021039257720900942,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4153,7 +4153,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 CE diff (bp/yr)",
-  "value": -17.140392655569936,
+  "value": -15.148527800867319,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4165,7 +4165,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 CE 90% CI low",
-  "value": -60.01378656419138,
+  "value": -58.3397752438436,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4177,7 +4177,7 @@
  },
  {
   "name": "EU Balanced S2 - S0 CE 90% CI high",
-  "value": 27.95185941383884,
+  "value": 29.507855601466787,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4429,7 +4429,7 @@
  },
  {
   "name": "EU Growth S2 AI Sharpe",
-  "value": 0.4320891381775163,
+  "value": 0.43427657630678196,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4441,7 +4441,7 @@
  },
  {
   "name": "EU Growth S2 AI CAGR %",
-  "value": 5.465010221130551,
+  "value": 5.4962286189137455,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4465,7 +4465,7 @@
  },
  {
   "name": "EU Growth S2 AI CE at profile gamma %",
-  "value": 2.33373095695708,
+  "value": 2.357451586205233,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4477,7 +4477,7 @@
  },
  {
   "name": "EU Growth S3 Man + Machine Sharpe",
-  "value": 0.486544995680919,
+  "value": 0.4885742639782661,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4489,7 +4489,7 @@
  },
  {
   "name": "EU Growth S3 Man + Machine CAGR %",
-  "value": 5.984630591042128,
+  "value": 6.017007248099726,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4513,7 +4513,7 @@
  },
  {
   "name": "EU Growth S3 Man + Machine CE at profile gamma %",
-  "value": 2.909065820555234,
+  "value": 2.93208106774825,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -4525,7 +4525,7 @@
  },
  {
   "name": "EU Growth S2 - S1 Sharpe diff",
-  "value": -0.08655161344391354,
+  "value": -0.0843641753146479,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4537,7 +4537,7 @@
  },
  {
   "name": "EU Growth S2 - S1 Sharpe 90% CI low",
-  "value": -0.13519549020665453,
+  "value": -0.13237980878650354,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4549,7 +4549,7 @@
  },
  {
   "name": "EU Growth S2 - S1 Sharpe 90% CI high",
-  "value": -0.03187002392476343,
+  "value": -0.03004933996257751,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4561,7 +4561,7 @@
  },
  {
   "name": "EU Growth S2 - S1 CE diff (bp/yr)",
-  "value": -83.93720083487104,
+  "value": -81.56513791005571,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4573,7 +4573,7 @@
  },
  {
   "name": "EU Growth S2 - S1 CE 90% CI low",
-  "value": -182.89640357301406,
+  "value": -180.64655489145852,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4585,7 +4585,7 @@
  },
  {
   "name": "EU Growth S2 - S1 CE 90% CI high",
-  "value": -6.259489996752838,
+  "value": -3.593457796957626,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4597,7 +4597,7 @@
  },
  {
   "name": "EU Growth S3 - S1 Sharpe diff",
-  "value": -0.03209575594051084,
+  "value": -0.030066487643163775,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4609,7 +4609,7 @@
  },
  {
   "name": "EU Growth S3 - S1 Sharpe 90% CI low",
-  "value": -0.06890803600620828,
+  "value": -0.06725419160405526,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4621,7 +4621,7 @@
  },
  {
   "name": "EU Growth S3 - S1 Sharpe 90% CI high",
-  "value": 0.007527974751788129,
+  "value": 0.009256511396295604,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4633,7 +4633,7 @@
  },
  {
   "name": "EU Growth S3 - S1 CE diff (bp/yr)",
-  "value": -26.403714475055594,
+  "value": -24.102189755754004,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4645,7 +4645,7 @@
  },
  {
   "name": "EU Growth S3 - S1 CE 90% CI low",
-  "value": -92.83539789200245,
+  "value": -91.42277646297521,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4657,7 +4657,7 @@
  },
  {
   "name": "EU Growth S3 - S1 CE 90% CI high",
-  "value": 27.08426071811241,
+  "value": 30.27446688916801,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4741,7 +4741,7 @@
  },
  {
   "name": "EU Growth S2 - S0 Sharpe diff",
-  "value": -0.023004315849483536,
+  "value": -0.020816877720217897,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4753,7 +4753,7 @@
  },
  {
   "name": "EU Growth S2 - S0 Sharpe 90% CI low",
-  "value": -0.07047573556150795,
+  "value": -0.06892311574376185,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4765,7 +4765,7 @@
  },
  {
   "name": "EU Growth S2 - S0 Sharpe 90% CI high",
-  "value": 0.018677635527500933,
+  "value": 0.021461223966815008,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4777,7 +4777,7 @@
  },
  {
   "name": "EU Growth S2 - S0 CE diff (bp/yr)",
-  "value": -25.489174335662952,
+  "value": -23.11711141084763,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4789,7 +4789,7 @@
  },
  {
   "name": "EU Growth S2 - S0 CE 90% CI low",
-  "value": -82.9494260474762,
+  "value": -80.83805795365892,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -4801,7 +4801,7 @@
  },
  {
   "name": "EU Growth S2 - S0 CE 90% CI high",
-  "value": 34.92267289164381,
+  "value": 37.00185089390434,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5053,7 +5053,7 @@
  },
  {
   "name": "EU Aggressive S2 AI Sharpe",
-  "value": 0.4486813283644748,
+  "value": 0.4502556202401545,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5065,7 +5065,7 @@
  },
  {
   "name": "EU Aggressive S2 AI CAGR %",
-  "value": 6.031495479517934,
+  "value": 6.059176013547596,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5089,7 +5089,7 @@
  },
  {
   "name": "EU Aggressive S2 AI CE at profile gamma %",
-  "value": 3.9255375707635016,
+  "value": 3.9490264784376423,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5101,7 +5101,7 @@
  },
  {
   "name": "EU Aggressive S3 Man + Machine Sharpe",
-  "value": 0.4897022906554886,
+  "value": 0.48995673335666745,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5113,7 +5113,7 @@
  },
  {
   "name": "EU Aggressive S3 Man + Machine CAGR %",
-  "value": 6.326192311672463,
+  "value": 6.33295830009879,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5137,7 +5137,7 @@
  },
  {
   "name": "EU Aggressive S3 Man + Machine CE at profile gamma %",
-  "value": 4.268061710993385,
+  "value": 4.27339013514292,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5149,7 +5149,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 Sharpe diff",
-  "value": -0.08245072897860789,
+  "value": -0.08087643710292819,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5161,7 +5161,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 Sharpe 90% CI low",
-  "value": -0.1340237501200024,
+  "value": -0.13227253787515533,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5173,7 +5173,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 Sharpe 90% CI high",
-  "value": -0.021259005241766396,
+  "value": -0.020517592248012244,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5185,7 +5185,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 CE diff (bp/yr)",
-  "value": -54.746310200094875,
+  "value": -52.397419432680806,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5197,7 +5197,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 CE 90% CI low",
-  "value": -168.46772977507933,
+  "value": -165.56098682713431,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5209,7 +5209,7 @@
  },
  {
   "name": "EU Aggressive S2 - S1 CE 90% CI high",
-  "value": 34.258839861127846,
+  "value": 36.86451387092969,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5221,7 +5221,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 Sharpe diff",
-  "value": -0.04142976668759407,
+  "value": -0.04117532398641521,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5233,7 +5233,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 Sharpe 90% CI low",
-  "value": -0.07917706364581335,
+  "value": -0.07877153203727365,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5245,7 +5245,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 Sharpe 90% CI high",
-  "value": -0.0004588588005661644,
+  "value": -0.0007362640843560956,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5257,7 +5257,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 CE diff (bp/yr)",
-  "value": -20.49389617710652,
+  "value": -19.96105376215307,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5269,7 +5269,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 CE 90% CI low",
-  "value": -92.83493011963425,
+  "value": -92.56396769714107,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5281,7 +5281,7 @@
  },
  {
   "name": "EU Aggressive S3 - S1 CE 90% CI high",
-  "value": 36.18752258460369,
+  "value": 36.355379757759245,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5365,7 +5365,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 Sharpe diff",
-  "value": -0.00870354611582258,
+  "value": -0.007129254240142879,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5377,7 +5377,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 Sharpe 90% CI low",
-  "value": -0.0469073257490419,
+  "value": -0.0455030834897522,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5389,7 +5389,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 Sharpe 90% CI high",
-  "value": 0.023155490909402037,
+  "value": 0.024460103656626982,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5401,7 +5401,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 CE diff (bp/yr)",
-  "value": -20.48141128321565,
+  "value": -18.13252051580158,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5413,7 +5413,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 CE 90% CI low",
-  "value": -68.37202456372817,
+  "value": -66.00523785605698,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5425,7 +5425,7 @@
  },
  {
   "name": "EU Aggressive S2 - S0 CE 90% CI high",
-  "value": 24.814990230164344,
+  "value": 26.58660176802514,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5617,7 +5617,7 @@
  },
  {
   "name": "EU H1 turbulence AI: GMM P_turb Brier",
-  "value": 0.20688917795325884,
+  "value": 0.23369370171425644,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {
@@ -5629,7 +5629,7 @@
  },
  {
   "name": "EU H1 turbulence AI: GMM P_turb Brier skill vs base rate",
-  "value": -0.2571285691854872,
+  "value": -0.39412723744551537,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {
@@ -5641,7 +5641,7 @@
  },
  {
   "name": "EU H1 turbulence AI: GMM P_turb hit rate",
-  "value": 0.7130434782608696,
+  "value": 0.692,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {
@@ -5785,7 +5785,7 @@
  },
  {
   "name": "IN Conservative S2 AI Sharpe",
-  "value": 0.35560387156646306,
+  "value": 0.34887954020992434,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5797,7 +5797,7 @@
  },
  {
   "name": "IN Conservative S2 AI CAGR %",
-  "value": 8.400264666881153,
+  "value": 8.35175841878899,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5821,7 +5821,7 @@
  },
  {
   "name": "IN Conservative S2 AI CE at profile gamma %",
-  "value": 0.43755421360651553,
+  "value": 0.40575915636824994,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5833,7 +5833,7 @@
  },
  {
   "name": "IN Conservative S3 Man + Machine Sharpe",
-  "value": 0.4259140802247826,
+  "value": 0.42202652138338226,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5845,7 +5845,7 @@
  },
  {
   "name": "IN Conservative S3 Man + Machine CAGR %",
-  "value": 8.714835454682145,
+  "value": 8.687764383817353,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5857,7 +5857,7 @@
  },
  {
   "name": "IN Conservative S3 Man + Machine Max DD %",
-  "value": -9.848600557642895,
+  "value": -9.848600557642905,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5869,7 +5869,7 @@
  },
  {
   "name": "IN Conservative S3 Man + Machine CE at profile gamma %",
-  "value": 0.8561896712874081,
+  "value": 0.8369913721569896,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -5881,7 +5881,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 Sharpe diff",
-  "value": -0.1003998687301102,
+  "value": -0.10712420008664891,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5893,7 +5893,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 Sharpe 90% CI low",
-  "value": -0.21343648959898545,
+  "value": -0.22028155705264138,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5905,7 +5905,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 Sharpe 90% CI high",
-  "value": 0.030126724402349533,
+  "value": 0.022212604949218652,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5917,7 +5917,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 CE diff (bp/yr)",
-  "value": -59.01443337396721,
+  "value": -62.193939097793766,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5929,7 +5929,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 CE 90% CI low",
-  "value": -145.46346501759146,
+  "value": -149.54266500458732,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5941,7 +5941,7 @@
  },
  {
   "name": "IN Conservative S2 - S1 CE 90% CI high",
-  "value": 9.89788012904896,
+  "value": 7.079339777912475,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5953,7 +5953,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 Sharpe diff",
-  "value": -0.030089660071790647,
+  "value": -0.033977218913191,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5965,7 +5965,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 Sharpe 90% CI low",
-  "value": -0.09447261344385884,
+  "value": -0.09880711665854558,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5977,7 +5977,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 Sharpe 90% CI high",
-  "value": 0.03798992649710853,
+  "value": 0.03558269561437212,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -5989,7 +5989,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 CE diff (bp/yr)",
-  "value": -17.15088760587796,
+  "value": -19.070717518919807,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6001,7 +6001,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 CE 90% CI low",
-  "value": -58.019086919821525,
+  "value": -60.62273187238865,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6013,7 +6013,7 @@
  },
  {
   "name": "IN Conservative S3 - S1 CE 90% CI high",
-  "value": 17.080016049392967,
+  "value": 15.615686062546333,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6097,7 +6097,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 Sharpe diff",
-  "value": -0.04455686223656358,
+  "value": -0.05128119359310229,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6109,7 +6109,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 Sharpe 90% CI low",
-  "value": -0.08263256030660132,
+  "value": -0.0924643601192838,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6121,7 +6121,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 Sharpe 90% CI high",
-  "value": -0.004439409668317928,
+  "value": -0.010019409052868697,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6133,7 +6133,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 CE diff (bp/yr)",
-  "value": -21.161355707017027,
+  "value": -24.34086143084359,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6145,7 +6145,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 CE 90% CI low",
-  "value": -43.89352394634754,
+  "value": -47.86847636707613,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6157,7 +6157,7 @@
  },
  {
   "name": "IN Conservative S2 - S0 CE 90% CI high",
-  "value": -1.7773878285584768,
+  "value": -4.251448113408737,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6409,7 +6409,7 @@
  },
  {
   "name": "IN Balanced S2 AI Sharpe",
-  "value": 0.33209253514244025,
+  "value": 0.3250724347404391,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6421,7 +6421,7 @@
  },
  {
   "name": "IN Balanced S2 AI CAGR %",
-  "value": 8.99829133894201,
+  "value": 8.925958855693871,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6433,7 +6433,7 @@
  },
  {
   "name": "IN Balanced S2 AI Max DD %",
-  "value": -24.811892137280488,
+  "value": -24.81854622422921,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6445,7 +6445,7 @@
  },
  {
   "name": "IN Balanced S2 AI CE at profile gamma %",
-  "value": 0.7181043135460891,
+  "value": 0.6674527743445836,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6457,7 +6457,7 @@
  },
  {
   "name": "IN Balanced S3 Man + Machine Sharpe",
-  "value": 0.40224090554366226,
+  "value": 0.39892841815188435,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6469,7 +6469,7 @@
  },
  {
   "name": "IN Balanced S3 Man + Machine CAGR %",
-  "value": 9.419385581762052,
+  "value": 9.386634179465592,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6481,7 +6481,7 @@
  },
  {
   "name": "IN Balanced S3 Man + Machine Max DD %",
-  "value": -20.328339988795243,
+  "value": -20.328339988795207,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6493,7 +6493,7 @@
  },
  {
   "name": "IN Balanced S3 Man + Machine CE at profile gamma %",
-  "value": 1.326408995232846,
+  "value": 1.302215530232071,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -6745,7 +6745,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 Sharpe diff",
-  "value": -0.09712218957495566,
+  "value": -0.10414228997695679,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6757,7 +6757,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 Sharpe 90% CI low",
-  "value": -0.186540014665215,
+  "value": -0.19258652414180374,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6769,7 +6769,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 Sharpe 90% CI high",
-  "value": 0.008088503074718171,
+  "value": 0.0022928982333889035,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6781,7 +6781,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 CE diff (bp/yr)",
-  "value": -81.24395296998149,
+  "value": -86.30910689013204,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6793,7 +6793,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 CE 90% CI low",
-  "value": -201.38716846176465,
+  "value": -207.32254093299474,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6805,7 +6805,7 @@
  },
  {
   "name": "IN Balanced S2 - S1 CE 90% CI high",
-  "value": 9.332665783325949,
+  "value": 5.120060491459821,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6817,7 +6817,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 Sharpe diff",
-  "value": -0.02697381917373365,
+  "value": -0.030286306565511567,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6829,7 +6829,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 Sharpe 90% CI low",
-  "value": -0.08138994878793715,
+  "value": -0.08485353826193129,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6841,7 +6841,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 Sharpe 90% CI high",
-  "value": 0.03019831721385631,
+  "value": 0.027519195183110655,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6853,7 +6853,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 CE diff (bp/yr)",
-  "value": -20.413484801305813,
+  "value": -22.832831301383294,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6865,7 +6865,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 CE 90% CI low",
-  "value": -81.55583185186325,
+  "value": -84.08669420865333,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6877,7 +6877,7 @@
  },
  {
   "name": "IN Balanced S3 - S1 CE 90% CI high",
-  "value": 24.025969244991387,
+  "value": 22.39430965254929,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6961,7 +6961,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 Sharpe diff",
-  "value": -0.04255221734792297,
+  "value": -0.0495723177499241,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6973,7 +6973,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 Sharpe 90% CI low",
-  "value": -0.077092248072134,
+  "value": -0.08741823799158538,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6985,7 +6985,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 Sharpe 90% CI high",
-  "value": -0.004942196953157291,
+  "value": -0.010991226902337229,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -6997,7 +6997,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 CE diff (bp/yr)",
-  "value": -31.138262818569753,
+  "value": -36.2034167387203,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7009,7 +7009,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 CE 90% CI low",
-  "value": -62.20552875928842,
+  "value": -69.47398488007781,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7021,7 +7021,7 @@
  },
  {
   "name": "IN Balanced S2 - S0 CE 90% CI high",
-  "value": -2.950779974092943,
+  "value": -7.428899556120384,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7273,7 +7273,7 @@
  },
  {
   "name": "IN Growth S2 AI Sharpe",
-  "value": 0.3282746635935788,
+  "value": 0.3212792249214843,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7285,7 +7285,7 @@
  },
  {
   "name": "IN Growth S2 AI CAGR %",
-  "value": 9.624281731164274,
+  "value": 9.530339944991262,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7297,7 +7297,7 @@
  },
  {
   "name": "IN Growth S2 AI Max DD %",
-  "value": -33.79356466149643,
+  "value": -33.796362701370164,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7309,7 +7309,7 @@
  },
  {
   "name": "IN Growth S2 AI CE at profile gamma %",
-  "value": 1.2199325539880908,
+  "value": 1.1503558508048943,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7321,7 +7321,7 @@
  },
  {
   "name": "IN Growth S3 Man + Machine Sharpe",
-  "value": 0.3853489848781081,
+  "value": 0.3807457684810154,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7333,7 +7333,7 @@
  },
  {
   "name": "IN Growth S3 Man + Machine CAGR %",
-  "value": 10.13036593696075,
+  "value": 10.06924003533005,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7345,7 +7345,7 @@
  },
  {
   "name": "IN Growth S3 Man + Machine Max DD %",
-  "value": -29.732813338215735,
+  "value": -29.732813338215724,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7357,7 +7357,7 @@
  },
  {
   "name": "IN Growth S3 Man + Machine CE at profile gamma %",
-  "value": 1.8500195123586218,
+  "value": 1.8039496384755869,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7369,7 +7369,7 @@
  },
  {
   "name": "IN Growth S2 - S1 Sharpe diff",
-  "value": -0.08604526894306325,
+  "value": -0.09304070761515776,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7381,7 +7381,7 @@
  },
  {
   "name": "IN Growth S2 - S1 Sharpe 90% CI low",
-  "value": -0.14733545368723344,
+  "value": -0.15237862610702035,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7393,7 +7393,7 @@
  },
  {
   "name": "IN Growth S2 - S1 Sharpe 90% CI high",
-  "value": -0.008099562101522392,
+  "value": -0.01356190739890043,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7405,7 +7405,7 @@
  },
  {
   "name": "IN Growth S2 - S1 CE diff (bp/yr)",
-  "value": -90.08405157998664,
+  "value": -97.04172189830628,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7417,7 +7417,7 @@
  },
  {
   "name": "IN Growth S2 - S1 CE 90% CI low",
-  "value": -211.12008397194094,
+  "value": -219.2766673329499,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7429,7 +7429,7 @@
  },
  {
   "name": "IN Growth S2 - S1 CE 90% CI high",
-  "value": 2.5506400647618284,
+  "value": -3.773803846628949,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7441,7 +7441,7 @@
  },
  {
   "name": "IN Growth S3 - S1 Sharpe diff",
-  "value": -0.028970947658533974,
+  "value": -0.03357416405562669,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7453,7 +7453,7 @@
  },
  {
   "name": "IN Growth S3 - S1 Sharpe 90% CI low",
-  "value": -0.06557728404427884,
+  "value": -0.06932116364326897,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7465,7 +7465,7 @@
  },
  {
   "name": "IN Growth S3 - S1 Sharpe 90% CI high",
-  "value": 0.013553764760876438,
+  "value": 0.00850763664660396,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7477,7 +7477,7 @@
  },
  {
   "name": "IN Growth S3 - S1 CE diff (bp/yr)",
-  "value": -27.075355742933528,
+  "value": -31.68234313123703,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7489,7 +7489,7 @@
  },
  {
   "name": "IN Growth S3 - S1 CE 90% CI low",
-  "value": -92.21380678344651,
+  "value": -97.91390650982487,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7501,7 +7501,7 @@
  },
  {
   "name": "IN Growth S3 - S1 CE 90% CI high",
-  "value": 19.36992786576501,
+  "value": 15.362794413466574,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7585,7 +7585,7 @@
  },
  {
   "name": "IN Growth S2 - S0 Sharpe diff",
-  "value": -0.045211950269766266,
+  "value": -0.05220738894186078,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7597,7 +7597,7 @@
  },
  {
   "name": "IN Growth S2 - S0 Sharpe 90% CI low",
-  "value": -0.08283312550110902,
+  "value": -0.091706143680022,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7609,7 +7609,7 @@
  },
  {
   "name": "IN Growth S2 - S0 Sharpe 90% CI high",
-  "value": -0.004960747874523206,
+  "value": -0.010453223411460997,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7621,7 +7621,7 @@
  },
  {
   "name": "IN Growth S2 - S0 CE diff (bp/yr)",
-  "value": -45.58561303161936,
+  "value": -52.543283349938996,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7633,7 +7633,7 @@
  },
  {
   "name": "IN Growth S2 - S0 CE 90% CI low",
-  "value": -91.04341118262168,
+  "value": -100.24099826145543,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7645,7 +7645,7 @@
  },
  {
   "name": "IN Growth S2 - S0 CE 90% CI high",
-  "value": -3.833647368934551,
+  "value": -8.997940464885069,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -7897,7 +7897,7 @@
  },
  {
   "name": "IN Aggressive S2 AI Sharpe",
-  "value": 0.3170476185612264,
+  "value": 0.3102713953418776,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7909,7 +7909,7 @@
  },
  {
   "name": "IN Aggressive S2 AI CAGR %",
-  "value": 10.059364798652792,
+  "value": 9.947794271083165,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7921,7 +7921,7 @@
  },
  {
   "name": "IN Aggressive S2 AI Max DD %",
-  "value": -42.40586794155811,
+  "value": -42.41048913081483,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7933,7 +7933,7 @@
  },
  {
   "name": "IN Aggressive S2 AI CE at profile gamma %",
-  "value": 2.452914106183382,
+  "value": 2.3594827975244383,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7945,7 +7945,7 @@
  },
  {
   "name": "IN Aggressive S3 Man + Machine Sharpe",
-  "value": 0.3625163864959073,
+  "value": 0.3582969479982249,
   "unit": "ratio",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7957,7 +7957,7 @@
  },
  {
   "name": "IN Aggressive S3 Man + Machine CAGR %",
-  "value": 10.508187963018777,
+  "value": 10.440927575725055,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7969,7 +7969,7 @@
  },
  {
   "name": "IN Aggressive S3 Man + Machine Max DD %",
-  "value": -37.969564189123794,
+  "value": -37.96956418912379,
   "unit": "%",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7981,7 +7981,7 @@
  },
  {
   "name": "IN Aggressive S3 Man + Machine CE at profile gamma %",
-  "value": 2.970815290443075,
+  "value": 2.914174852883591,
   "unit": "%/yr",
   "source": "outputs/v2/tables/t35_headline.csv",
   "row": {
@@ -7993,7 +7993,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 Sharpe diff",
-  "value": -0.08250013521166288,
+  "value": -0.08927635843101167,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8005,7 +8005,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 Sharpe 90% CI low",
-  "value": -0.13815375900805202,
+  "value": -0.143503491861163,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8017,7 +8017,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 Sharpe 90% CI high",
-  "value": -0.013105522590605384,
+  "value": -0.018913192683091072,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8029,7 +8029,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 CE diff (bp/yr)",
-  "value": -78.2491077293647,
+  "value": -87.59223859525905,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8041,7 +8041,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 CE 90% CI low",
-  "value": -219.19694836838116,
+  "value": -228.6417241322678,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8053,7 +8053,7 @@
  },
  {
   "name": "IN Aggressive S2 - S1 CE 90% CI high",
-  "value": 23.426599654744937,
+  "value": 15.272079805751298,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8065,7 +8065,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 Sharpe diff",
-  "value": -0.037031367276981975,
+  "value": -0.041250805774664334,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8077,7 +8077,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 Sharpe 90% CI low",
-  "value": -0.071597193147178,
+  "value": -0.07513656263478324,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8089,7 +8089,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 Sharpe 90% CI high",
-  "value": 0.002844891976975971,
+  "value": -0.0022532192099451584,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8101,7 +8101,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 CE diff (bp/yr)",
-  "value": -26.458989303395423,
+  "value": -32.12303305934382,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8113,7 +8113,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 CE 90% CI low",
-  "value": -99.60608443668636,
+  "value": -105.64123797179221,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8125,7 +8125,7 @@
  },
  {
   "name": "IN Aggressive S3 - S1 CE 90% CI high",
-  "value": 27.964372102310403,
+  "value": 20.937473526316495,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8209,7 +8209,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 Sharpe diff",
-  "value": -0.048839873254499455,
+  "value": -0.05561609647384824,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8221,7 +8221,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 Sharpe 90% CI low",
-  "value": -0.09102863932900465,
+  "value": -0.09944507829078397,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8233,7 +8233,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 Sharpe 90% CI high",
-  "value": -0.004565475974022271,
+  "value": -0.009989379135067138,
   "unit": "ratio",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8245,7 +8245,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 CE diff (bp/yr)",
-  "value": -71.48541824776241,
+  "value": -80.82854911365678,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8257,7 +8257,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 CE 90% CI low",
-  "value": -145.4516674199257,
+  "value": -157.13218256882695,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8269,7 +8269,7 @@
  },
  {
   "name": "IN Aggressive S2 - S0 CE 90% CI high",
-  "value": -5.45745910735744,
+  "value": -12.491285560933703,
   "unit": "bp/yr",
   "source": "outputs/v2/tables/t36_bootstrap_differences.csv",
   "row": {
@@ -8461,7 +8461,7 @@
  },
  {
   "name": "IN H1 turbulence AI: GMM P_turb Brier",
-  "value": 0.235004469013329,
+  "value": 0.21531081935904217,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {
@@ -8473,7 +8473,7 @@
  },
  {
   "name": "IN H1 turbulence AI: GMM P_turb Brier skill vs base rate",
-  "value": -0.29103036604728216,
+  "value": -0.18646701329241533,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {
@@ -8485,7 +8485,7 @@
  },
  {
   "name": "IN H1 turbulence AI: GMM P_turb hit rate",
-  "value": 0.6935483870967742,
+  "value": 0.712,
   "unit": "ratio",
   "source": "outputs/v2/tables/t34_h1_classification.csv",
   "row": {

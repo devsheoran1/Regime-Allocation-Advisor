@@ -103,6 +103,8 @@ python 06_download_v2.py            # VFISX, ARBFX, CVSIX, Bund 2y/5y, VSTOXX, N
 python run_all.py --v2              # v2 incl. Tier 2, about 15 minutes (placebo, v1 rebuild); --quick: 200 draws
 python -m tests.test_badges         # hand-computed check of the re-derived tilt-edge badge (T14)
 python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weight dated <= 15 Jun 2016
+python -m tests.test_own_days       # D52: one holiday NaN must not blank a 21-day rolling input
+python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuses the cache) + t49_fix_impact.md
 ```
 
 | Path | What it does |
@@ -124,6 +126,7 @@ python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weigh
 | `t34e`, `t44*`-`t48*` | H1 bootstrap CIs; alternatives lab; factors and sectors by regime; regional Allocation Lab; placebo; EWMA lambda robustness and v1 badge fixes |
 | `outputs/v2/figures/f30`-`f34` | Regime timelines, correlation heatmaps, cross-region P_turb, cumulative returns, CE difference S2-S1 |
 | `outputs/v2/dashboard/` | regimes, strategies, correlations, montecarlo, today, toggles, lab_US/EU/IN (JSON, each < 5 MB; schema in its README) |
+| `t49_fix_impact.md` | Internal: before/after of the D52 holiday fix (not a paper table) |
 | `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
 
 ## Leakage controls

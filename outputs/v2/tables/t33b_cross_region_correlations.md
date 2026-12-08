@@ -2,21 +2,21 @@ Joint state: both regions in the same AI regime at the decision date (D48 provis
 
 |                                          |   months |   corr (USD) |
 |:-----------------------------------------|---------:|-------------:|
-| ('US-EU', 'equity', 'both calm')         |  156.000 |        0.741 |
-| ('US-EU', 'equity', 'both turbulent')    |   32.000 |        0.922 |
+| ('US-EU', 'equity', 'both calm')         |  160.000 |        0.753 |
+| ('US-EU', 'equity', 'both turbulent')    |   33.000 |        0.928 |
 | ('US-EU', 'equity', 'all months')        |  251.000 |        0.845 |
-| ('US-EU', 'long bond', 'both calm')      |  156.000 |        0.573 |
-| ('US-EU', 'long bond', 'both turbulent') |   32.000 |        0.434 |
+| ('US-EU', 'long bond', 'both calm')      |  160.000 |        0.608 |
+| ('US-EU', 'long bond', 'both turbulent') |   33.000 |        0.523 |
 | ('US-EU', 'long bond', 'all months')     |  251.000 |        0.528 |
-| ('US-IN', 'equity', 'both calm')         |  164.000 |        0.432 |
-| ('US-IN', 'equity', 'both turbulent')    |   27.000 |        0.756 |
+| ('US-IN', 'equity', 'both calm')         |  163.000 |        0.441 |
+| ('US-IN', 'equity', 'both turbulent')    |   24.000 |        0.831 |
 | ('US-IN', 'equity', 'all months')        |  251.000 |        0.594 |
-| ('US-IN', 'long bond', 'both calm')      |  164.000 |        0.155 |
-| ('US-IN', 'long bond', 'both turbulent') |   27.000 |       -0.015 |
+| ('US-IN', 'long bond', 'both calm')      |  163.000 |        0.142 |
+| ('US-IN', 'long bond', 'both turbulent') |   24.000 |        0.188 |
 | ('US-IN', 'long bond', 'all months')     |  251.000 |        0.153 |
-| ('EU-IN', 'equity', 'both calm')         |  158.000 |        0.504 |
-| ('EU-IN', 'equity', 'both turbulent')    |   33.000 |        0.761 |
+| ('EU-IN', 'equity', 'both calm')         |  165.000 |        0.548 |
+| ('EU-IN', 'equity', 'both turbulent')    |   34.000 |        0.800 |
 | ('EU-IN', 'equity', 'all months')        |  251.000 |        0.650 |
-| ('EU-IN', 'long bond', 'both calm')      |  158.000 |        0.377 |
-| ('EU-IN', 'long bond', 'both turbulent') |   33.000 |        0.205 |
+| ('EU-IN', 'long bond', 'both calm')      |  165.000 |        0.325 |
+| ('EU-IN', 'long bond', 'both turbulent') |   34.000 |        0.502 |
 | ('EU-IN', 'long bond', 'all months')     |  251.000 |        0.368 |

@@ -84,9 +84,9 @@ ADF (constant, AIC lag) on every v2 model input sampled at the out-of-sample dec
 | ('US', 'vol model (log EWMA vol)', 'ALT')  |      251 |             -5.800 |             0.000 |                        -8.396 |                        0.000 | True                       |
 | ('US', 'vol model (log EWMA vol)', 'COMM') |      251 |             -4.521 |             0.000 |                        -9.745 |                        0.000 | True                       |
 | ('US', 'vol model (log EWMA vol)', 'GOLD') |      251 |             -3.614 |             0.006 |                       -11.806 |                        0.000 | True                       |
-| ('EU', 'GMM input', 'eq_ret_21')           |      224 |             -8.429 |             0.000 |                       -10.099 |                        0.000 | True                       |
-| ('EU', 'GMM input', 'eq_logvol_21')        |      224 |             -3.788 |             0.003 |                       -11.208 |                        0.000 | True                       |
-| ('EU', 'regime', 'P_turb')                 |      231 |             -3.611 |             0.006 |                       -11.832 |                        0.000 | True                       |
+| ('EU', 'GMM input', 'eq_ret_21')           |      251 |            -12.602 |             0.000 |                        -9.897 |                        0.000 | True                       |
+| ('EU', 'GMM input', 'eq_logvol_21')        |      251 |             -5.620 |             0.000 |                       -10.115 |                        0.000 | True                       |
+| ('EU', 'regime', 'P_turb')                 |      251 |             -3.882 |             0.002 |                       -10.672 |                        0.000 | True                       |
 | ('EU', 'macro axis', 'growth_score')       |      251 |             -3.111 |             0.026 |                       -11.370 |                        0.000 | True                       |
 | ('EU', 'macro axis', 'inflation_score')    |      251 |             -3.032 |             0.032 |                        -5.224 |                        0.000 | True                       |
 | ('EU', 'AI feature (EQ)', 'mom_1m')        |      251 |            -14.933 |             0.000 |                        -9.475 |                        0.000 | True                       |
@@ -101,7 +101,7 @@ ADF (constant, AIC lag) on every v2 model input sampled at the out-of-sample dec
 | ('EU', 'AI feature (EQ)', 'bb_pctb')       |      251 |             -6.947 |             0.000 |                        -7.922 |                        0.000 | True                       |
 | ('EU', 'AI feature (EQ)', 'rv_13w')        |      251 |             -3.284 |             0.016 |                        -6.577 |                        0.000 | True                       |
 | ('EU', 'AI feature (EQ)', 'volvol')        |      251 |             -4.511 |             0.000 |                        -8.340 |                        0.000 | True                       |
-| ('EU', 'AI feature (EQ)', 'p_turb')        |      231 |             -3.611 |             0.006 |                       -11.832 |                        0.000 | True                       |
+| ('EU', 'AI feature (EQ)', 'p_turb')        |      251 |             -3.882 |             0.002 |                       -10.672 |                        0.000 | True                       |
 | ('EU', 'AI feature (DUR)', 'mom_1m')       |      251 |             -8.170 |             0.000 |                        -8.759 |                        0.000 | True                       |
 | ('EU', 'AI feature (DUR)', 'mom_3m')       |      251 |             -3.410 |             0.011 |                        -8.794 |                        0.000 | True                       |
 | ('EU', 'AI feature (DUR)', 'mom_12m')      |      251 |             -1.841 |             0.360 |                        -6.882 |                        0.000 | False                      |
@@ -157,9 +157,9 @@ ADF (constant, AIC lag) on every v2 model input sampled at the out-of-sample dec
 | ('EU', 'vol model (log EWMA vol)', 'ALT')  |      251 |             -4.576 |             0.000 |                       -15.240 |                        0.000 | True                       |
 | ('EU', 'vol model (log EWMA vol)', 'COMM') |      251 |             -4.966 |             0.000 |                       -10.197 |                        0.000 | True                       |
 | ('EU', 'vol model (log EWMA vol)', 'GOLD') |      251 |             -5.649 |             0.000 |                        -7.166 |                        0.000 | True                       |
-| ('IN', 'GMM input', 'eq_ret_21')           |      248 |            -14.761 |             0.000 |                        -7.126 |                        0.000 | True                       |
-| ('IN', 'GMM input', 'eq_logvol_21')        |      248 |             -4.508 |             0.000 |                        -8.347 |                        0.000 | True                       |
-| ('IN', 'regime', 'P_turb')                 |      249 |             -6.561 |             0.000 |                       -10.808 |                        0.000 | True                       |
+| ('IN', 'GMM input', 'eq_ret_21')           |      251 |            -14.819 |             0.000 |                        -7.189 |                        0.000 | True                       |
+| ('IN', 'GMM input', 'eq_logvol_21')        |      251 |             -3.144 |             0.023 |                        -8.394 |                        0.000 | True                       |
+| ('IN', 'regime', 'P_turb')                 |      251 |             -6.368 |             0.000 |                       -11.329 |                        0.000 | True                       |
 | ('IN', 'macro axis', 'growth_score')       |      251 |             -4.019 |             0.001 |                        -6.342 |                        0.000 | True                       |
 | ('IN', 'macro axis', 'inflation_score')    |      251 |             -1.853 |             0.354 |                        -5.960 |                        0.000 | False                      |
 | ('IN', 'AI feature (EQ)', 'mom_1m')        |      251 |            -14.812 |             0.000 |                        -7.197 |                        0.000 | True                       |
@@ -174,7 +174,7 @@ ADF (constant, AIC lag) on every v2 model input sampled at the out-of-sample dec
 | ('IN', 'AI feature (EQ)', 'bb_pctb')       |      251 |             -9.432 |             0.000 |                        -7.765 |                        0.000 | True                       |
 | ('IN', 'AI feature (EQ)', 'rv_13w')        |      251 |             -2.690 |             0.076 |                       -10.111 |                        0.000 | False                      |
 | ('IN', 'AI feature (EQ)', 'volvol')        |      251 |             -2.962 |             0.039 |                        -8.753 |                        0.000 | True                       |
-| ('IN', 'AI feature (EQ)', 'p_turb')        |      249 |             -6.561 |             0.000 |                       -10.808 |                        0.000 | True                       |
+| ('IN', 'AI feature (EQ)', 'p_turb')        |      251 |             -6.368 |             0.000 |                       -11.329 |                        0.000 | True                       |
 | ('IN', 'AI feature (DUR)', 'mom_1m')       |      189 |             -4.716 |             0.000 |                        -5.153 |                        0.000 | True                       |
 | ('IN', 'AI feature (DUR)', 'mom_3m')       |      187 |             -4.002 |             0.001 |                        -5.580 |                        0.000 | True                       |
 | ('IN', 'AI feature (DUR)', 'mom_12m')      |      178 |             -2.791 |             0.060 |                        -6.432 |                        0.000 | False                      |

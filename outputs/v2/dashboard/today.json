@@ -187,7 +187,7 @@
    "inflation_overlay": "none",
    "stress_override": true,
    "below_10m_sma": false,
-   "P_turb": 0.339473190080725,
+   "P_turb": 0.548916783100368,
    "scores": {
     "s_eq": {
      "S1": -1.0,
@@ -365,7 +365,7 @@
    "inflation_overlay": "none",
    "stress_override": false,
    "below_10m_sma": false,
-   "P_turb": 0.0046842576978932925,
+   "P_turb": 0.003850086336053873,
    "scores": {
     "s_eq": {
      "S1": 0.0,

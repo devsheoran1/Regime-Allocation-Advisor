@@ -20,36 +20,36 @@ D42 real-asset toggles; toggle (a) = main results in t35.
 | ('(b) 10% comm, 0% gold', 'US', 'Aggressive', 'S3 Man + Machine')      |     8.60 |   12.38 |     0.59 |      0.77 |     -40.16 |                    5.81 |           0.87 |             0.09 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S0 Buy-and-hold SAA') |     3.82 |    6.43 |     0.42 |      0.52 |     -25.20 |                    0.61 |           0.21 |             0.02 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S1 Human rules')      |     4.14 |    5.57 |     0.53 |      0.69 |     -15.29 |                    1.41 |           1.59 |             0.16 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S2 AI')               |     3.52 |    6.04 |     0.40 |      0.48 |     -21.78 |                    0.55 |           0.36 |             0.04 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S3 Man + Machine')    |     3.93 |    5.88 |     0.47 |      0.60 |     -19.66 |                    1.04 |           0.86 |             0.09 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S2 AI')               |     3.56 |    6.06 |     0.40 |      0.49 |     -21.78 |                    0.59 |           0.34 |             0.03 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Conservative', 'S3 Man + Machine')    |     3.97 |    5.90 |     0.48 |      0.61 |     -19.66 |                    1.07 |           0.85 |             0.08 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S0 Buy-and-hold SAA')     |     4.69 |    9.06 |     0.41 |      0.52 |     -36.95 |                    1.27 |           0.20 |             0.02 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S1 Human rules')          |     4.97 |    7.60 |     0.51 |      0.67 |     -24.99 |                    2.15 |           1.41 |             0.14 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S2 AI')                   |     4.31 |    8.52 |     0.39 |      0.48 |     -32.76 |                    1.15 |           0.43 |             0.04 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S3 Man + Machine')        |     4.82 |    8.22 |     0.46 |      0.59 |     -30.23 |                    1.76 |           0.82 |             0.08 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S2 AI')                   |     4.35 |    8.54 |     0.39 |      0.48 |     -32.76 |                    1.18 |           0.39 |             0.04 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Balanced', 'S3 Man + Machine')        |     4.85 |    8.24 |     0.46 |      0.60 |     -30.23 |                    1.78 |           0.80 |             0.08 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S0 Buy-and-hold SAA')       |     5.47 |   11.72 |     0.41 |      0.52 |     -47.50 |                    2.02 |           0.15 |             0.01 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S1 Human rules')            |     5.66 |   10.02 |     0.48 |      0.61 |     -35.47 |                    2.76 |           1.17 |             0.12 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S2 AI')                     |     4.99 |   11.03 |     0.38 |      0.47 |     -42.79 |                    1.80 |           0.46 |             0.05 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S3 Man + Machine')          |     5.52 |   10.73 |     0.44 |      0.56 |     -40.65 |                    2.40 |           0.68 |             0.07 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S2 AI')                     |     5.04 |   11.05 |     0.39 |      0.48 |     -42.79 |                    1.84 |           0.41 |             0.04 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Growth', 'S3 Man + Machine')          |     5.57 |   10.76 |     0.44 |      0.57 |     -40.65 |                    2.44 |           0.66 |             0.07 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S0 Buy-and-hold SAA')   |     5.87 |   12.71 |     0.41 |      0.53 |     -50.21 |                    3.66 |           0.11 |             0.01 |
 | ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S1 Human rules')        |     6.06 |   10.68 |     0.49 |      0.65 |     -37.22 |                    4.09 |           0.99 |             0.10 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S2 AI')                 |     5.57 |   12.17 |     0.40 |      0.51 |     -46.22 |                    3.45 |           0.33 |             0.03 |
-| ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S3 Man + Machine')      |     5.87 |   11.57 |     0.44 |      0.58 |     -43.51 |                    3.80 |           0.54 |             0.05 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S2 AI')                 |     5.60 |   12.19 |     0.41 |      0.52 |     -46.22 |                    3.48 |           0.30 |             0.03 |
+| ('(b) 10% comm, 0% gold', 'EU', 'Aggressive', 'S3 Man + Machine')      |     5.88 |   11.58 |     0.44 |      0.58 |     -43.51 |                    3.81 |           0.52 |             0.05 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S0 Buy-and-hold SAA') |     8.26 |    5.76 |     0.32 |      0.43 |     -15.79 |                    0.17 |           0.24 |             0.02 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S1 Human rules')      |     8.31 |    4.94 |     0.37 |      0.57 |      -9.58 |                    0.62 |           3.55 |             0.35 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S2 AI')               |     7.92 |    5.56 |     0.27 |      0.36 |     -15.79 |                   -0.04 |           0.29 |             0.03 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S3 Man + Machine')    |     8.22 |    5.23 |     0.34 |      0.49 |     -12.48 |                    0.41 |           1.86 |             0.19 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S2 AI')               |     7.87 |    5.54 |     0.27 |      0.35 |     -15.79 |                   -0.07 |           0.30 |             0.03 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Conservative', 'S3 Man + Machine')    |     8.20 |    5.22 |     0.34 |      0.49 |     -12.48 |                    0.39 |           1.86 |             0.19 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S0 Buy-and-hold SAA')     |     8.94 |    8.47 |     0.32 |      0.41 |     -26.83 |                    0.51 |           0.29 |             0.03 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S1 Human rules')          |     8.89 |    6.77 |     0.37 |      0.52 |     -16.74 |                    1.11 |           3.28 |             0.33 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S2 AI')                   |     8.47 |    8.19 |     0.27 |      0.34 |     -26.83 |                    0.20 |           0.35 |             0.03 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S3 Man + Machine')        |     8.91 |    7.60 |     0.34 |      0.46 |     -22.54 |                    0.83 |           1.83 |             0.18 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S2 AI')                   |     8.40 |    8.15 |     0.26 |      0.33 |     -26.83 |                    0.15 |           0.36 |             0.04 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Balanced', 'S3 Man + Machine')        |     8.88 |    7.59 |     0.33 |      0.46 |     -22.54 |                    0.81 |           1.83 |             0.18 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S0 Buy-and-hold SAA')       |     9.76 |   11.37 |     0.33 |      0.43 |     -36.26 |                    1.13 |           0.28 |             0.03 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S1 Human rules')            |     9.69 |    9.39 |     0.37 |      0.51 |     -26.30 |                    1.68 |           2.70 |             0.27 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S2 AI')                     |     9.07 |   10.90 |     0.28 |      0.35 |     -36.26 |                    0.65 |           0.36 |             0.04 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S3 Man + Machine')          |     9.60 |   10.36 |     0.33 |      0.45 |     -32.41 |                    1.30 |           1.54 |             0.15 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S2 AI')                     |     8.98 |   10.85 |     0.27 |      0.34 |     -36.27 |                    0.58 |           0.38 |             0.04 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Growth', 'S3 Man + Machine')          |     9.54 |   10.34 |     0.33 |      0.44 |     -32.41 |                    1.26 |           1.55 |             0.16 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S0 Buy-and-hold SAA')   |    10.49 |   14.24 |     0.33 |      0.44 |     -44.20 |                    2.73 |           0.26 |             0.03 |
 | ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S1 Human rules')        |    10.22 |   11.38 |     0.36 |      0.49 |     -32.50 |                    2.84 |           2.34 |             0.23 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S2 AI')                 |     9.57 |   13.54 |     0.28 |      0.35 |     -44.03 |                    1.98 |           0.38 |             0.04 |
-| ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S3 Man + Machine')      |    10.04 |   12.65 |     0.33 |      0.43 |     -39.59 |                    2.53 |           1.30 |             0.13 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S2 AI')                 |     9.45 |   13.48 |     0.27 |      0.34 |     -44.04 |                    1.89 |           0.40 |             0.04 |
+| ('(b) 10% comm, 0% gold', 'IN', 'Aggressive', 'S3 Man + Machine')      |     9.97 |   12.62 |     0.32 |      0.42 |     -39.59 |                    2.47 |           1.31 |             0.13 |
 | ('(c) 0% comm, 10% gold', 'US', 'Conservative', 'S0 Buy-and-hold SAA') |     6.75 |    7.01 |     0.73 |      0.97 |     -19.36 |                    2.63 |           0.23 |             0.02 |
 | ('(c) 0% comm, 10% gold', 'US', 'Conservative', 'S1 Human rules')      |     5.71 |    6.39 |     0.64 |      0.85 |     -13.35 |                    2.02 |           2.57 |             0.26 |
 | ('(c) 0% comm, 10% gold', 'US', 'Conservative', 'S2 AI')               |     6.24 |    6.51 |     0.70 |      0.91 |     -16.20 |                    2.46 |           0.39 |             0.04 |
@@ -68,33 +68,33 @@ D42 real-asset toggles; toggle (a) = main results in t35.
 | ('(c) 0% comm, 10% gold', 'US', 'Aggressive', 'S3 Man + Machine')      |     9.35 |   11.82 |     0.67 |      0.91 |     -37.37 |                    6.56 |           0.75 |             0.07 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S0 Buy-and-hold SAA') |     4.61 |    5.89 |     0.58 |      0.78 |     -19.30 |                    1.70 |           0.21 |             0.02 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S1 Human rules')      |     4.56 |    5.42 |     0.62 |      0.83 |     -12.52 |                    1.89 |           1.51 |             0.15 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S2 AI')               |     4.35 |    5.66 |     0.56 |      0.73 |     -17.53 |                    1.57 |           0.33 |             0.03 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S3 Man + Machine')    |     4.61 |    5.61 |     0.61 |      0.82 |     -15.78 |                    1.84 |           0.81 |             0.08 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S2 AI')               |     4.39 |    5.68 |     0.57 |      0.74 |     -17.53 |                    1.60 |           0.32 |             0.03 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Conservative', 'S3 Man + Machine')    |     4.64 |    5.62 |     0.61 |      0.82 |     -15.78 |                    1.86 |           0.79 |             0.08 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S0 Buy-and-hold SAA')     |     5.58 |    8.50 |     0.53 |      0.71 |     -32.14 |                    2.37 |           0.21 |             0.02 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S1 Human rules')          |     5.37 |    7.33 |     0.58 |      0.77 |     -22.62 |                    2.64 |           1.29 |             0.13 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S2 AI')                   |     5.17 |    8.08 |     0.51 |      0.65 |     -29.15 |                    2.17 |           0.40 |             0.04 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S3 Man + Machine')        |     5.51 |    7.88 |     0.56 |      0.74 |     -26.95 |                    2.56 |           0.76 |             0.08 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S2 AI')                   |     5.20 |    8.09 |     0.51 |      0.66 |     -29.15 |                    2.19 |           0.38 |             0.04 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Balanced', 'S3 Man + Machine')        |     5.52 |    7.89 |     0.56 |      0.75 |     -26.95 |                    2.57 |           0.74 |             0.07 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S0 Buy-and-hold SAA')       |     6.42 |   11.15 |     0.50 |      0.66 |     -43.07 |                    3.11 |           0.16 |             0.02 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S1 Human rules')            |     6.09 |    9.70 |     0.53 |      0.69 |     -33.11 |                    3.26 |           1.05 |             0.10 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S2 AI')                     |     5.90 |   10.57 |     0.48 |      0.61 |     -39.34 |                    2.82 |           0.43 |             0.04 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S3 Man + Machine')          |     6.25 |   10.36 |     0.52 |      0.68 |     -37.49 |                    3.21 |           0.62 |             0.06 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S2 AI')                     |     5.93 |   10.59 |     0.48 |      0.61 |     -39.34 |                    2.83 |           0.40 |             0.04 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Growth', 'S3 Man + Machine')          |     6.29 |   10.38 |     0.52 |      0.68 |     -37.49 |                    3.24 |           0.59 |             0.06 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S0 Buy-and-hold SAA')   |     6.74 |   11.98 |     0.50 |      0.66 |     -45.71 |                    4.58 |           0.13 |             0.01 |
 | ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S1 Human rules')        |     6.48 |   10.25 |     0.54 |      0.72 |     -34.89 |                    4.53 |           0.85 |             0.08 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S2 AI')                 |     6.49 |   11.59 |     0.49 |      0.64 |     -42.75 |                    4.39 |           0.31 |             0.03 |
-| ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S3 Man + Machine')      |     6.59 |   11.05 |     0.52 |      0.69 |     -40.34 |                    4.54 |           0.47 |             0.05 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S2 AI')                 |     6.51 |   11.61 |     0.49 |      0.64 |     -42.75 |                    4.41 |           0.29 |             0.03 |
+| ('(c) 0% comm, 10% gold', 'EU', 'Aggressive', 'S3 Man + Machine')      |     6.60 |   11.06 |     0.52 |      0.69 |     -40.34 |                    4.55 |           0.45 |             0.04 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S0 Buy-and-hold SAA') |     9.20 |    5.73 |     0.47 |      0.70 |     -11.25 |                    1.07 |           0.24 |             0.02 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S1 Human rules')      |     9.12 |    5.10 |     0.51 |      0.81 |      -6.90 |                    1.31 |           3.29 |             0.33 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S2 AI')               |     8.86 |    5.52 |     0.43 |      0.62 |     -11.25 |                    0.86 |           0.29 |             0.03 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S3 Man + Machine')    |     9.12 |    5.32 |     0.49 |      0.75 |      -9.13 |                    1.21 |           1.75 |             0.17 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S2 AI')               |     8.81 |    5.49 |     0.43 |      0.60 |     -11.25 |                    0.83 |           0.30 |             0.03 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Conservative', 'S3 Man + Machine')    |     9.10 |    5.30 |     0.49 |      0.75 |      -9.13 |                    1.19 |           1.75 |             0.17 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S0 Buy-and-hold SAA')     |     9.98 |    8.30 |     0.43 |      0.61 |     -22.03 |                    1.54 |           0.29 |             0.03 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S1 Human rules')          |     9.71 |    6.78 |     0.48 |      0.71 |     -14.55 |                    1.87 |           2.95 |             0.29 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S2 AI')                   |     9.52 |    8.02 |     0.40 |      0.54 |     -22.03 |                    1.24 |           0.35 |             0.04 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S3 Man + Machine')        |     9.89 |    7.53 |     0.46 |      0.67 |     -18.37 |                    1.76 |           1.69 |             0.17 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S2 AI')                   |     9.45 |    7.98 |     0.39 |      0.52 |     -22.03 |                    1.19 |           0.36 |             0.04 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Balanced', 'S3 Man + Machine')        |     9.85 |    7.51 |     0.46 |      0.66 |     -18.37 |                    1.74 |           1.69 |             0.17 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S0 Buy-and-hold SAA')       |    10.70 |   11.07 |     0.41 |      0.56 |     -31.95 |                    2.09 |           0.29 |             0.03 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S1 Human rules')            |    10.42 |    9.26 |     0.44 |      0.62 |     -23.72 |                    2.38 |           2.38 |             0.24 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S2 AI')                     |    10.07 |   10.65 |     0.37 |      0.48 |     -31.95 |                    1.65 |           0.37 |             0.04 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S3 Man + Machine')          |    10.50 |   10.16 |     0.42 |      0.58 |     -28.65 |                    2.19 |           1.41 |             0.14 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S2 AI')                     |     9.97 |   10.60 |     0.36 |      0.47 |     -31.95 |                    1.58 |           0.39 |             0.04 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Growth', 'S3 Man + Machine')          |    10.44 |   10.13 |     0.41 |      0.57 |     -28.65 |                    2.14 |           1.42 |             0.14 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S0 Buy-and-hold SAA')   |    11.46 |   13.87 |     0.40 |      0.55 |     -40.15 |                    3.66 |           0.27 |             0.03 |
 | ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S1 Human rules')        |    11.01 |   11.26 |     0.43 |      0.59 |     -30.55 |                    3.57 |           1.99 |             0.20 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S2 AI')                 |    10.61 |   13.25 |     0.36 |      0.46 |     -40.15 |                    2.97 |           0.38 |             0.04 |
-| ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S3 Man + Machine')      |    10.98 |   12.43 |     0.40 |      0.54 |     -36.35 |                    3.41 |           1.13 |             0.11 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S2 AI')                 |    10.50 |   13.19 |     0.35 |      0.45 |     -40.15 |                    2.88 |           0.40 |             0.04 |
+| ('(c) 0% comm, 10% gold', 'IN', 'Aggressive', 'S3 Man + Machine')      |    10.91 |   12.39 |     0.39 |      0.53 |     -36.35 |                    3.35 |           1.14 |             0.11 |

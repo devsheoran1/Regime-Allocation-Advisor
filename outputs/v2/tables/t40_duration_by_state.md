@@ -36,8 +36,8 @@ Monthly home-currency excess returns over home cash; holding month labelled by t
 | ('EU', 'human phase', 'Expansion')                                 |    70.00 |                -0.72 |                -1.06 |                -1.08 |                     -0.36 |
 | ('EU', 'human phase', 'Recovery')                                  |    60.00 |                -0.05 |                 0.89 |                 2.46 |                      2.51 |
 | ('EU', 'human phase', 'Slowdown')                                  |    59.00 |                -0.94 |                -0.90 |                -0.40 |                      0.54 |
-| ('EU', 'AI regime', 'Calm')                                        |   177.00 |                -0.56 |                -0.97 |                -1.28 |                     -0.72 |
-| ('EU', 'AI regime', 'Turbulent')                                   |    54.00 |                 0.57 |                 2.98 |                 6.83 |                      6.26 |
+| ('EU', 'AI regime', 'Calm')                                        |   185.00 |                -0.41 |                -0.50 |                -0.41 |                      0.00 |
+| ('EU', 'AI regime', 'Turbulent')                                   |    66.00 |                 0.13 |                 1.65 |                 3.79 |                      3.66 |
 | ('IN', 'phase x inflation overlay', 'Downturn | infl high')        |    24.00 |                 0.00 |               nan    |                10.52 |                     10.52 |
 | ('IN', 'phase x inflation overlay', 'Downturn | infl low')         |    24.00 |                 0.00 |               nan    |                 2.03 |                      2.03 |
 | ('IN', 'phase x inflation overlay', 'Downturn | infl none')        |    35.00 |                 0.00 |               nan    |                -3.23 |                     -3.23 |
@@ -56,5 +56,5 @@ Monthly home-currency excess returns over home cash; holding month labelled by t
 | ('IN', 'human phase', 'Neutral (stale)')                           |    18.00 |                 0.00 |               nan    |                -4.26 |                     -4.26 |
 | ('IN', 'human phase', 'Recovery')                                  |    59.00 |                 0.00 |               nan    |                -1.52 |                     -1.52 |
 | ('IN', 'human phase', 'Slowdown')                                  |    32.00 |                 0.00 |               nan    |                -0.76 |                     -0.76 |
-| ('IN', 'AI regime', 'Calm')                                        |   195.00 |                 0.00 |               nan    |                 0.14 |                      0.14 |
-| ('IN', 'AI regime', 'Turbulent')                                   |    54.00 |                 0.00 |               nan    |                -0.21 |                     -0.21 |
+| ('IN', 'AI regime', 'Calm')                                        |   197.00 |                 0.00 |               nan    |                -1.25 |                     -1.25 |
+| ('IN', 'AI regime', 'Turbulent')                                   |    54.00 |                 0.00 |               nan    |                 4.71 |                      4.71 |

@@ -79,19 +79,44 @@ def tech_one(p, dates, cm):
 
 
 # ------------------------------------------------------------------ regimes
-def regime_inputs(B):
+def on_own_days(x, fn, cal, limit=5):
+    """D52: apply fn to x on the dates x trades (its NaNs dropped first), then put the result back on
+    the calendar cal, forward-filling at most `limit` rows on the dates x did not trade."""
+    own = x.dropna()
+    out = fn(own).reindex(cal)
+    off = ~cal.isin(own.index)
+    filled = out.ffill(limit=limit)
+    out[off] = filled[off]
+    return out
+
+
+def _eq_inputs(px, cal, own_days):
+    def f(p):
+        r = p.pct_change(fill_method=None).clip(-0.25, 0.25)
+        return pd.DataFrame({"eq_ret_21": (1 + r).rolling(21).apply(np.prod, raw=True) - 1,
+                             "eq_logvol_21": np.log(np.sqrt(252 * (r ** 2).rolling(21).mean()) + 1e-8)})
+    return on_own_days(px, f, cal) if own_days else f(px)
+
+
+def regime_inputs(B, own_days=False):
+    """own_days=False: v1 behaviour (frozen). own_days=True: v2 fix D52 (rolling windows on each
+    series' own trading days)."""
     dl = B["daily"]
     vix = np.log(dl["VIX"])
     out = {}
     # US: the existing CP0 model inputs, unchanged
     rets = dl[["VFINX", "VWEHX", "VFITX"]].pct_change(fill_method=None).clip(-0.25, 0.25)
     state = pd.DataFrame({"vix": dl["VIX"], "term": dl["TNX"] - dl["IRX"]})
-    out["US"] = market_state(rets, state)
+    if own_days:
+        px = dl[["VFINX", "VWEHX", "VFITX"]]
+        own = lambda p: market_state(p.pct_change(fill_method=None).clip(-0.25, 0.25), state.reindex(p.index))
+        s = on_own_days(px.where(px.notna().all(axis=1)), own, dl.index)
+        s["log_vix"], s["term"] = np.log(state["vix"]), state["term"]       # levels: no window
+        out["US"] = s
+    else:
+        out["US"] = market_state(rets, state)
     for reg, col in [("EU", "GDAXI"), ("IN", "NIFTY_PX")]:
-        r = dl[col].pct_change(fill_method=None).clip(-0.25, 0.25)
-        s = pd.DataFrame(index=dl.index)
-        s["eq_ret_21"] = (1 + r).rolling(21).apply(np.prod, raw=True) - 1
-        s["eq_logvol_21"] = np.log(np.sqrt(252 * (r ** 2).rolling(21).mean()) + 1e-8)
+        s = _eq_inputs(dl[col], dl.index, own_days)
         s["log_vix"] = vix
         out[reg] = s
     return out

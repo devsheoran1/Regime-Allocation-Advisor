@@ -26,7 +26,7 @@ EQ_PROXY = {"US": "VFINX", "EU": "GDAXI", "IN": "NIFTY_PX"}       # D28 local eq
 
 # ====================================================================== regimes (D41, D48a)
 def regimes_v2(B, dates):
-    ins = regime_inputs(B)
+    ins = regime_inputs(B, own_days=True)           # D52: rolling windows on own trading days
     R = {}
     for reg in REGIONS:
         X = ins[reg]

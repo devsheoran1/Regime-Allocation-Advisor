@@ -671,7 +671,7 @@ def t43_adf(S):
     od = S["od"]
     series = {}
     from .signals import regime_inputs
-    ins = regime_inputs(S["B"])
+    ins = regime_inputs(S["B"], own_days=True)       # D52
     for r in V.REGIONS:
         X = ins[r].reindex(S["dd"]).loc[od]
         for c in S["preg"][r]["inputs"]:

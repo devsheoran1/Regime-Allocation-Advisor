@@ -1,19 +1,19 @@
 pair,asset,joint state,months,corr (USD)
-US-EU,equity,both calm,156,0.7409708981277996
-US-EU,equity,both turbulent,32,0.9218777845303453
+US-EU,equity,both calm,160,0.7527975781243648
+US-EU,equity,both turbulent,33,0.9277925921405141
 US-EU,equity,all months,251,0.8451260971422047
-US-EU,long bond,both calm,156,0.5729685366897067
-US-EU,long bond,both turbulent,32,0.43370622872148973
+US-EU,long bond,both calm,160,0.6082915195884095
+US-EU,long bond,both turbulent,33,0.5232621363977723
 US-EU,long bond,all months,251,0.5280236468864452
-US-IN,equity,both calm,164,0.43235169656241734
-US-IN,equity,both turbulent,27,0.7563187956670571
+US-IN,equity,both calm,163,0.44080905550097516
+US-IN,equity,both turbulent,24,0.8314664460254817
 US-IN,equity,all months,251,0.5935835634805329
-US-IN,long bond,both calm,164,0.15537063805525828
-US-IN,long bond,both turbulent,27,-0.014821439111602941
+US-IN,long bond,both calm,163,0.1424317891105728
+US-IN,long bond,both turbulent,24,0.18801403112185455
 US-IN,long bond,all months,251,0.1531315882138343
-EU-IN,equity,both calm,158,0.5037779533073298
-EU-IN,equity,both turbulent,33,0.7613870410473044
+EU-IN,equity,both calm,165,0.5484268615919402
+EU-IN,equity,both turbulent,34,0.7996574735011772
 EU-IN,equity,all months,251,0.650491364241064
-EU-IN,long bond,both calm,158,0.37741093061240716
-EU-IN,long bond,both turbulent,33,0.2046124451802438
+EU-IN,long bond,both calm,165,0.32535569333563613
+EU-IN,long bond,both turbulent,34,0.5019620674323467
 EU-IN,long bond,all months,251,0.3675831489706647
