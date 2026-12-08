@@ -15,3 +15,6 @@ xlrd==2.0.2            # .xls (Nareit)
 chronos-forecasting==3.0.0  # Chronos-Bolt zero-shot vol forecasts (D23); pulls transformers 5.27.0, accelerate 1.16.0
 statsmodels==0.15.0   # v2: Markov switching (H1) and ADF table
 joblib==1.6.0         # v2: parallel region x profile grid
+pypandoc_binary==1.17  # paper: pandoc 3.9 bundled (paper/build_paper.py)
+python-docx==1.2.0    # paper: reference.docx styles
+playwright             # paper PDF and docs/check_site.py (Chromium); used from the system python here
