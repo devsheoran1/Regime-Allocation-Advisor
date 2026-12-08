@@ -25,6 +25,7 @@ EA industrial production,Euro-area IP (B-D),Eurostat,M,1991-01-01,2026-09-01,429
 EA ESI,EC Economic Sentiment Indicator,Eurostat/EC,M,1980-01-01,2026-11-01,563,0,barely revised,OK,
 EA industry confidence,EC industry confidence,Eurostat/EC,M,1980-01-01,2026-11-01,563,0,barely revised,OK,
 ECB SPF HICP 12m,"ECB SPF inflation expectation, 1y ahead",ECB,Q,1999-12-01,2026-09-01,109,0,real-time survey,OK,
+ECB SPF GDP ~1y,ECB SPF real GDP growth expectation (~1y ahead),ECB,Q,1999-07-01,2026-10-01,110,0,real-time survey,OK,
 ECB SPF unemp 12m,"ECB SPF unemployment expectation, 1y",ECB,Q,1999-11-01,2026-11-01,110,0,real-time survey,OK,
 ECB SPF HICP long-term,ECB SPF long-term inflation expectation,ECB,Q,1999-01-01,2026-10-01,106,0,real-time survey,OK,
 ECBDFR,ECB deposit rate,FRED,D,1999-01-01,2026-11-30,10196,0,n/a,OK,

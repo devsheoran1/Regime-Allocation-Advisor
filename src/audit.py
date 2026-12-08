@@ -112,6 +112,7 @@ def macro_series():
         "EA ESI": (lambda: S.eurostat("esi"), "EC Economic Sentiment Indicator", "Eurostat/EC", "M", 0, "barely revised"),
         "EA industry confidence": (lambda: S.eurostat("industry_confidence"), "EC industry confidence", "Eurostat/EC", "M", 0, "barely revised"),
         "ECB SPF HICP 12m": (lambda: S.ecb_spf("spf_hicp_p12m"), "ECB SPF inflation expectation, 1y ahead", "ECB", "Q", 0, "real-time survey"),
+        "ECB SPF GDP ~1y": (lambda: S.ecb_spf("spf_rgdp_p9m"), "ECB SPF real GDP growth expectation (~1y ahead)", "ECB", "Q", 0, "real-time survey"),
         "ECB SPF unemp 12m": (lambda: S.ecb_spf("spf_unemp_p12m"), "ECB SPF unemployment expectation, 1y", "ECB", "Q", 0, "real-time survey"),
         "ECB SPF HICP long-term": (lambda: S.ecb_spf("spf_hicp_lt"), "ECB SPF long-term inflation expectation", "ECB", "Q", 0, "real-time survey"),
         "ECBDFR": (lambda: f("ECBDFR"), "ECB deposit rate", "FRED", "D", 0, "n/a"),

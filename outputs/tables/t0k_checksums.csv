@@ -16,6 +16,7 @@ data/cboe,PUT_History.csv,match
 data/ecb,spf_hicp_lt.csv,match
 data/ecb,spf_hicp_p12m.csv,match
 data/ecb,spf_hicp_p24m.csv,match
+data/ecb,spf_rgdp_p9m.csv,match
 data/ecb,spf_unemp_p12m.csv,match
 data/eurostat,esi.json,match
 data/eurostat,hicp_all_index.json,match

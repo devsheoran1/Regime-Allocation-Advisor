@@ -234,8 +234,8 @@ def eurostat():
 ECB = {
     "spf_hicp_p12m": "SPF/M.U2.HICP.POINT.P12M.Q.AVG",
     "spf_hicp_p24m": "SPF/M.U2.HICP.POINT.P24M.Q.AVG",
-    "spf_rgdp_p12m": "SPF/Q.U2.RGDP.POINT.P12M.Q.AVG",
-    "spf_rgdp_p12m_alt": "SPF/M.U2.RGDP.POINT.P12M.Q.AVG",
+    # GDP horizons are quarter-based: P9M = the quarter ~1 year after the latest published GDP
+    "spf_rgdp_p9m": "SPF/Q.U2.RGDP.POINT.P9M.Q.AVG",
     "spf_unemp_p12m": "SPF/M.U2.UNEM.POINT.P12M.Q.AVG",
     "spf_hicp_lt": "SPF/Q.U2.HICP.POINT.LT.Q.AVG",
 }
