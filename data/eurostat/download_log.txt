@@ -1,0 +1,8 @@
+# run 2026-12-08 02:28
+OK    hicp_all_yoy                           359 obs, 1996-01 -> 2026-11, geo ['EA']
+OK    hicp_core_yoy                          312 obs, 1996-01 -> 2026-11, geo ['EA']
+OK    hicp_all_index                         370 obs, 1996-01 -> 2026-11, geo ['EA']
+OK    unemployment                           322 obs, 1983-01 -> 2026-10, geo ['EA21']
+OK    industrial_production                  858 obs, 1953-01 -> 2026-10, geo ['EA21', 'EA20']
+OK    esi                                    1115 obs, 1980-01 -> 2026-11, geo ['EA21', 'EA20']
+OK    industry_confidence                    1115 obs, 1980-01 -> 2026-11, geo ['EA21', 'EA20']

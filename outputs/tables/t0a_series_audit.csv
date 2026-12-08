@@ -1,0 +1,75 @@
+series,description,source,freq,first,last,obs,pct_missing,longest_gap,stale_max,outliers,reconciliation,status,notes
+VFINX,US equity fund (S&P 500),Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,OK,OK,
+VGTSX,Intl equity fund,Yahoo,daily,1996-04-29,2026-11-30,7697,3.5584513218894873,4,0,0,n/a,OK,
+VEIEX,EM equity fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,5,0,OK,WARN,stale run 5
+VGSIX,US REIT fund,Yahoo,daily,1996-05-13,2026-11-30,7687,3.562915568937398,4,0,5,OK,OK,
+VUSTX,Long Treasury fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,OK,OK,
+VFITX,Interm. Treasury fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,5,0,n/a,WARN,stale run 5
+VWESX,Long IG credit fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,5,0,n/a,WARN,stale run 5
+VWEHX,High-yield fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,15,0,WARN,FAIL,stale run 15; recon WARN: VWEHX vs HYG
+GC=F,Gold front-month future,Yahoo,daily,2000-08-30,2026-11-30,6588,3.8107752956636007,3,0,0,OK,OK,
+SPY,S&P 500 ETF,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,OK,OK,
+EFA,EAFE ETF,Yahoo,daily,2001-08-27,2026-11-30,6352,3.6261568805947504,2,0,1,n/a,OK,
+EEM,EM ETF,Yahoo,daily,2003-04-14,2026-11-30,5946,3.5679532922478105,2,0,3,n/a,OK,
+VNQ,US REIT ETF,Yahoo,daily,2004-09-29,2026-11-30,5578,3.561549100968188,2,0,5,OK,OK,
+TLT,20y+ Treasury ETF,Yahoo,daily,2002-07-30,2026-11-30,6124,3.559055118110236,2,0,0,OK,OK,
+IEF,7-10y Treasury ETF,Yahoo,daily,2002-07-30,2026-11-30,6124,3.559055118110236,2,0,0,n/a,OK,
+LQD,IG credit ETF,Yahoo,daily,2002-07-30,2026-11-30,6124,3.559055118110236,2,0,0,n/a,OK,
+HYG,High-yield ETF,Yahoo,daily,2007-04-11,2026-11-30,4942,3.551912568306011,2,0,0,WARN,WARN,recon WARN: VWEHX vs HYG
+GLD,Gold ETF,Yahoo,daily,2004-11-18,2026-11-30,5542,3.5838552540013917,2,0,0,OK,OK,
+^VIX,VIX,Yahoo,daily,1995-01-03,2026-11-30,8034,3.4954954954954953,4,0,0,n/a,OK,
+^TNX,10y Treasury yield x10,Yahoo,daily,1995-01-03,2026-11-30,8014,3.735735735735736,4,0,0,n/a,OK,
+^IRX,13w T-bill yield,Yahoo,daily,1995-01-03,2026-11-30,8014,3.735735735735736,4,0,0,n/a,OK,
+^GDAXI,"DAX (TR, EUR)",Yahoo,daily,1995-01-02,2026-11-30,8090,2.8344943550324286,3,0,0,WARN,WARN,recon WARN: DAX (EUR) vs EZU in EUR
+^GDAXIP,DAX price index (EUR),Yahoo,daily,2013-03-05,2026-11-30,3481,2.900976290097629,3,0,0,n/a,OK,
+^STOXX50E,"Euro Stoxx 50 (price, EUR)",Yahoo,daily,2007-03-30,2026-11-30,4932,3.897116134060795,4,0,0,n/a,OK,
+EZU,MSCI EMU ETF (USD),Yahoo,daily,2000-07-31,2026-11-30,6623,3.6093727259496435,4,0,0,WARN,WARN,recon WARN: DAX (EUR) vs EZU in EUR
+IEV,Europe ETF (USD),Yahoo,daily,2000-07-28,2026-11-30,6624,3.608847497089639,4,0,0,OK,OK,
+^BSESN,"Sensex (price, INR)",Yahoo,daily,1997-07-01,2026-11-30,7245,5.602605863192182,3,0,1,n/a,OK,
+^NSEI,"Nifty 50 (price, INR, Yahoo)",Yahoo,daily,2007-09-17,2026-11-30,4710,6.02674116942726,3,0,1,OK,OK,
+INDA,MSCI India ETF (USD),Yahoo,daily,2012-02-03,2026-11-30,3727,3.6203775536591674,2,0,1,WARN,WARN,1 unconfirmed >15% move(s); recon WARN: Nifty 50 TRI in USD vs INDA; recon WARN: MSCI India NETR vs INDA
+EURUSD=X,USD per EUR,Yahoo,daily,2003-12-01,2026-11-30,5967,0.56657223796034,11,0,1,WARN,FAIL,gap 11 weekdays to 2008-08-26; 1 suspected error(s); recon WARN: EURUSD=X (Yahoo) vs DEXUSEU (Fed H.10)
+INR=X,INR per USD,Yahoo,daily,2003-12-01,2026-11-30,5964,0.616563906015664,17,0,0,WARN,WARN,gap 17 weekdays to 2008-08-26; recon WARN: INR=X (Yahoo) vs DEXINUS (Fed H.10)
+EURINR=X,INR per EUR,Yahoo,daily,2003-12-01,2026-11-30,5966,0.5832361273121146,17,0,0,n/a,WARN,gap 17 weekdays to 2008-08-26
+^INDIAVIX,India VIX,Yahoo,daily,2008-03-03,2026-11-30,4591,6.1337149867102845,3,0,0,n/a,OK,
+^SPGSCI,S&P GSCI (Yahoo),Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,WARN,WARN,recon WARN: ^SPGSCI vs GSG
+PCRIX,PIMCO Commodity Real Return fund,Yahoo,daily,2002-07-01,2026-11-30,6144,3.563019934076283,2,0,0,WARN,WARN,recon WARN: PCRIX vs GSG
+DBC,DB commodity ETF,Yahoo,daily,2006-02-06,2026-11-30,5237,3.572086171975695,2,0,0,n/a,OK,
+GSG,GSCI commodity ETF,Yahoo,daily,2006-07-21,2026-11-30,5122,3.5768072289156625,2,0,0,WARN,WARN,recon WARN: PCRIX vs GSG; recon WARN: ^SPGSCI vs GSG
+RWX,Intl REIT ETF,Yahoo,daily,2006-12-19,2026-11-30,5017,3.611911623439001,2,0,0,n/a,OK,
+VNQI,Global ex-US REIT ETF,Yahoo,daily,2010-11-01,2026-11-30,4044,3.6224976167778835,2,0,0,n/a,OK,
+PSP,Listed private equity ETF,Yahoo,daily,2006-10-24,2026-11-30,5056,3.603431839847474,2,0,1,n/a,OK,
+IGF,Global infrastructure ETF,Yahoo,daily,2007-12-12,2026-11-30,4771,3.596686199232168,2,0,0,n/a,OK,
+MERFX,Merger arbitrage fund,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,7,0,n/a,WARN,stale run 7
+QAI,Hedge multi-strategy ETF,Yahoo,daily,2009-03-25,2026-11-30,4449,3.576072821846554,2,0,0,n/a,OK,
+^PUT,Cboe PutWrite index,Yahoo,daily,1996-08-02,2026-11-30,7623,3.6526794742163804,4,0,2,OK,WARN,1 suspected error(s); 1 unconfirmed >15% move(s)
+VIPSX,TIPS fund,Yahoo,daily,2000-06-29,2026-11-30,6644,3.612360365588278,4,7,0,n/a,WARN,stale run 7
+BWX,Intl Treasury ETF (USD),Yahoo,daily,2007-10-11,2026-11-30,4814,3.5850190266372923,2,0,0,WARN,WARN,recon WARN: Bund 10y proxy in USD vs BWX
+^GSPC,S&P 500 price index,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,n/a,OK,
+^SP500TR,S&P 500 total return index,Yahoo,daily,1995-01-03,2026-11-30,8031,3.5315315315315314,4,0,0,OK,OK,
+nifty50_tri,"Nifty 50 total return (INR, NSE)",NSE Indices,daily,1999-06-30,2026-11-30,6820,5.116019010343863,3,0,1,"OK, WARN",WARN,recon WARN: Nifty 50 TRI in USD vs INDA
+nifty50_price,"Nifty 50 price (INR, NSE)",NSE Indices,daily,1995-01-01,2026-11-30,7926,5.320682200336296,5,0,1,OK,OK,
+gsec10y_tri,"Nifty 10y benchmark G-Sec total return (INR, NSE)",NSE Indices,daily,2011-01-03,2026-11-30,4029,3.1076848952059746,2,0,0,n/a,OK,
+gsec10y_clean,"Nifty 10y benchmark G-Sec clean price (INR, NSE)",NSE Indices,daily,2018-01-01,2026-11-30,2204,5.546001719690456,2,0,0,n/a,OK,
+Cboe PUT,Cboe S&P 500 PutWrite (official file),Cboe,daily,2007-01-03,2026-11-30,5009,3.561802079322295,2,0,0,OK,OK,
+Cboe BXM,Cboe S&P 500 BuyWrite (official file),Cboe,daily,2002-03-22,2026-11-30,6210,3.601366035392735,2,0,0,n/a,OK,
+DEXUSEU,"USD per EUR, Fed H.10 noon rate",FRED/H.10,daily,1999-01-04,2026-11-23,6994,3.8757559098405716,2,0,0,WARN,WARN,recon WARN: EURUSD=X (Yahoo) vs DEXUSEU (Fed H.10)
+DEXINUS,"INR per USD, Fed H.10 noon rate",FRED/H.10,daily,1995-01-03,2026-11-23,7999,3.858173076923077,2,11,0,WARN,FAIL,stale run 11; recon WARN: INR=X (Yahoo) vs DEXINUS (Fed H.10)
+KF_MKT,Ken French US market (TR),Ken French,daily,1995-01-03,2026-09-30,7989,3.537792803670611,4,0,0,"OK, WARN",WARN,ends 2026-09-30; recon WARN: MSCI World NETR vs Ken French market
+MSCI USA NETR,MSCI USA net TR (USD),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,1,OK,OK,1 month(s) > 4 robust SD
+MSCI USA STRD,MSCI USA price (USD),MSCI,monthly,1997-01-31,2026-11-30,359,0.0,0,0,1,n/a,OK,1 month(s) > 4 robust SD
+MSCI Europe NETR,MSCI Europe net TR (USD),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,1,OK,OK,1 month(s) > 4 robust SD
+MSCI Europe STRD,MSCI Europe price (USD),MSCI,monthly,1997-01-31,2026-11-30,359,0.0,0,0,1,n/a,OK,1 month(s) > 4 robust SD
+MSCI India NETR,MSCI India net TR (USD),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,3,"OK, WARN",WARN,3 month(s) > 4 robust SD; recon WARN: MSCI India NETR vs INDA
+MSCI India STRD,MSCI India price (USD),MSCI,monthly,1997-01-31,2026-11-30,359,0.0,0,0,2,n/a,OK,2 month(s) > 4 robust SD
+MSCI World NETR,MSCI World net TR (USD),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,1,WARN,WARN,1 month(s) > 4 robust SD; recon WARN: MSCI World NETR vs Ken French market
+MSCI World STRD,MSCI World price (USD),MSCI,monthly,1997-01-31,2026-11-30,359,0.0,0,0,1,n/a,OK,1 month(s) > 4 robust SD
+MSCI Emerging Markets NETR,MSCI Emerging Markets net TR (USD),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,1,OK,OK,1 month(s) > 4 robust SD
+MSCI Emerging Markets STRD,MSCI Emerging Markets price (USD),MSCI,monthly,1997-01-31,2026-11-30,359,0.0,0,0,2,n/a,OK,2 month(s) > 4 robust SD
+MSCI India NETR INR,MSCI India net TR (INR),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,3,OK,OK,3 month(s) > 4 robust SD
+MSCI Europe NETR EUR,MSCI Europe net TR (EUR),MSCI,monthly,2000-12-29,2026-11-30,312,0.0,0,0,2,n/a,OK,2 month(s) > 4 robust SD
+Nareit Equity TR,FTSE Nareit Equity REITs total return,Nareit,monthly,1995-01-31,2026-11-30,383,0.0,0,0,6,OK,OK,6 month(s) > 4 robust SD
+Nareit Equity PR,FTSE Nareit Equity REITs price,Nareit,monthly,1995-01-31,2026-11-30,383,0.0,0,0,6,n/a,OK,6 month(s) > 4 robust SD
+Nareit All REITs TR,FTSE Nareit All REITs total return,Nareit,monthly,1995-01-31,2026-11-30,383,0.0,0,0,6,n/a,OK,6 month(s) > 4 robust SD
+AQR TSMOM,"AQR time-series momentum, excess return",AQR,monthly,1995-01-31,2026-05-29,377,0.0,0,0,0,n/a,WARN,ends 2026-05-29
+Bund10y TR proxy,"10y Bund, yield-based TR (EUR)",Bundesbank,monthly,1997-09-30,2026-11-30,351,0.0,0,0,0,WARN,WARN,recon WARN: Bund 10y proxy in USD vs BWX

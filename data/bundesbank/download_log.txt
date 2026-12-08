@@ -1,0 +1,4 @@
+# run 2026-12-08 02:30
+OK    bund10y_yield_daily                    10730 lines (BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A)
+OK    bund10y_yield_monthly                  659 lines (BBSIS/M.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A)
+OK    bund5y_yield_monthly                   659 lines (BBSIS/M.I.ZST.ZI.EUR.S1311.B.A604.R05XX.R.A.A._Z._Z.A)

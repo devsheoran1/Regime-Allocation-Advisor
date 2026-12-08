@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .DS_Store
 models/
+# Licensed raw data: not redistributed. Re-download with 04_download_cp1.py and check SHA256.txt.
+data/msci/*.csv
+data/nifty/*.json
+data/nareit/*.xls
+data/aqr/*.xlsx
+data/cboe/*.csv

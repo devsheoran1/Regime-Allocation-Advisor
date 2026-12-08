@@ -1,0 +1,2 @@
+6645192c2772e0b3274bf9e324b2a3b916bdbf442a4ef15eae994e7339d289e7  empire_sa_diffusion.csv
+8d39aeba34a04cdee95b7d783b528c81fc2f96682bbcaebf7f114b6a8e3b8715  richmond_mfg_historical.xlsx

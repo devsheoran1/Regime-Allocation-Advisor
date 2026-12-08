@@ -1,0 +1,2 @@
+f520207a881829aa236bb1a8ec8e607af3dafe3c1ecef2dbd4d67b245b8cf024  msci_monthly_levels.csv
+36e230ad56bd0d0c8ac54c9792b676d354b51fd1c6657dacb084a296d70587f0  msci_monthly_levels_local.csv

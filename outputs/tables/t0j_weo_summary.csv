@@ -1,0 +1,7 @@
+variable,region,vintages,first_vintage,last_vintage,current_year_forecasts
+real GDP growth,EA,46,2000-04-15,2022-10-15,45
+real GDP growth,IND,66,1990-04-15,2022-10-15,66
+real GDP growth,USA,66,1990-04-15,2022-10-15,66
+CPI inflation,EA,47,1999-10-15,2022-10-15,46
+CPI inflation,IND,66,1990-04-15,2022-10-15,66
+CPI inflation,USA,66,1990-04-15,2022-10-15,66

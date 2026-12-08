@@ -1,0 +1,2 @@
+# run 2026-12-08 02:28
+OK    MonthlyHistoricalReturns.xls           527 KB

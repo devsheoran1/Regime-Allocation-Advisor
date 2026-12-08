@@ -1,0 +1,151 @@
+{
+  "period": [
+    "2006-02-01",
+    "2026-11-30"
+  ],
+  "performance": {
+    "60/40": {
+      "CAGR %": 7.947,
+      "Vol %": 11.014,
+      "Sharpe": 0.597,
+      "Sortino": 0.746,
+      "Max DD %": -33.133,
+      "Calmar": 0.24,
+      "Worst month %": -10.635,
+      "CVaR 5% (monthly) %": -5.742,
+      "Vol of 3m vol %": 5.488,
+      "Turnover /yr": 0.275,
+      "Avg gross": 1.0
+    },
+    "1/N": {
+      "CAGR %": 6.559,
+      "Vol %": 9.545,
+      "Sharpe": 0.538,
+      "Sortino": 0.682,
+      "Max DD %": -33.492,
+      "Calmar": 0.196,
+      "Worst month %": -16.191,
+      "CVaR 5% (monthly) %": -6.281,
+      "Vol of 3m vol %": 4.629,
+      "Turnover /yr": 0.35,
+      "Avg gross": 1.0
+    },
+    "Risk parity (no target)": {
+      "CAGR %": 5.497,
+      "Vol %": 5.726,
+      "Sharpe": 0.671,
+      "Sortino": 0.879,
+      "Max DD %": -20.254,
+      "Calmar": 0.271,
+      "Worst month %": -10.464,
+      "CVaR 5% (monthly) %": -4.468,
+      "Vol of 3m vol %": 2.231,
+      "Turnover /yr": 1.498,
+      "Avg gross": 1.0
+    },
+    "VT: EWMA": {
+      "CAGR %": 6.554,
+      "Vol %": 8.105,
+      "Sharpe": 0.617,
+      "Sortino": 0.797,
+      "Max DD %": -26.606,
+      "Calmar": 0.246,
+      "Worst month %": -13.538,
+      "CVaR 5% (monthly) %": -6.273,
+      "Vol of 3m vol %": 2.863,
+      "Turnover /yr": 2.348,
+      "Avg gross": 1.457
+    },
+    "VT: HAR": {
+      "CAGR %": 6.692,
+      "Vol %": 8.38,
+      "Sharpe": 0.615,
+      "Sortino": 0.789,
+      "Max DD %": -28.777,
+      "Calmar": 0.233,
+      "Worst month %": -16.966,
+      "CVaR 5% (monthly) %": -6.617,
+      "Vol of 3m vol %": 3.186,
+      "Turnover /yr": 1.684,
+      "Avg gross": 1.471
+    },
+    "VT: GBM": {
+      "CAGR %": 6.299,
+      "Vol %": 8.619,
+      "Sharpe": 0.558,
+      "Sortino": 0.71,
+      "Max DD %": -31.963,
+      "Calmar": 0.197,
+      "Worst month %": -18.643,
+      "CVaR 5% (monthly) %": -6.77,
+      "Vol of 3m vol %": 3.43,
+      "Turnover /yr": 1.65,
+      "Avg gross": 1.474
+    },
+    "VT: LSTM": {
+      "CAGR %": 6.795,
+      "Vol %": 9.062,
+      "Sharpe": 0.586,
+      "Sortino": 0.749,
+      "Max DD %": -33.089,
+      "Calmar": 0.205,
+      "Worst month %": -18.989,
+      "CVaR 5% (monthly) %": -7.013,
+      "Vol of 3m vol %": 3.812,
+      "Turnover /yr": 1.737,
+      "Avg gross": 1.474
+    },
+    "VT: EWMA + regimes": {
+      "CAGR %": 6.76,
+      "Vol %": 8.36,
+      "Sharpe": 0.624,
+      "Sortino": 0.813,
+      "Max DD %": -29.205,
+      "Calmar": 0.231,
+      "Worst month %": -11.522,
+      "CVaR 5% (monthly) %": -6.423,
+      "Vol of 3m vol %": 3.008,
+      "Turnover /yr": 2.36,
+      "Avg gross": 1.476
+    },
+    "VT: GBM + regimes": {
+      "CAGR %": 6.427,
+      "Vol %": 8.842,
+      "Sharpe": 0.559,
+      "Sortino": 0.716,
+      "Max DD %": -32.447,
+      "Calmar": 0.198,
+      "Worst month %": -18.556,
+      "CVaR 5% (monthly) %": -6.995,
+      "Vol of 3m vol %": 3.534,
+      "Turnover /yr": 1.676,
+      "Avg gross": 1.488
+    }
+  },
+  "vol_accuracy": {
+    "EWMA": {
+      "RMSE log vol": 0.3428,
+      "QLIKE": 0.3122,
+      "Bias (forecast - real), vol pts": 0.0118,
+      "R2 log vol": 0.7817
+    },
+    "HAR": {
+      "RMSE log vol": 0.3386,
+      "QLIKE": 0.3271,
+      "Bias (forecast - real), vol pts": -0.3823,
+      "R2 log vol": 0.787
+    },
+    "GBM": {
+      "RMSE log vol": 0.3404,
+      "QLIKE": 0.3368,
+      "Bias (forecast - real), vol pts": -0.7458,
+      "R2 log vol": 0.7847
+    },
+    "LSTM": {
+      "RMSE log vol": 0.3539,
+      "QLIKE": 0.3487,
+      "Bias (forecast - real), vol pts": -1.0008,
+      "R2 log vol": 0.7672
+    }
+  }
+}

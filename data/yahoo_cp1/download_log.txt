@@ -1,0 +1,6 @@
+# run 2026-12-08 02:30
+OK    ^GSPC                                  1995-01-03 -> 2026-11-30  S&P 500 price index
+OK    ^SP500TR                               1995-01-03 -> 2026-11-30  S&P 500 total return index
+OK    ^GDAXIP                                2013-03-05 -> 2026-11-30  DAX price index (Kursindex)
+OK    IEV                                    2000-07-28 -> 2026-11-30  iShares Europe ETF (MSCI Europe check)
+OK    VNQ                                    2004-09-29 -> 2026-11-30  Vanguard Real Estate ETF

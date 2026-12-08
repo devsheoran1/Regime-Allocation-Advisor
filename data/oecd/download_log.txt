@@ -1,0 +1,2 @@
+# run 2026-12-08 02:29
+OK    CLI                                    3493 rows, areas ['DEU', 'ESP', 'FRA', 'G20', 'G4E', 'IND', 'ITA', 'USA'], 1990-01 -> 2026-11

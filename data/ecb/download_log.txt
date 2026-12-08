@@ -1,0 +1,7 @@
+# run 2026-12-08 02:29
+OK    spf_hicp_p12m                          113 obs, 1999-12 -> 2027-09  (SPF/M.U2.HICP.POINT.P12M.Q.AVG)
+OK    spf_hicp_p24m                          113 obs, 2000-12 -> 2028-09  (SPF/M.U2.HICP.POINT.P24M.Q.AVG)
+FAIL  spf_rgdp_p12m                          SPF/Q.U2.RGDP.POINT.P12M.Q.AVG: 503 Server Error: Service Temporarily Unavailable for url: https://data-api.ecb.europa.eu/service/data/SPF/Q.U2.RGDP.POINT.P12M.Q.AVG?format=csvdata
+FAIL  spf_rgdp_p12m_alt                      SPF/M.U2.RGDP.POINT.P12M.Q.AVG: 404 Client Error: Not Found for url: https://data-api.ecb.europa.eu/service/data/SPF/M.U2.RGDP.POINT.P12M.Q.AVG?format=csvdata
+OK    spf_unemp_p12m                         113 obs, 1999-11 -> 2027-08  (SPF/M.U2.UNEM.POINT.P12M.Q.AVG)
+OK    spf_hicp_lt                            106 obs, 1999-Q1 -> 2026-Q4  (SPF/Q.U2.HICP.POINT.LT.Q.AVG)

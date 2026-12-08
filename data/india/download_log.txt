@@ -1,0 +1,8 @@
+# run 2026-12-08 02:30
+OK    imf_ifs_policy_rate                    2005-12 -> 2017-07  (IMF/IFS/M.IN.FPOLM_PA)
+OK    imf_ifs_gsec_yield                     1960-01 -> 2017-05  (IMF/IFS/M.IN.FIGB_PA)
+FAIL  imf_ifs_tbill_rate                     IMF/IFS/M.IN.FITB_PA: 404 Client Error: NOT FOUND for url: https://api.db.nomics.world/v22/series/IMF/IFS/M.IN.FITB_PA?observations=1&format=json
+OK    imf_ifs_cpi_index                      1957-01 -> 2025-06  (IMF/IFS/M.IN.PCPI_IX)
+OK    imf_ifs_ip_index                       1971-01 -> 2024-10  (IMF/IFS/M.IN.AIP_IX)
+FAIL  https://data.rbi.org.in/               blocked: 418 Client Error: Unknown Code for url: https://data.rbi.org.in/
+FAIL  https://dbie.rbi.org.in/               blocked: HTTPSConnectionPool(host='dbie.rbi.org.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fa

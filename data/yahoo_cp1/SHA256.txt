@@ -1,0 +1,1 @@
+f31c5ad9fc681feb013f9da5e507e3992501906b5b96df7865e3eec2356c3a1f  yahoo_cp1_daily.csv

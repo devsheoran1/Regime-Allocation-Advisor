@@ -14,6 +14,13 @@ python 01_download_data.py      # once, needs internet: writes data/prices_daily
 python run_all.py               # about 5-10 minutes on a laptop, fully offline
 ```
 
+Checkpoint 1 data upgrades and audit (needs `FRED_API_KEY` in `.env`; see DECISIONS.md):
+
+```bash
+python 04_download_cp1.py       # NSE, ALFRED, AQR, Nareit, Eurostat, ECB, OECD, MSCI, Bundesbank, Cboe, Fed surveys...
+python 05_audit.py              # writes outputs/tables/t0_data_audit.md (spec 2c) and t0a..t0l CSVs
+```
+
 `run_all.py --quick` uses fewer bootstrap draws for a fast check. Every table and figure
 in the paper is written to `outputs/tables` and `outputs/figures`. Check the data snapshot
 against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can differ slightly.
@@ -32,6 +39,12 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | `src/volmodels.py` | EWMA, HAR, gradient-boosting and LSTM forecasts, walk-forward with embargo and inner tuning |
 | `src/portfolio.py` | Equal-risk-contribution weights, vol targeting, regime correlations, daily backtest |
 | `src/evaluation.py` | Performance metrics, QLIKE, Diebold-Mariano, block-bootstrap Sharpe tests |
+| `04_download_cp1.py` | Checkpoint 1 downloads; one folder per provider under `data/`, each with `SHA256.txt` and `download_log.txt` |
+| `05_audit.py` | Data audit (coverage, gaps, stale prices, outliers, cross-source reconciliation, price vs total return) |
+| `src/sources.py` | Parsers for every raw file (read-only) |
+| `src/audit.py` | The audit checks |
+| `data/processed/` | Derived tables rebuilt by code: `macro_catalog.csv` (publication lags), `weo_forecasts.csv` |
+| `outputs/baseline_v1/` | Original results (untouched code and data, commit `6fc36e9`), kept for comparison |
 
 ## Paper table and figure map
 
@@ -45,6 +58,7 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | Table 6 Sub-periods, tails, regimes | `t6a_subperiods`, `t6b_tail_months`, `t6c_by_regime` |
 | Table 7 Robustness | `t7a_robustness_sharpe`, `t7b_breakeven`, `t7c_etf_universe` |
 | Figures 1-6 | `outputs/figures/f1_...png` to `f6_...png` |
+| Annex: data audit | `t0_data_audit.md` (+ `t0a`...`t0l` CSVs) |
 
 ## Leakage controls
 
@@ -60,5 +74,12 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 Yahoo Finance daily adjusted closes: Vanguard index funds (VFINX, VGTSX, VEIEX, VGSIX, VUSTX,
 VFITX, VWESX, VWEHX), gold futures (GC=F), ETFs (SPY, EFA, EEM, VNQ, TLT, IEF, LQD, HYG, GLD),
 and the VIX, 10-year yield and 13-week T-bill indices (^VIX, ^TNX, ^IRX).
+
+Checkpoint 1 sources: NSE Indices (Nifty 50 TRI, Nifty 10y G-Sec), FRED/ALFRED (St. Louis Fed),
+AQR Data Library ("AQR Capital Management, LLC"), FTSE Nareit, Eurostat, ECB (SPF), OECD (CLI),
+Bundesbank (Bund yields), MSCI end-of-day index levels, Cboe (PUT, BXM), Fed H.10 FX, regional Fed
+surveys (Philadelphia, New York, Dallas, Richmond), IMF WEO historical forecasts and IMF IFS (via DBnomics),
+Ken French Data Library. **Licensed files (MSCI, NSE, Nareit, AQR, Cboe) are not committed**: run
+`04_download_cp1.py` and compare with the committed `SHA256.txt` in each folder.
 
 Generative AI (Claude) helped write and debug the code; all design choices and results were checked by the author.

@@ -1,0 +1,42 @@
+# run 2026-12-08 02:32
+OK    USA NETR USD                           312 months
+FAIL  USA NETR LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    USA STRD USD                           359 months
+FAIL  USA STRD LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    USA GRTR USD                           312 months
+FAIL  USA GRTR LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    EMU NETR USD                           312 months
+FAIL  EMU NETR LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    EMU STRD USD                           359 months
+FAIL  EMU STRD LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    EMU GRTR USD                           312 months
+FAIL  EMU GRTR LOCAL                          Invalid Parameter currency : 'LOCAL'
+OK    Europe NETR USD                        312 months
+FAIL  Europe NETR LOCAL                       Invalid Parameter currency : 'LOCAL'
+OK    Europe STRD USD                        359 months
+FAIL  Europe STRD LOCAL                       Invalid Parameter currency : 'LOCAL'
+OK    Europe GRTR USD                        312 months
+FAIL  Europe GRTR LOCAL                       Invalid Parameter currency : 'LOCAL'
+OK    India NETR USD                         312 months
+FAIL  India NETR LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    India STRD USD                         359 months
+FAIL  India STRD LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    India GRTR USD                         312 months
+FAIL  India GRTR LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    World NETR USD                         312 months
+FAIL  World NETR LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    World STRD USD                         359 months
+FAIL  World STRD LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    World GRTR USD                         312 months
+FAIL  World GRTR LOCAL                        Invalid Parameter currency : 'LOCAL'
+OK    Emerging Markets NETR USD              312 months
+FAIL  Emerging Markets NETR LOCAL             Invalid Parameter currency : 'LOCAL'
+OK    Emerging Markets STRD USD              359 months
+FAIL  Emerging Markets STRD LOCAL             Invalid Parameter currency : 'LOCAL'
+OK    Emerging Markets GRTR USD              312 months
+FAIL  Emerging Markets GRTR LOCAL             Invalid Parameter currency : 'LOCAL'
+# run 2026-12-08 02:40
+OK    Europe NETR EUR                        312 months
+OK    Europe STRD EUR                        336 months
+OK    India NETR INR                         312 months
+OK    India STRD INR                         359 months

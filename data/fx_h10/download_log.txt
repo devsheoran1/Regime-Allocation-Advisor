@@ -1,0 +1,3 @@
+# run 2026-12-08 02:37
+OK    DEXUSEU                                1999-01-04 -> 2026-11-23  USD per EUR
+OK    DEXINUS                                1973-01-02 -> 2026-11-23  INR per USD

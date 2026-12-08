@@ -1,0 +1,5 @@
+# run 2026-12-08 02:31
+OK    nifty50_tri                            6820 daily rows (0 empty years before data start)
+OK    nifty50_price                          7926 daily rows (0 empty years before data start)
+OK    gsec10y_tri                            4029 daily rows (12 empty years before data start)
+OK    gsec10y_clean                          2204 daily rows (19 empty years before data start)

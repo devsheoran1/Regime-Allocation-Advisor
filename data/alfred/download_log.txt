@@ -1,0 +1,7 @@
+# run 2026-12-08 02:28
+OK    GDPC1                                  4427 obs, 421 vintages, first vintage 1991-12-04
+OK    CPIAUCSL                               3364 obs, 671 vintages, first vintage 1972-07-21
+OK    UNRATE                                 2201 obs, 802 vintages, first vintage 1960-03-15
+OK    INDPRO                                 40668 obs, 1226 vintages, first vintage 1927-01-26
+OK    PAYEMS                                 13697 obs, 862 vintages, first vintage 1955-05-06
+OK    CFNAI                                  24528 obs, 184 vintages, first vintage 2011-05-23

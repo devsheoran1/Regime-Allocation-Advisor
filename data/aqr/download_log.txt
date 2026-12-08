@@ -1,0 +1,3 @@
+# run 2026-12-08 02:28
+OK    tsmom_monthly.xlsx                     136 KB
+OK    century_factor_premia_monthly.xlsx     1742 KB

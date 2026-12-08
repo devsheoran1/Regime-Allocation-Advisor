@@ -1,0 +1,5 @@
+# run 2026-12-08 02:28
+OK    GACDISA066MSFRBNY                      2001-07-01 -> 2026-11-01  Empire State manufacturing, general business conditions, SA (2001+)
+OK    BACTSAMFRBDAL                          2004-06-01 -> 2026-11-01  Dallas Fed Texas manufacturing, general business activity, SA (2004+)
+OK    GACDFSA066MSFRBPHI                     1968-05-01 -> 2026-11-01  Philadelphia Fed manufacturing, current general activity, SA (1968+)
+OK    SP500                                  2016-12-05 -> 2026-12-03  S&P 500 price index (FRED copy, last 10 years only)
