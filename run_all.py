@@ -4,6 +4,7 @@
     python run_all.py --quick      # fewer bootstrap / Monte Carlo draws, for a fast end-to-end check
     python run_all.py --with-cp0   # also re-run the original CP0 study (tables t1-t8, figures f1-f6)
     python run_all.py --rebuild-baseline   # recompute outputs/baseline_v1/returns_daily.csv from CP0 code
+    python run_all.py --dashboard  # Part B: rebuild docs/data from the frozen v2.1 outputs (no model runs)
     python run_all.py --v2         # v2 only: regional home investors, human vs AI (outputs/v2); add --quick for 200 draws
     python -m tests.test_no_lookahead      # look-ahead unit test (perturbs all data after a date)
 
@@ -312,6 +313,10 @@ def cp0_main():
 
 
 def main():
+    if "--dashboard" in sys.argv:           # Part B: copy frozen v2.1 outputs into docs/data (no model runs)
+        import runpy
+        runpy.run_path(str(C.ROOT / "docs" / "build_data.py"), run_name="__main__")
+        return
     if "--with-cp0" in sys.argv:
         cp0_main()
     if "--rebuild-baseline" in sys.argv:

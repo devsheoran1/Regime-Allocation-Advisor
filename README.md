@@ -129,6 +129,18 @@ python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuse
 | `t49_fix_impact.md` | Internal: before/after of the D52 holiday fix (not a paper table) |
 | `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
 
+## Dashboard (Part B, GitHub Pages)
+
+Static site in `docs/` over the frozen v2.1 outputs (no build step, no model runs). See `docs/README.md`.
+
+```bash
+python run_all.py --dashboard          # copy frozen outputs into docs/data; licensing whitelist + size checks
+python docs/make_commentary.py         # optional Gemini summary (display only, validated); then --dashboard again
+python -m tests.test_commentary_validator
+python docs/check_site.py              # headless check + screenshots outputs/v2/figures/dashboard_*.png
+cd docs && python -m http.server 8000  # view locally
+```
+
 ## Leakage controls
 
 - Walk-forward only: models refitted each January on an expanding window, never on later data.

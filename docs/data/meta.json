@@ -1,0 +1,52 @@
+{
+ "market_data_through": "30 Nov 2026",
+ "signals_as_of": "27 Nov 2026",
+ "holding_month_label": "Dec 2026",
+ "backtest_start": "Jan 2006",
+ "backtest_end": "Nov 2026",
+ "repo_url": "REPO_URL",
+ "profiles": {
+  "Conservative": {
+   "sigma": 7,
+   "eq_lo": 10,
+   "eq_hi": 40,
+   "band": 10,
+   "cash": 10,
+   "gamma": 10,
+   "maxdd": -12
+  },
+  "Balanced": {
+   "sigma": 10,
+   "eq_lo": 30,
+   "eq_hi": 60,
+   "band": 15,
+   "cash": 5,
+   "gamma": 6,
+   "maxdd": -22
+  },
+  "Growth": {
+   "sigma": 13,
+   "eq_lo": 50,
+   "eq_hi": 80,
+   "band": 15,
+   "cash": 5,
+   "gamma": 4,
+   "maxdd": -32
+  },
+  "Aggressive": {
+   "sigma": 16,
+   "eq_lo": 65,
+   "eq_hi": 85,
+   "band": 20,
+   "cash": 0,
+   "gamma": 2,
+   "maxdd": -42
+  }
+ },
+ "toggle_labels": {
+  "a": "Commodities 5% + Gold 5%",
+  "b": "Commodities 10% + Gold 0%",
+  "c": "Commodities 0% + Gold 10%"
+ },
+ "built_from": "outputs/v2 (v2.1 freeze a894a95)"
+}

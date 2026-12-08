@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human vs AI Allocation</title>
+<meta name="description" content="Educational research dashboard: a human macro framework (Lumholdt's four phases) vs AI regime models for US, European and Indian investors.">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Human vs AI <span>· regime-aware allocation for US, European and Indian investors</span></div>
+    <div class="status" id="status">Loading data…</div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Pages">
+  <div class="wrap" id="nav">
+    <a href="#today" data-page="today">Today</a>
+    <a href="#strategies" data-page="strategies">Human vs AI</a>
+    <a href="#regimes" data-page="regimes">Regimes</a>
+    <a href="#bonds" data-page="bonds">Bonds and duration</a>
+    <a href="#alts" data-page="alts">Alternatives, factors, sectors</a>
+    <a href="#lab" data-page="lab">Build your own</a>
+    <a href="#forward" data-page="forward">Forward view</a>
+    <a href="#evidence" data-page="evidence">Does the evidence agree?</a>
+    <a href="#methods" data-page="methods">Methods and AI use</a>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="controls" id="controls">
+    <div><span class="ctl-label">Region</span><span class="seg" id="seg-region"></span></div>
+    <div id="ctl-profile"><span class="ctl-label">Investor profile</span><span class="seg" id="seg-profile"></span></div>
+  </div>
+  <main id="page"><div class="loading">Loading…</div></main>
+</div>
+<footer>
+  <div class="wrap">For educational purposes only. Not investment advice. Past performance is not indicative of future results. · <a id="repo-link" href="REPO_URL">Code on GitHub</a></div>
+</footer>
+</body>
+</html>

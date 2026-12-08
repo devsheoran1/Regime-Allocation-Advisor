@@ -1,0 +1,443 @@
+{
+ "status": "ok",
+ "generated_at": "2026-12-08 14:54 UTC",
+ "model": "gemini-3.6-flash",
+ "temperature": 0,
+ "regions": {
+  "US": {
+   "prompt": "You are writing a short summary for an educational research dashboard that compares a human macro framework (Lumholdt's four business-cycle phases) with AI regime models for a Balanced investor in the United States. Readers are intelligent non-specialists.\n\nUse ONLY the facts in DATA. Rules:\n1. Every number you write must be copied exactly as it appears in DATA. Do not round, convert, add, subtract or compute anything new.\n2. Describe, never advise: do not use buy, sell, should, recommend, consider, opportunity, or any instruction to the reader.\n3. Do not predict: do not use will, expect, likely to, going forward, outlook, forecast.\n4. Only call a difference \"statistically clear\" if its ci_excludes_zero is true; if false, say the difference \"is within the range of chance\".\n5. Do not explain causes or name events, assets or data that are not in DATA.\n6. Plain English. If you use a technical term (Sharpe ratio, drawdown), explain it in a few words the first time.\n\nReturn JSON with exactly two fields:\n\"today\": max 90 words, 3 sentences: (a) what the human framework and the AI each say about the current regime, with dates; (b) how the four strategies' allocations differ today as a result; (c) one sentence on what this does not tell the reader.\n\"backtest\": max 120 words, 4 sentences: (a) which strategy had the best risk-adjusted return (Sharpe) and its max drawdown; (b) human rules vs AI, with whether the difference is statistically clear; (c) how the strategies compare with buy-and-hold; (d) one plain takeaway about what the evidence shows, without advice.\n\nDATA:\n{\n \"region\": \"United States\",\n \"investor_profile\": \"Balanced\",\n \"as_of\": {\n  \"signals_date\": \"27 Nov 2026\",\n  \"holding_month\": \"Dec 2026\",\n  \"market_data_through\": \"30 Nov 2026\",\n  \"backtest_window\": \"Jan 2006 to Nov 2026\"\n },\n \"human_framework\": {\n  \"name\": \"Lumholdt four business-cycle phases\",\n  \"current_phase\": \"Expansion\"\n },\n \"ai_model\": {\n  \"name\": \"Gaussian mixture regime model\",\n  \"probability_of_turbulent_regime\": \"64%\",\n  \"reading\": \"turbulent\"\n },\n \"strategies\": [\n  {\n   \"code\": \"S0\",\n   \"name\": \"Buy-and-hold\",\n   \"equity_weight_today\": \"60%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.65\",\n   \"annual_return_cagr\": \"7.9%\",\n   \"max_drawdown\": \"-34.0%\",\n   \"certainty_equivalent_return\": \"3.46%\"\n  },\n  {\n   \"code\": \"S1\",\n   \"name\": \"Human rules\",\n   \"equity_weight_today\": \"28%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"9%\",\n   \"sharpe_ratio\": \"0.62\",\n   \"annual_return_cagr\": \"6.7%\",\n   \"max_drawdown\": \"-24.7%\",\n   \"certainty_equivalent_return\": \"3.07%\"\n  },\n  {\n   \"code\": \"S2\",\n   \"name\": \"AI\",\n   \"equity_weight_today\": \"51%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"9%\",\n   \"sharpe_ratio\": \"0.63\",\n   \"annual_return_cagr\": \"7.2%\",\n   \"max_drawdown\": \"-28.2%\",\n   \"certainty_equivalent_return\": \"3.27%\"\n  },\n  {\n   \"code\": \"S3\",\n   \"name\": \"Man + machine (50/50 blend of S1 and S2)\",\n   \"equity_weight_today\": \"50%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"12%\",\n   \"sharpe_ratio\": \"0.63\",\n   \"annual_return_cagr\": \"7.1%\",\n   \"max_drawdown\": \"-26.6%\",\n   \"certainty_equivalent_return\": \"3.24%\"\n  }\n ],\n \"differences\": [\n  {\n   \"name\": \"AI minus human rules (S2 - S1), Sharpe ratio\",\n   \"value\": \"+0.014\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.047\",\n   \"ci_high\": \"+0.091\",\n   \"ci_excludes_zero\": false,\n   \"keywords\": [\n    [\n     \"ai\",\n     \"s2\"\n    ],\n    [\n     \"human\",\n     \"s1\"\n    ]\n   ]\n  },\n  {\n   \"name\": \"Human rules minus buy-and-hold (S1 - S0), Sharpe ratio\",\n   \"value\": \"-0.028\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.147\",\n   \"ci_high\": \"+0.068\",\n   \"ci_excludes_zero\": false,\n   \"keywords\": [\n    [\n     \"human\",\n     \"s1\"\n    ],\n    [\n     \"buy-and-hold\",\n     \"s0\"\n    ]\n   ]\n  }\n ],\n \"costs\": \"net of trading costs\"\n}\n",
+   "input": {
+    "region": "United States",
+    "investor_profile": "Balanced",
+    "as_of": {
+     "signals_date": "27 Nov 2026",
+     "holding_month": "Dec 2026",
+     "market_data_through": "30 Nov 2026",
+     "backtest_window": "Jan 2006 to Nov 2026"
+    },
+    "human_framework": {
+     "name": "Lumholdt four business-cycle phases",
+     "current_phase": "Expansion"
+    },
+    "ai_model": {
+     "name": "Gaussian mixture regime model",
+     "probability_of_turbulent_regime": "64%",
+     "reading": "turbulent"
+    },
+    "strategies": [
+     {
+      "code": "S0",
+      "name": "Buy-and-hold",
+      "equity_weight_today": "60%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.65",
+      "annual_return_cagr": "7.9%",
+      "max_drawdown": "-34.0%",
+      "certainty_equivalent_return": "3.46%"
+     },
+     {
+      "code": "S1",
+      "name": "Human rules",
+      "equity_weight_today": "28%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "9%",
+      "sharpe_ratio": "0.62",
+      "annual_return_cagr": "6.7%",
+      "max_drawdown": "-24.7%",
+      "certainty_equivalent_return": "3.07%"
+     },
+     {
+      "code": "S2",
+      "name": "AI",
+      "equity_weight_today": "51%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "9%",
+      "sharpe_ratio": "0.63",
+      "annual_return_cagr": "7.2%",
+      "max_drawdown": "-28.2%",
+      "certainty_equivalent_return": "3.27%"
+     },
+     {
+      "code": "S3",
+      "name": "Man + machine (50/50 blend of S1 and S2)",
+      "equity_weight_today": "50%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "12%",
+      "sharpe_ratio": "0.63",
+      "annual_return_cagr": "7.1%",
+      "max_drawdown": "-26.6%",
+      "certainty_equivalent_return": "3.24%"
+     }
+    ],
+    "differences": [
+     {
+      "name": "AI minus human rules (S2 - S1), Sharpe ratio",
+      "value": "+0.014",
+      "ci_level": "90%",
+      "ci_low": "-0.047",
+      "ci_high": "+0.091",
+      "ci_excludes_zero": false,
+      "keywords": [
+       [
+        "ai",
+        "s2"
+       ],
+       [
+        "human",
+        "s1"
+       ]
+      ]
+     },
+     {
+      "name": "Human rules minus buy-and-hold (S1 - S0), Sharpe ratio",
+      "value": "-0.028",
+      "ci_level": "90%",
+      "ci_low": "-0.147",
+      "ci_high": "+0.068",
+      "ci_excludes_zero": false,
+      "keywords": [
+       [
+        "human",
+        "s1"
+       ],
+       [
+        "buy-and-hold",
+        "s0"
+       ]
+      ]
+     }
+    ],
+    "costs": "net of trading costs"
+   },
+   "input_sha256": "87e3439fcce6a9881614afdf86a3fb3a93935e04d8aac33b8855f6e0bab89107",
+   "attempts": [
+    {
+     "prompt_suffix": "",
+     "raw": "{\n \"today\": \"As of 27 Nov 2026 for Dec 2026, the Lumholdt four business-cycle phases framework signals Expansion, while the Gaussian mixture regime model shows a 64% probability of a turbulent regime with a reading of turbulent. Consequently, today's equity weights are 28% for Human rules (S1), 50% for Man + machine (S3), 51% for AI (S2), and 60% for Buy-and-hold (S0), alongside a 20% bond weight across all strategies. This comparison does not tell the reader which regime model accurately reflects market conditions.\",\n \"backtest\": \"Over the backtest window from Jan 2006 to Nov 2026, Buy-and-hold (S0) had the highest Sharpe ratio—a ratio measuring risk-adjusted return—at 0.65, with a max drawdown, or maximum peak-to-trough loss, of -34.0%. The Sharpe ratio difference between AI (S2) and Human rules (S1) is +0.014, which is within the range of chance. Comparing Human rules (S1) with Buy-and-hold (S0) shows a Sharpe ratio difference of -0.028, which is within the range of chance. The evidence shows that regime models reduced maximum portfolio losses relative to Buy-and-hold, though differences in risk-adjusted performance remain within chance.\"\n}",
+     "checks": {
+      "format": {
+       "passed": true,
+       "detail": ""
+      },
+      "numbers": {
+       "passed": true,
+       "detail": ""
+      },
+      "banned": {
+       "passed": true,
+       "detail": ""
+      },
+      "significance": {
+       "passed": true,
+       "detail": ""
+      },
+      "length": {
+       "passed": true,
+       "detail": ""
+      }
+     },
+     "fields": {
+      "today": true,
+      "backtest": true
+     },
+     "passed": true
+    }
+   ],
+   "final": {
+    "today": "As of 27 Nov 2026 for Dec 2026, the Lumholdt four business-cycle phases framework signals Expansion, while the Gaussian mixture regime model shows a 64% probability of a turbulent regime with a reading of turbulent. Consequently, today's equity weights are 28% for Human rules (S1), 50% for Man + machine (S3), 51% for AI (S2), and 60% for Buy-and-hold (S0), alongside a 20% bond weight across all strategies. This comparison does not tell the reader which regime model accurately reflects market conditions.",
+    "backtest": "Over the backtest window from Jan 2006 to Nov 2026, Buy-and-hold (S0) had the highest Sharpe ratio—a ratio measuring risk-adjusted return—at 0.65, with a max drawdown, or maximum peak-to-trough loss, of -34.0%. The Sharpe ratio difference between AI (S2) and Human rules (S1) is +0.014, which is within the range of chance. Comparing Human rules (S1) with Buy-and-hold (S0) shows a Sharpe ratio difference of -0.028, which is within the range of chance. The evidence shows that regime models reduced maximum portfolio losses relative to Buy-and-hold, though differences in risk-adjusted performance remain within chance."
+   }
+  },
+  "EU": {
+   "prompt": "You are writing a short summary for an educational research dashboard that compares a human macro framework (Lumholdt's four business-cycle phases) with AI regime models for a Balanced investor in Europe. Readers are intelligent non-specialists.\n\nUse ONLY the facts in DATA. Rules:\n1. Every number you write must be copied exactly as it appears in DATA. Do not round, convert, add, subtract or compute anything new.\n2. Describe, never advise: do not use buy, sell, should, recommend, consider, opportunity, or any instruction to the reader.\n3. Do not predict: do not use will, expect, likely to, going forward, outlook, forecast.\n4. Only call a difference \"statistically clear\" if its ci_excludes_zero is true; if false, say the difference \"is within the range of chance\".\n5. Do not explain causes or name events, assets or data that are not in DATA.\n6. Plain English. If you use a technical term (Sharpe ratio, drawdown), explain it in a few words the first time.\n\nReturn JSON with exactly two fields:\n\"today\": max 90 words, 3 sentences: (a) what the human framework and the AI each say about the current regime, with dates; (b) how the four strategies' allocations differ today as a result; (c) one sentence on what this does not tell the reader.\n\"backtest\": max 120 words, 4 sentences: (a) which strategy had the best risk-adjusted return (Sharpe) and its max drawdown; (b) human rules vs AI, with whether the difference is statistically clear; (c) how the strategies compare with buy-and-hold; (d) one plain takeaway about what the evidence shows, without advice.\n\nDATA:\n{\n \"region\": \"Europe\",\n \"investor_profile\": \"Balanced\",\n \"as_of\": {\n  \"signals_date\": \"27 Nov 2026\",\n  \"holding_month\": \"Dec 2026\",\n  \"market_data_through\": \"30 Nov 2026\",\n  \"backtest_window\": \"Jan 2006 to Nov 2026\"\n },\n \"human_framework\": {\n  \"name\": \"Lumholdt four business-cycle phases\",\n  \"current_phase\": \"Recovery\"\n },\n \"ai_model\": {\n  \"name\": \"Gaussian mixture regime model\",\n  \"probability_of_turbulent_regime\": \"55%\",\n  \"reading\": \"turbulent\"\n },\n \"strategies\": [\n  {\n   \"code\": \"S0\",\n   \"name\": \"Buy-and-hold\",\n   \"equity_weight_today\": \"60%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.48\",\n   \"annual_return_cagr\": \"5.2%\",\n   \"max_drawdown\": \"-34.6%\",\n   \"certainty_equivalent_return\": \"1.86%\"\n  },\n  {\n   \"code\": \"S1\",\n   \"name\": \"Human rules\",\n   \"equity_weight_today\": \"35%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"8%\",\n   \"sharpe_ratio\": \"0.57\",\n   \"annual_return_cagr\": \"5.3%\",\n   \"max_drawdown\": \"-22.9%\",\n   \"certainty_equivalent_return\": \"2.56%\"\n  },\n  {\n   \"code\": \"S2\",\n   \"name\": \"AI\",\n   \"equity_weight_today\": \"60%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.46\",\n   \"annual_return_cagr\": \"4.8%\",\n   \"max_drawdown\": \"-31.0%\",\n   \"certainty_equivalent_return\": \"1.71%\"\n  },\n  {\n   \"code\": \"S3\",\n   \"name\": \"Man + machine (50/50 blend of S1 and S2)\",\n   \"equity_weight_today\": \"52%\",\n   \"bond_weight_today\": \"20%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.52\",\n   \"annual_return_cagr\": \"5.3%\",\n   \"max_drawdown\": \"-28.2%\",\n   \"certainty_equivalent_return\": \"2.28%\"\n  }\n ],\n \"differences\": [\n  {\n   \"name\": \"AI minus human rules (S2 - S1), Sharpe ratio\",\n   \"value\": \"-0.112\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.176\",\n   \"ci_high\": \"-0.036\",\n   \"ci_excludes_zero\": true,\n   \"keywords\": [\n    [\n     \"ai\",\n     \"s2\"\n    ],\n    [\n     \"human\",\n     \"s1\"\n    ]\n   ]\n  },\n  {\n   \"name\": \"Human rules minus buy-and-hold (S1 - S0), Sharpe ratio\",\n   \"value\": \"+0.091\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.000\",\n   \"ci_high\": \"+0.172\",\n   \"ci_excludes_zero\": false,\n   \"keywords\": [\n    [\n     \"human\",\n     \"s1\"\n    ],\n    [\n     \"buy-and-hold\",\n     \"s0\"\n    ]\n   ]\n  }\n ],\n \"costs\": \"net of trading costs\"\n}\n",
+   "input": {
+    "region": "Europe",
+    "investor_profile": "Balanced",
+    "as_of": {
+     "signals_date": "27 Nov 2026",
+     "holding_month": "Dec 2026",
+     "market_data_through": "30 Nov 2026",
+     "backtest_window": "Jan 2006 to Nov 2026"
+    },
+    "human_framework": {
+     "name": "Lumholdt four business-cycle phases",
+     "current_phase": "Recovery"
+    },
+    "ai_model": {
+     "name": "Gaussian mixture regime model",
+     "probability_of_turbulent_regime": "55%",
+     "reading": "turbulent"
+    },
+    "strategies": [
+     {
+      "code": "S0",
+      "name": "Buy-and-hold",
+      "equity_weight_today": "60%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.48",
+      "annual_return_cagr": "5.2%",
+      "max_drawdown": "-34.6%",
+      "certainty_equivalent_return": "1.86%"
+     },
+     {
+      "code": "S1",
+      "name": "Human rules",
+      "equity_weight_today": "35%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "8%",
+      "sharpe_ratio": "0.57",
+      "annual_return_cagr": "5.3%",
+      "max_drawdown": "-22.9%",
+      "certainty_equivalent_return": "2.56%"
+     },
+     {
+      "code": "S2",
+      "name": "AI",
+      "equity_weight_today": "60%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.46",
+      "annual_return_cagr": "4.8%",
+      "max_drawdown": "-31.0%",
+      "certainty_equivalent_return": "1.71%"
+     },
+     {
+      "code": "S3",
+      "name": "Man + machine (50/50 blend of S1 and S2)",
+      "equity_weight_today": "52%",
+      "bond_weight_today": "20%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.52",
+      "annual_return_cagr": "5.3%",
+      "max_drawdown": "-28.2%",
+      "certainty_equivalent_return": "2.28%"
+     }
+    ],
+    "differences": [
+     {
+      "name": "AI minus human rules (S2 - S1), Sharpe ratio",
+      "value": "-0.112",
+      "ci_level": "90%",
+      "ci_low": "-0.176",
+      "ci_high": "-0.036",
+      "ci_excludes_zero": true,
+      "keywords": [
+       [
+        "ai",
+        "s2"
+       ],
+       [
+        "human",
+        "s1"
+       ]
+      ]
+     },
+     {
+      "name": "Human rules minus buy-and-hold (S1 - S0), Sharpe ratio",
+      "value": "+0.091",
+      "ci_level": "90%",
+      "ci_low": "-0.000",
+      "ci_high": "+0.172",
+      "ci_excludes_zero": false,
+      "keywords": [
+       [
+        "human",
+        "s1"
+       ],
+       [
+        "buy-and-hold",
+        "s0"
+       ]
+      ]
+     }
+    ],
+    "costs": "net of trading costs"
+   },
+   "input_sha256": "3e715de25b5d2eeb4d6786b6f4cc13a367f2c2491d400bceabf29daa5731ac23",
+   "attempts": [
+    {
+     "prompt_suffix": "",
+     "raw": "{\n \"today\": \"As of 27 Nov 2026 for Dec 2026, the Lumholdt four business-cycle phases framework reports Recovery, while the Gaussian mixture regime model reports a turbulent reading with 55% probability. Today, equity weights are 35% for Human rules, 60% for Buy-and-hold, 60% for AI, and 52% for Man + machine (50/50 blend of S1 and S2), with bond weights at 20% across all strategies and real asset weights at 8% for Human rules compared to 10% for others. This does not tell the reader how allocations changed historically.\",\n \"backtest\": \"From Jan 2006 to Nov 2026 net of trading costs, Human rules had the best Sharpe ratio—a metric measuring risk-adjusted return—at 0.57, with a max drawdown—the largest peak-to-trough loss—of -22.9%. The AI strategy achieved a Sharpe ratio of 0.46, and the AI minus human rules difference of -0.112 is statistically clear. Buy-and-hold recorded a Sharpe ratio of 0.48 and max drawdown of -34.6%, but the Human rules minus buy-and-hold difference of +0.091 is within the range of chance. Historical evidence shows Human rules delivered higher risk-adjusted return than AI alone over this backtest window.\"\n}",
+     "checks": {
+      "format": {
+       "passed": true,
+       "detail": ""
+      },
+      "numbers": {
+       "passed": true,
+       "detail": ""
+      },
+      "banned": {
+       "passed": true,
+       "detail": ""
+      },
+      "significance": {
+       "passed": true,
+       "detail": ""
+      },
+      "length": {
+       "passed": true,
+       "detail": ""
+      }
+     },
+     "fields": {
+      "today": true,
+      "backtest": true
+     },
+     "passed": true
+    }
+   ],
+   "final": {
+    "today": "As of 27 Nov 2026 for Dec 2026, the Lumholdt four business-cycle phases framework reports Recovery, while the Gaussian mixture regime model reports a turbulent reading with 55% probability. Today, equity weights are 35% for Human rules, 60% for Buy-and-hold, 60% for AI, and 52% for Man + machine (50/50 blend of S1 and S2), with bond weights at 20% across all strategies and real asset weights at 8% for Human rules compared to 10% for others. This does not tell the reader how allocations changed historically.",
+    "backtest": "From Jan 2006 to Nov 2026 net of trading costs, Human rules had the best Sharpe ratio—a metric measuring risk-adjusted return—at 0.57, with a max drawdown—the largest peak-to-trough loss—of -22.9%. The AI strategy achieved a Sharpe ratio of 0.46, and the AI minus human rules difference of -0.112 is statistically clear. Buy-and-hold recorded a Sharpe ratio of 0.48 and max drawdown of -34.6%, but the Human rules minus buy-and-hold difference of +0.091 is within the range of chance. Historical evidence shows Human rules delivered higher risk-adjusted return than AI alone over this backtest window."
+   }
+  },
+  "IN": {
+   "prompt": "You are writing a short summary for an educational research dashboard that compares a human macro framework (Lumholdt's four business-cycle phases) with AI regime models for a Balanced investor in India. Readers are intelligent non-specialists.\n\nUse ONLY the facts in DATA. Rules:\n1. Every number you write must be copied exactly as it appears in DATA. Do not round, convert, add, subtract or compute anything new.\n2. Describe, never advise: do not use buy, sell, should, recommend, consider, opportunity, or any instruction to the reader.\n3. Do not predict: do not use will, expect, likely to, going forward, outlook, forecast.\n4. Only call a difference \"statistically clear\" if its ci_excludes_zero is true; if false, say the difference \"is within the range of chance\".\n5. Do not explain causes or name events, assets or data that are not in DATA.\n6. Plain English. If you use a technical term (Sharpe ratio, drawdown), explain it in a few words the first time.\n\nReturn JSON with exactly two fields:\n\"today\": max 90 words, 3 sentences: (a) what the human framework and the AI each say about the current regime, with dates; (b) how the four strategies' allocations differ today as a result; (c) one sentence on what this does not tell the reader.\n\"backtest\": max 120 words, 4 sentences: (a) which strategy had the best risk-adjusted return (Sharpe) and its max drawdown; (b) human rules vs AI, with whether the difference is statistically clear; (c) how the strategies compare with buy-and-hold; (d) one plain takeaway about what the evidence shows, without advice.\n\nDATA:\n{\n \"region\": \"India\",\n \"investor_profile\": \"Balanced\",\n \"as_of\": {\n  \"signals_date\": \"27 Nov 2026\",\n  \"holding_month\": \"Dec 2026\",\n  \"market_data_through\": \"30 Nov 2026\",\n  \"backtest_window\": \"Jan 2006 to Nov 2026\"\n },\n \"human_framework\": {\n  \"name\": \"Lumholdt four business-cycle phases\",\n  \"current_phase\": \"Neutral (stale)\"\n },\n \"ai_model\": {\n  \"name\": \"Gaussian mixture regime model\",\n  \"probability_of_turbulent_regime\": \"0%\",\n  \"reading\": \"calm\"\n },\n \"strategies\": [\n  {\n   \"code\": \"S0\",\n   \"name\": \"Buy-and-hold\",\n   \"equity_weight_today\": \"46%\",\n   \"bond_weight_today\": \"34%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.37\",\n   \"annual_return_cagr\": \"9.5%\",\n   \"max_drawdown\": \"-24.8%\",\n   \"certainty_equivalent_return\": \"1.03%\"\n  },\n  {\n   \"code\": \"S1\",\n   \"name\": \"Human rules\",\n   \"equity_weight_today\": \"46%\",\n   \"bond_weight_today\": \"34%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.43\",\n   \"annual_return_cagr\": \"9.3%\",\n   \"max_drawdown\": \"-15.1%\",\n   \"certainty_equivalent_return\": \"1.53%\"\n  },\n  {\n   \"code\": \"S2\",\n   \"name\": \"AI\",\n   \"equity_weight_today\": \"46%\",\n   \"bond_weight_today\": \"34%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.33\",\n   \"annual_return_cagr\": \"8.9%\",\n   \"max_drawdown\": \"-24.8%\",\n   \"certainty_equivalent_return\": \"0.67%\"\n  },\n  {\n   \"code\": \"S3\",\n   \"name\": \"Man + machine (50/50 blend of S1 and S2)\",\n   \"equity_weight_today\": \"46%\",\n   \"bond_weight_today\": \"34%\",\n   \"real_asset_weight_today\": \"10%\",\n   \"sharpe_ratio\": \"0.40\",\n   \"annual_return_cagr\": \"9.4%\",\n   \"max_drawdown\": \"-20.3%\",\n   \"certainty_equivalent_return\": \"1.30%\"\n  }\n ],\n \"differences\": [\n  {\n   \"name\": \"AI minus human rules (S2 - S1), Sharpe ratio\",\n   \"value\": \"-0.104\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.193\",\n   \"ci_high\": \"+0.002\",\n   \"ci_excludes_zero\": false,\n   \"keywords\": [\n    [\n     \"ai\",\n     \"s2\"\n    ],\n    [\n     \"human\",\n     \"s1\"\n    ]\n   ]\n  },\n  {\n   \"name\": \"Human rules minus buy-and-hold (S1 - S0), Sharpe ratio\",\n   \"value\": \"+0.055\",\n   \"ci_level\": \"90%\",\n   \"ci_low\": \"-0.048\",\n   \"ci_high\": \"+0.144\",\n   \"ci_excludes_zero\": false,\n   \"keywords\": [\n    [\n     \"human\",\n     \"s1\"\n    ],\n    [\n     \"buy-and-hold\",\n     \"s0\"\n    ]\n   ]\n  }\n ],\n \"costs\": \"net of trading costs\"\n}\n",
+   "input": {
+    "region": "India",
+    "investor_profile": "Balanced",
+    "as_of": {
+     "signals_date": "27 Nov 2026",
+     "holding_month": "Dec 2026",
+     "market_data_through": "30 Nov 2026",
+     "backtest_window": "Jan 2006 to Nov 2026"
+    },
+    "human_framework": {
+     "name": "Lumholdt four business-cycle phases",
+     "current_phase": "Neutral (stale)"
+    },
+    "ai_model": {
+     "name": "Gaussian mixture regime model",
+     "probability_of_turbulent_regime": "0%",
+     "reading": "calm"
+    },
+    "strategies": [
+     {
+      "code": "S0",
+      "name": "Buy-and-hold",
+      "equity_weight_today": "46%",
+      "bond_weight_today": "34%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.37",
+      "annual_return_cagr": "9.5%",
+      "max_drawdown": "-24.8%",
+      "certainty_equivalent_return": "1.03%"
+     },
+     {
+      "code": "S1",
+      "name": "Human rules",
+      "equity_weight_today": "46%",
+      "bond_weight_today": "34%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.43",
+      "annual_return_cagr": "9.3%",
+      "max_drawdown": "-15.1%",
+      "certainty_equivalent_return": "1.53%"
+     },
+     {
+      "code": "S2",
+      "name": "AI",
+      "equity_weight_today": "46%",
+      "bond_weight_today": "34%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.33",
+      "annual_return_cagr": "8.9%",
+      "max_drawdown": "-24.8%",
+      "certainty_equivalent_return": "0.67%"
+     },
+     {
+      "code": "S3",
+      "name": "Man + machine (50/50 blend of S1 and S2)",
+      "equity_weight_today": "46%",
+      "bond_weight_today": "34%",
+      "real_asset_weight_today": "10%",
+      "sharpe_ratio": "0.40",
+      "annual_return_cagr": "9.4%",
+      "max_drawdown": "-20.3%",
+      "certainty_equivalent_return": "1.30%"
+     }
+    ],
+    "differences": [
+     {
+      "name": "AI minus human rules (S2 - S1), Sharpe ratio",
+      "value": "-0.104",
+      "ci_level": "90%",
+      "ci_low": "-0.193",
+      "ci_high": "+0.002",
+      "ci_excludes_zero": false,
+      "keywords": [
+       [
+        "ai",
+        "s2"
+       ],
+       [
+        "human",
+        "s1"
+       ]
+      ]
+     },
+     {
+      "name": "Human rules minus buy-and-hold (S1 - S0), Sharpe ratio",
+      "value": "+0.055",
+      "ci_level": "90%",
+      "ci_low": "-0.048",
+      "ci_high": "+0.144",
+      "ci_excludes_zero": false,
+      "keywords": [
+       [
+        "human",
+        "s1"
+       ],
+       [
+        "buy-and-hold",
+        "s0"
+       ]
+      ]
+     }
+    ],
+    "costs": "net of trading costs"
+   },
+   "input_sha256": "44f16effc86f26de68f044adb8ef54205ff75d4acb801b048ff9ea26e404505b",
+   "attempts": [
+    {
+     "prompt_suffix": "",
+     "raw": "{\n \"today\": \"As of the signals date of 27 Nov 2026 for holding month Dec 2026, the Lumholdt four business-cycle phases framework reports a Neutral (stale) current phase, while the Gaussian mixture regime model reports a calm reading with a 0% probability of turbulent regime. Consequently, all four strategies share identical allocations today of 46% equity weight, 34% bond weight, and 10% real asset weight. This snapshot does not show how asset allocations change during non-calm market regimes.\",\n \"backtest\": \"Over the backtest window from Jan 2006 to Nov 2026, Human rules achieved the best Sharpe ratio—a measure of risk-adjusted return—at 0.43, alongside a max drawdown—the largest peak-to-trough drop—of -15.1%. The Sharpe ratio difference between AI and Human rules of -0.104 is within the range of chance. Compared to Buy-and-hold at a Sharpe ratio of 0.37 and max drawdown of -24.8%, AI achieved 0.33 and Man + machine achieved 0.40, though the Human rules minus Buy-and-hold difference of +0.055 is within the range of chance. Overall, historical performance differences between the human, AI, and buy-and-hold strategies remain within the range of chance net of trading costs.\"\n}",
+     "checks": {
+      "format": {
+       "passed": true,
+       "detail": ""
+      },
+      "numbers": {
+       "passed": true,
+       "detail": ""
+      },
+      "banned": {
+       "passed": true,
+       "detail": ""
+      },
+      "significance": {
+       "passed": true,
+       "detail": ""
+      },
+      "length": {
+       "passed": true,
+       "detail": ""
+      }
+     },
+     "fields": {
+      "today": true,
+      "backtest": true
+     },
+     "passed": true
+    }
+   ],
+   "final": {
+    "today": "As of the signals date of 27 Nov 2026 for holding month Dec 2026, the Lumholdt four business-cycle phases framework reports a Neutral (stale) current phase, while the Gaussian mixture regime model reports a calm reading with a 0% probability of turbulent regime. Consequently, all four strategies share identical allocations today of 46% equity weight, 34% bond weight, and 10% real asset weight. This snapshot does not show how asset allocations change during non-calm market regimes.",
+    "backtest": "Over the backtest window from Jan 2006 to Nov 2026, Human rules achieved the best Sharpe ratio—a measure of risk-adjusted return—at 0.43, alongside a max drawdown—the largest peak-to-trough drop—of -15.1%. The Sharpe ratio difference between AI and Human rules of -0.104 is within the range of chance. Compared to Buy-and-hold at a Sharpe ratio of 0.37 and max drawdown of -24.8%, AI achieved 0.33 and Man + machine achieved 0.40, though the Human rules minus Buy-and-hold difference of +0.055 is within the range of chance. Overall, historical performance differences between the human, AI, and buy-and-hold strategies remain within the range of chance net of trading costs."
+   }
+  }
+ }
+}
