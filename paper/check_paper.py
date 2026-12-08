@@ -11,6 +11,10 @@
 (e) 95% and 99% appear only where t50 is discussed (paragraph mentions t50) or in Table A4;
 (f) prints the allow-list.
 Exit code 1 if any check fails.
+
+On another draft:   python paper/check_paper.py path/to/draft.md
+runs (a), (b), (c), (d), (e) on that markdown file and prints a report; the file is only read. Body = every
+'#' or '##' section except the abstract, references and annexes; the word range is the course's 2,000-3,000.
 """
 import glob
 import json
@@ -23,7 +27,9 @@ import pandas as pd
 PAPER = Path(__file__).resolve().parent
 CODE = PAPER.parent
 CAPSTONE = CODE.parent
-MS = (PAPER / "manuscript.md").read_text()
+OWN = len(sys.argv) > 1                      # a draft other than the default manuscript
+MS = (Path(sys.argv[1]) if OWN else PAPER / "manuscript.md").read_text()
+LOW, HIGH = (2000, 3000) if OWN else (2600, 2900)
 
 # ------------------------------------------------------------------ allow-list: number -> reason
 ALLOW = {
@@ -105,12 +111,25 @@ def prose_keep_paras(block):
     return paras
 
 
+def own_sections(text):
+    """{heading: body} for '#' and '##' headings of any draft; text before the first heading is kept."""
+    parts = re.split(r"^#{1,2} +(.+)$", re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S), flags=re.M)
+    out = {"(before the first heading)": parts[0]}
+    for i in range(1, len(parts), 2):
+        out[parts[i].strip()] = out.get(parts[i].strip(), "") + parts[i + 1]
+    return out
+
+
 fails = []
-S = sections(MS)
-body_keys = [k for k in S if re.match(r"[1-5]\. ", k)]
-abstract = prose(S["Abstract"])
+S = own_sections(MS) if OWN else sections(MS)
+abs_key = next((k for k in S if "abstract" in k.lower()), None)
+ref_key = next((k for k in S if re.search(r"references|bibliography", k, re.I)), None)
+body_keys = ([k for k in S if not re.search(r"abstract|references|bibliography|annex|appendix", k, re.I) and prose(S[k])]
+             if OWN else [k for k in S if re.match(r"[1-5]\. ", k)])
+abstract = prose(S[abs_key]) if abs_key else ""
 body = {k: prose(S[k]) for k in body_keys}
-title = re.search(r"^title:\s*\"?(.+?)\"?$", MS, re.M).group(1)
+found = re.search(r"^title:\s*\"?(.+?)\"?$", MS, re.M)
+title = found.group(1) if found else ""
 
 # ------------------------------------------------------------------ (a) word counts
 print("(a) word counts")
@@ -120,10 +139,12 @@ tot = 0
 for k in body_keys:
     n = len(body[k].split()); tot += n
     print(f"  {k}: {n}")
-print(f"  Body total: {tot}  (target 2,600-2,900)")
+print(f"  Body total: {tot}  (target {LOW:,}-{HIGH:,})")
 if wc_abs > 250:
     fails.append(f"abstract {wc_abs} words")
-if not 2600 <= tot <= 2900:
+if OWN and not abs_key:
+    print("  no 'Abstract' heading found")
+if not LOW <= tot <= HIGH:
     fails.append(f"body {tot} words")
 
 # ------------------------------------------------------------------ (b) numbers
@@ -131,7 +152,8 @@ print("(b) numbers")
 KV = known_values()
 text = "\n".join([title, abstract] + [body[k] for k in body_keys])
 for a in sorted(ALLOW, key=len, reverse=True):          # allow-listed phrases first
-    text = text.replace(a, " ")
+    # whole matches only: "0.5" must not swallow the start of "0.57" and leave it unchecked
+    text = re.sub(rf"(?<![\d.,]){re.escape(a)}(?!\d|[.,]\d)", " ", text)
 text = re.sub(r"\(\d{4}\)|, \d{4}[);]|\b(19|20)\d{2}\b", " ", text)   # years
 NUM = re.compile(r"(?<![\w.·/])[+−-]?\d[\d,]*(?:\.\d+)?(?![\w/])")
 unmatched, n_checked = [], 0
@@ -154,7 +176,11 @@ if unmatched:
 print("(c) citations")
 refs_md = (CAPSTONE / "REFERENCES.md").read_text()
 ok_rows = [l for l in refs_md.splitlines() if l.startswith("| ") and "✅" in l]
-ref_list = [p.strip() for p in S["References"].split("\n\n") if re.match(r"^[A-Z][^*]*\(\d{4}\)", p.strip())]
+if not ref_key:
+    fails.append("no References heading")
+    print("  no 'References' heading found")
+ref_list = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", p.strip()) for p in re.split(r"\n\s*\n|\n(?=[-*] |\d+\. )", S.get(ref_key, ""))]
+ref_list = [p for p in ref_list if re.match(r"^[A-Z][^*]*\(\d{4}\)", p)]
 cite_text = abstract + "\n" + "\n".join(body.values())
 ref_keys = []
 for r in ref_list:
@@ -189,9 +215,11 @@ if hits:
 # ------------------------------------------------------------------ (e) CI level labels
 print("(e) CI level labels")
 bad = []
-for k in ["Abstract"] + body_keys:
+checked_keys = ([abs_key] if abs_key else []) + body_keys
+t50_words = r"t50|stricter|confidence[- ]level" if OWN else r"t50"
+for k in checked_keys:
     for p in prose_keep_paras(S[k]):
-        if re.search(r"\b9[59]%", p) and "t50" not in p:
+        if re.search(r"\b9[59]%", p) and not re.search(t50_words, p, re.I):
             bad.append(p[:90])
 for k in S:
     if k.startswith("Annex"):
@@ -201,6 +229,10 @@ for k in S:
 print("  95%/99% only with t50" if not bad else f"  outside t50: {bad}")
 if bad:
     fails.append("95/99% outside t50")
+
+if OWN:                                        # the headline and style rules belong to the default manuscript
+    print("RESULT:", "PASS" if not fails else "FAIL: " + "; ".join(fails))
+    sys.exit(1 if fails else 0)
 
 # ------------------------------------------------------------------ headline and style
 HL = "transparent human framework used for protection beat AI regime models used for return"
