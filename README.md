@@ -21,6 +21,15 @@ python 04_download_cp1.py       # NSE, ALFRED, AQR, Nareit, Eurostat, ECB, OECD,
 python 05_audit.py              # writes outputs/tables/t0_data_audit.md (spec 2c) and t0a..t0l CSVs
 ```
 
+CP2/CP2b study (regime-aware multi-asset allocation for US, Europe and India; see `../CAPSTONE_SPEC.md`):
+
+```bash
+python run_all.py --quick       # end-to-end check (~6 min cold: Chronos-Bolt forecasts are cached afterwards)
+python run_all.py               # full run (more bootstrap and Monte Carlo draws)
+python -m tests.test_no_lookahead   # perturbs every input after 15 Jun 2016; nothing dated before may move
+```
+
+`run_all.py --with-cp0` also re-runs the original CP0 study (tables t1-t8, figures f1-f6).
 `run_all.py --quick` uses fewer bootstrap draws for a fast check. Every table and figure
 in the paper is written to `outputs/tables` and `outputs/figures`. Check the data snapshot
 against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can differ slightly.
@@ -44,6 +53,18 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | `src/sources.py` | Parsers for every raw file (read-only) |
 | `src/audit.py` | The audit checks |
 | `data/processed/` | Derived tables rebuilt by code: `macro_catalog.csv` (publication lags), `weo_forecasts.csv` |
+| `src/bundle.py` | CP2 raw-data bundle (daily, monthly, point-in-time macro, ALFRED vintages) and the look-ahead perturbation |
+| `src/universe.py` | Buckets and sub-assets (D24), monthly holding returns, weekly risk proxies (D18), decision dates (D25) |
+| `src/macro.py` | First-release US macro, growth x inflation surprise quadrants with probabilities, survey rule (D19, D20, D27) |
+| `src/signals.py` | Technical signals per bucket; filtered GMM regimes per region and their twins (D28) |
+| `src/models.py` | P(bucket beats cash): twins, logistic, GBM; vol: EWMA, HAR, GBM, Chronos-Bolt; the ML gate (D22, D29, D30) |
+| `src/engine.py` | Investor profiles, VT on the risky sleeve, high-VIX rule, ablation ladders, benchmarks, monthly backtest (D31, D32) |
+| `src/lab.py` | Allocation Lab grid (53,130 mixes), bootstrap tools, Monte Carlo helpers |
+| `src/guardrails.py` | Research guardrails (spec 8) and the Deflated Sharpe ratio |
+| `src/study.py` | Runs CP2/CP2b and writes tables t10-t19, figures f10-f20, `outputs/dashboard/*.json` |
+| `src/figures.py`, `src/dashboard.py` | Paper figures; dashboard data |
+| `src/baseline.py` | Monthly returns of the original strategy (baseline_v1), cached in `outputs/baseline_v1/returns_daily.csv` |
+| `tests/test_no_lookahead.py` | Look-ahead unit test for every feature, model and weight |
 | `outputs/baseline_v1/` | Original results (untouched code and data, commit `6fc36e9`), kept for comparison |
 
 ## Paper table and figure map
@@ -58,6 +79,16 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | Table 6 Sub-periods, tails, regimes | `t6a_subperiods`, `t6b_tail_months`, `t6c_by_regime` |
 | Table 7 Robustness | `t7a_robustness_sharpe`, `t7b_breakeven`, `t7c_etf_universe` |
 | Figures 1-6 | `outputs/figures/f1_...png` to `f6_...png` |
+| CP2: quadrants, regimes | `t10a_quadrants`, `t10b_quadrant_excess_returns`, `t11a_regime_signals`, `t11b_regime_vs_nber`, `t11c_gmm_refits` |
+| CP2: probabilities | `t12a_probability_accuracy`, `t12b_brier_by_bucket`, `t12c_probability_gate`, `t12d_reliability` |
+| CP2: volatility | `t13a_vol_accuracy_weekly`, `t13b_vol_diebold_mariano`, `t13c_vol_gate`, `t13d_vol_accuracy_daily_nonsmoothed`, `t13e_chronos_clean_window`, `t13f_vol_qlike_by_series` |
+| CP2: ML gate | `t14_ml_gate_summary` |
+| CP2b: portfolios | `t15a_headline`, `t15b_ablation_ladder`, `t15c_sharpe_bootstrap`, `t15d_all_strategies`, `t15e_vt_scaling_factor` |
+| CP2b: robustness | `t16a_robustness`, `t16b_subperiod_total_returns` |
+| CP2b: Allocation Lab | `t17a`-`t17h` |
+| CP2b: Monte Carlo | `t18a_monte_carlo`, `t18b_mc_calibration` |
+| CP2b: guardrails, DSR | `t19a_guardrail_fire_table`, `t19b_guardrails_monthly`, `t19c_deflated_sharpe`, `t19d_does_our_data_agree`, `trials_log` |
+| Figures 10-20 | `outputs/figures/f10_...png` to `f20_...png` |
 | Annex: data audit | `t0_data_audit.md` (+ `t0a`...`t0l` CSVs) |
 
 ## Leakage controls

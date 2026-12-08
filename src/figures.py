@@ -1,6 +1,7 @@
 """Paper figures f10-f20 (static PNG). Palette: fixed categorical order, one hue for magnitude,
 two hues + grey midpoint for polarity, one y-axis per panel (dataviz rules)."""
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
@@ -82,7 +83,9 @@ def make(S, cp2, BT, W, lab, mc, Gd):
         w = (1 + BT[k]["ret"]).cumprod()
         axs[0].plot(_ts(BT[k]), w, color=c, label=l, lw=2 if "Full" in k else 1.2)
         axs[1].plot(_ts(BT[k]), 100 * (w / w.cummax() - 1), color=c, lw=1.2)
-    axs[0].set_yscale("log"); axs[0].legend(fontsize=7, ncol=3); axs[0].set_title("Growth of 1, net of costs (log)", loc="left")
+    axs[0].set_yscale("log")
+    axs[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda y, _: f"{y:g}"))
+    axs[0].yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); axs[0].legend(fontsize=7, ncol=3); axs[0].set_title("Growth of 1, net of costs (log)", loc="left")
     axs[1].set_title("Drawdown %", loc="left")
     _save(fig, "f14_growth_drawdown")
     # f15 ablation ladder (Sharpe), one small panel per profile

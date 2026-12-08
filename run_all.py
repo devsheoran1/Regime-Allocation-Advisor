@@ -1,7 +1,10 @@
 """Reproduce every table and figure of the paper from the data snapshot.
 
-    python run_all.py            # full study, about 5-10 minutes on a laptop
-    python run_all.py --quick    # fewer bootstrap draws, for a fast check
+    python run_all.py              # CP2/CP2b study (src/study.py), about 10 minutes on a laptop
+    python run_all.py --quick      # fewer bootstrap / Monte Carlo draws, for a fast end-to-end check
+    python run_all.py --with-cp0   # also re-run the original CP0 study (tables t1-t8, figures f1-f6)
+    python run_all.py --rebuild-baseline   # recompute outputs/baseline_v1/returns_daily.csv from CP0 code
+    python -m tests.test_no_lookahead      # look-ahead unit test (perturbs all data after a date)
 
 Inputs : data/prices_daily.csv (created by 01_download_data.py)
 Outputs: outputs/tables/*.csv|.md, outputs/figures/*.png, outputs/results.json
@@ -86,7 +89,8 @@ def run_universe(px, assets, label, results, full=True):
     return out
 
 
-def main():
+def cp0_main():
+    """The original CP0 study (kept unchanged; its 'VT: GBM + regimes' is baseline_v1)."""
     px = load_prices()
     results = {}
     core = run_universe(px, C.CORE, "core", results)
@@ -304,6 +308,16 @@ def main():
                "vol_accuracy": acc.round(4).to_dict(orient="index")}
     (C.OUT / "results.json").write_text(json.dumps(summary, indent=2, default=str))
     print("\nDone. Tables in outputs/tables, figures in outputs/figures.")
+
+
+def main():
+    if "--with-cp0" in sys.argv:
+        cp0_main()
+    if "--rebuild-baseline" in sys.argv:
+        from src.baseline import baseline_returns
+        baseline_returns(rebuild=True)
+    from src import study
+    study.run(quick=QUICK)
 
 
 if __name__ == "__main__":

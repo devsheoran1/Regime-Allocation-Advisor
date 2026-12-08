@@ -651,7 +651,7 @@ def research_panel(BT, cp2, G_, t16):
     ml_on = (cp2["pgate_on"])
     rows.append(("Gu, Kelly & Xiu 2020; Goulet Coulombe et al. 2022", "Nonlinear ML adds value, mostly in uncertain times",
                  "Years the GBM / logistic probability models passed the gate", f"{ml_on}",
-                 "disagrees (for monthly asset-class timing)" if ml_on.startswith("0/") or ml_on.startswith("GBM 0") else "partly"))
+                 "disagrees (for monthly asset-class timing)" if " 0/" in ml_on and ml_on.count(" 0/") == 2 else "partly"))
     v = cp2["vol_oos"]
     ql_e, ql_m = qlike(v["real"], v["EWMA"]).mean(), qlike(v["real"], v["ML_gated"]).mean()
     rows.append(("Drobetz et al. 2025 (ML risk estimates); RiskMetrics 1996", "ML improves risk forecasts over simple rules",

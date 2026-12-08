@@ -206,7 +206,7 @@ def vol_panel(U, Wser, regp):
         f["ret4"] = r.rolling(4).sum()
         f["log_vix"], f["term"], f["p_turb"] = vix.reindex(f.index), term.reindex(f.index), pt.reindex(f.index)
         f["asset_id"] = k
-        fwd = r2[::-1].rolling(4).mean()[::-1].shift(-1)
+        fwd = r2.rolling(4).mean().shift(-4)     # weeks t+1..t+4, summed forward so no later rounding leaks back (D34)
         f["y"] = np.log(np.sqrt(52 * fwd) + 1e-4)
         f["tclose"] = f.index + pd.Timedelta(weeks=4)
         f["series"] = s

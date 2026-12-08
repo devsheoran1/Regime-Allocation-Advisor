@@ -135,23 +135,25 @@ def perturb(B, t, seed=1):
     t = pd.Timestamp(t)
     rng = np.random.default_rng(seed)
     out = {}
-    dl = B["daily"].copy()
+    dl = B["daily"].copy().astype(float)
     late = dl.index > t
     dl.loc[late] = dl.loc[late] * rng.uniform(0.5, 1.5, size=dl.loc[late].shape)
     out["daily"] = dl
-    mo = B["monthly"].copy()
+    mo = B["monthly"].copy().astype(float)
     late = mo.index.to_timestamp(how="end") > t
     mo.loc[late] = mo.loc[late] * rng.uniform(0.5, 1.5, size=mo.loc[late].shape)
     out["monthly"] = mo
     out["pit"] = {}
     for k, p in B["pit"].items():
         p = p.copy()
+        p["value"] = p["value"].astype(float)
         late = p["avail"] > t
         p.loc[late, "value"] = p.loc[late, "value"] * rng.uniform(-2, 3, late.sum())
         out["pit"][k] = p
     out["alfred"] = {}
     for k, a in B["alfred"].items():
         a = a.copy()
+        a["value"] = a["value"].astype(float)
         late = a["realtime_start"] > t
         a.loc[late, "value"] = a.loc[late, "value"] * rng.uniform(0.5, 1.5, late.sum())
         out["alfred"][k] = a
