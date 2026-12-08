@@ -1,0 +1,25 @@
+variant,SR monthly
+T14 lambda 0.94 | US | Balanced | S0,0.18665192159277919
+T14 lambda 0.94 | US | Balanced | S1,0.16907918097549218
+T14 lambda 0.94 | US | Balanced | S2,0.17406210530369035
+T14 lambda 0.94 | US | Balanced | S3,0.17533349977067972
+T14 lambda 0.94 | EU | Balanced | S0,0.13732792963498097
+T14 lambda 0.94 | EU | Balanced | S1,0.1572399975157791
+T14 lambda 0.94 | EU | Balanced | S2,0.126037243354329
+T14 lambda 0.94 | EU | Balanced | S3,0.14466621620162068
+T14 lambda 0.94 | IN | Balanced | S0,0.10815062435039596
+T14 lambda 0.94 | IN | Balanced | S1,0.12440847234576691
+T14 lambda 0.94 | IN | Balanced | S2,0.09731022526056454
+T14 lambda 0.94 | IN | Balanced | S3,0.11552839174030516
+T14 lambda 0.97 | US | Balanced | S0,0.18665192159277919
+T14 lambda 0.97 | US | Balanced | S1,0.17042408679913168
+T14 lambda 0.97 | US | Balanced | S2,0.1717175395036455
+T14 lambda 0.97 | US | Balanced | S3,0.17489015858409296
+T14 lambda 0.97 | EU | Balanced | S0,0.13732792963498097
+T14 lambda 0.97 | EU | Balanced | S1,0.15258127464884255
+T14 lambda 0.97 | EU | Balanced | S2,0.12144389932491528
+T14 lambda 0.97 | EU | Balanced | S3,0.13933584045969027
+T14 lambda 0.97 | IN | Balanced | S0,0.10815062435039596
+T14 lambda 0.97 | IN | Balanced | S1,0.12427929535597511
+T14 lambda 0.97 | IN | Balanced | S2,0.10036897195699429
+T14 lambda 0.97 | IN | Balanced | S3,0.11811322534259483

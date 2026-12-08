@@ -172,7 +172,85 @@ def vstoxx():
     _register(saved)
 
 
-ALL = {"yahoo": yahoo, "bbk": bbk, "nse": nse, "vstoxx": vstoxx}
+# ----------------------------------------------------------------------------- Tier 2 (T11): factors and sectors
+KF = ["F-F_Research_Data_5_Factors_2x3_CSV.zip", "F-F_Momentum_Factor_CSV.zip", "12_Industry_Portfolios_CSV.zip",
+      "Europe_5_Factors_CSV.zip", "Europe_Mom_Factor_CSV.zip"]
+
+
+def kenfrench():
+    src = Source("kenfrench")
+    saved = []
+    for f in KF:
+        try:
+            r = get("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/" + f)
+            saved.append(src.save_bytes(f, r.content))
+            src.ok(f, f"{len(r.content)} bytes")
+        except Exception as e:  # noqa: BLE001
+            src.fail(f, e)
+    src.close()
+    _register(saved)
+
+
+NIFTY_SECTORS = ["NIFTY BANK", "NIFTY IT", "NIFTY FMCG", "NIFTY PHARMA", "NIFTY AUTO", "NIFTY METAL", "NIFTY ENERGY",
+                 "NIFTY REALTY"]
+
+
+def nifty_sectors(deadline_min=10):
+    """Nifty sector total return indices (T11), same endpoint as 04_download_cp1.nifty(); 10-minute box."""
+    src = Source("nifty_sectors")
+    t0 = time.time()
+    S.get("https://www.niftyindices.com/reports/historical-data", timeout=60)
+    hdr = {"Content-Type": "application/json; charset=utf-8", "X-Requested-With": "XMLHttpRequest",
+           "Origin": "https://www.niftyindices.com", "Referer": "https://www.niftyindices.com/reports/historical-data"}
+    saved = []
+    for name in NIFTY_SECTORS:
+        rows = []
+        for y in range(1999, END.year + 1):
+            if time.time() - t0 > deadline_min * 60:
+                src.fail(name, "time box reached")
+                break
+            a, b = date(y, 1, 1), min(date(y, 12, 31), END)
+            cinfo = "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (
+                name, a.strftime("%d-%b-%Y"), b.strftime("%d-%b-%Y"), name)
+            try:
+                r = S.post("https://www.niftyindices.com/BackPage/getTotalReturnIndexString", json={"cinfo": cinfo},
+                           headers=hdr, timeout=60)
+                r.raise_for_status()
+                js = r.json()
+                js = json.loads(js["d"]) if isinstance(js, dict) and "d" in js else js
+                rows.extend(js)
+            except Exception as e:  # noqa: BLE001
+                src.fail(f"{name} {y}", e)
+            time.sleep(0.3)
+        if rows:
+            saved.append(src.save_bytes(name.lower().replace(" ", "_") + "_tri_raw.json",
+                                        json.dumps(rows, indent=0).encode()))
+            src.ok(name, f"{len(rows)} daily rows")
+        else:
+            src.fail(name, "no rows")
+    src.close()
+    _register(saved)
+
+
+def iima():
+    """IIMA Indian Fama-French-momentum factors, monthly (T11): the file name is read off the data page."""
+    import re
+    src = Source("iima")
+    base = "https://faculty.iima.ac.in/iffm/Indian-Fama-French-Momentum/"
+    saved = []
+    try:
+        html = get(base, headers={"User-Agent": "Mozilla/5.0"}).text
+        f = re.search(r'href="(DATA/[^"]*FourFactors_and_Market_Returns_Monthly[^"]*\.csv)"', html).group(1)
+        r = get(base + f, headers={"User-Agent": "Mozilla/5.0"})
+        saved.append(src.save_bytes(f.split("/")[-1], r.content))
+        src.ok(f, f"{len(r.content)} bytes")
+    except Exception as e:  # noqa: BLE001
+        src.fail("four factors monthly", e)
+    src.close()
+    _register(saved)
+
+
+ALL = {"yahoo": yahoo, "bbk": bbk, "nse": nse, "vstoxx": vstoxx, "kenfrench": kenfrench, "nifty_sectors": nifty_sectors, "iima": iima}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

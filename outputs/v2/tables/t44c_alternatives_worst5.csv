@@ -1,0 +1,46 @@
+series,rank,month,return %,US AI regime,EU AI regime,IN AI regime
+MERFX,1,2007-11,-2.985078694018317,Calm,Calm,Calm
+MERFX,2,2008-06,-2.872421635945821,Calm,Calm,Turbulent
+MERFX,3,2008-01,-2.796268093601606,Turbulent,Calm,Calm
+MERFX,4,2020-03,-2.50146457673901,Turbulent,Turbulent,Calm
+MERFX,5,2021-07,-2.487274869692069,Calm,Calm,Calm
+ARBFX,1,2008-06,-5.3166451065809195,Calm,Calm,Turbulent
+ARBFX,2,2010-05,-3.4029488565927246,Calm,,Calm
+ARBFX,3,2020-03,-2.7842179169508263,Turbulent,Turbulent,Calm
+ARBFX,4,2012-10,-2.578111393142357,Calm,Calm,Calm
+ARBFX,5,2008-11,-2.5244062840613757,Turbulent,Turbulent,Turbulent
+CVSIX,1,2008-10,-7.191207556720059,Turbulent,Turbulent,Turbulent
+CVSIX,2,2008-09,-4.033436118991263,Turbulent,Turbulent,Turbulent
+CVSIX,3,2008-06,-3.7483290170223893,Calm,Calm,Turbulent
+CVSIX,4,2009-02,-3.6274248716026247,Calm,Turbulent,Turbulent
+CVSIX,5,2010-05,-3.066451883594823,Calm,,Calm
+ALT sleeve (25/25/50),1,2008-10,-4.224323355115037,Turbulent,Turbulent,Turbulent
+ALT sleeve (25/25/50),2,2008-06,-3.9214311941428797,Calm,Calm,Turbulent
+ALT sleeve (25/25/50),3,2008-09,-2.892277706452859,Turbulent,Turbulent,Turbulent
+ALT sleeve (25/25/50),4,2010-05,-2.7333936034405952,Calm,,Calm
+ALT sleeve (25/25/50),5,2020-03,-2.7013257015227,Turbulent,Turbulent,Calm
+AQR TSMOM (+T-bill),1,2021-11,-11.470798538175222,Calm,Calm,Calm
+AQR TSMOM (+T-bill),2,2011-09,-9.369396991844093,Turbulent,Turbulent,Turbulent
+AQR TSMOM (+T-bill),3,2020-11,-7.481210609837722,Turbulent,Turbulent,Turbulent
+AQR TSMOM (+T-bill),4,2009-05,-7.361781398895338,Turbulent,,Calm
+AQR TSMOM (+T-bill),5,2012-06,-6.696131864588614,Calm,Turbulent,Turbulent
+AQR style premia multi-style (+T-bill),1,2025-05,-3.6739378372950298,Calm,,Calm
+AQR style premia multi-style (+T-bill),2,2010-05,-1.3335379488906027,Calm,,Calm
+AQR style premia multi-style (+T-bill),3,2020-11,-1.0976271773844555,Turbulent,Turbulent,Turbulent
+AQR style premia multi-style (+T-bill),4,2020-03,-1.0611616393445216,Turbulent,Turbulent,Calm
+AQR style premia multi-style (+T-bill),5,2009-04,-0.8921750804663725,Turbulent,Turbulent,Calm
+"AQR carry, all asset classes (+T-bill)",1,2025-05,-6.082441173122096,Calm,,Calm
+"AQR carry, all asset classes (+T-bill)",2,2011-11,-3.2612089187404854,Turbulent,Calm,Calm
+"AQR carry, all asset classes (+T-bill)",3,2020-03,-2.876709362556678,Turbulent,Turbulent,Calm
+"AQR carry, all asset classes (+T-bill)",4,2012-05,-2.646107027674605,Calm,,Calm
+"AQR carry, all asset classes (+T-bill)",5,2008-10,-2.5708734679926186,Turbulent,Turbulent,Turbulent
+Cboe BXM,1,2008-10,-15.011870937609462,Turbulent,Turbulent,Turbulent
+Cboe BXM,2,2020-03,-14.903995548457495,Turbulent,Turbulent,Calm
+Cboe BXM,3,2008-11,-10.665872870489101,Turbulent,Turbulent,Turbulent
+Cboe BXM,4,2018-12,-7.731794467700592,Calm,Calm,Calm
+Cboe BXM,5,2020-02,-7.556282984835338,Calm,Calm,Calm
+Cboe PUT,1,2008-10,-17.650159694874258,Turbulent,Turbulent,Turbulent
+Cboe PUT,2,2020-03,-13.416548735184863,Turbulent,Turbulent,Calm
+Cboe PUT,3,2008-11,-9.79151761619661,Turbulent,Turbulent,Turbulent
+Cboe PUT,4,2010-05,-9.063884182050586,Calm,,Calm
+Cboe PUT,5,2011-08,-8.020047828915422,Calm,Calm,Calm

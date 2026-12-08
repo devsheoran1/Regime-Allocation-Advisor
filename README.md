@@ -91,7 +91,7 @@ against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can 
 | Figures 10-20 | `outputs/figures/f10_...png` to `f20_...png` |
 | Annex: data audit | `t0_data_audit.md` (+ `t0a`...`t0l` CSVs) |
 
-## v2: regional home investors, human vs AI (DECISIONS D35-D48)
+## v2: regional home investors, human vs AI (DECISIONS D35-D50)
 
 Question: can AI identify market regimes from each region's own data and allocate better than a human
 analyst following Lumholdt's four phases, for US, European and Indian investors at four IPS risk
@@ -99,8 +99,9 @@ profiles, versus buy-and-hold and standard benchmarks? The v1 global design abov
 (commit d727a9e) and reported as "v1, global design (robustness)".
 
 ```bash
-python 06_download_v2.py            # VFISX, ARBFX, CVSIX, Bund 2y/5y, VSTOXX, NSE G-Sec tenors (data/SHA256.txt)
-python run_all.py --v2              # v2 only, about 2-3 minutes; add --quick for 200 bootstrap / MC draws
+python 06_download_v2.py            # VFISX, ARBFX, CVSIX, Bund 2y/5y, VSTOXX, NSE G-Sec tenors, Ken French, IIMA, Nifty sectors
+python run_all.py --v2              # v2 incl. Tier 2, about 15 minutes (placebo, v1 rebuild); --quick: 200 draws
+python -m tests.test_badges         # hand-computed check of the re-derived tilt-edge badge (T14)
 python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weight dated <= 15 Jun 2016
 ```
 
@@ -111,6 +112,7 @@ python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weigh
 | `src/v2_engine.py` | Profiles (D39), SAA reviews (D40), tactical rules and risk check (D41), benchmarks, toggles (D42) |
 | `src/v2_study.py` | Tasks T1-T9: tables t30-t43, dashboard JSON, `paper_numbers_v2.json` |
 | `src/v2_figures.py` | Figures f30-f34 |
+| `src/v2_tier2.py` | Tier 2 (T10-T14): alternatives, factors/sectors, regional lab, placebo, EWMA robustness, v1 badge fixes, H1 CIs |
 
 | Output | Content |
 | --- | --- |
@@ -119,8 +121,9 @@ python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weigh
 | `t34*` | H1: turbulence and equity-sign forecasts (human phase vs GMM vs Markov), gate logs |
 | `t35*`-`t39` | Backtest headline, costs/REIT robustness, SAA reviews, bootstrap differences, subperiods, by regime/phase, Deflated Sharpe (`trials_log_v2`) |
 | `t40`, `t41`, `t42*`, `t43` | Duration by state, real-asset toggles, forward Monte Carlo and calibration, ADF |
+| `t34e`, `t44*`-`t48*` | H1 bootstrap CIs; alternatives lab; factors and sectors by regime; regional Allocation Lab; placebo; EWMA lambda robustness and v1 badge fixes |
 | `outputs/v2/figures/f30`-`f34` | Regime timelines, correlation heatmaps, cross-region P_turb, cumulative returns, CE difference S2-S1 |
-| `outputs/v2/dashboard/` | regimes, strategies, correlations, montecarlo, today, toggles (JSON, each < 5 MB; schema in its README) |
+| `outputs/v2/dashboard/` | regimes, strategies, correlations, montecarlo, today, toggles, lab_US/EU/IN (JSON, each < 5 MB; schema in its README) |
 | `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
 
 ## Leakage controls

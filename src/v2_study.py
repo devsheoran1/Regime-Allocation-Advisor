@@ -819,6 +819,9 @@ def run(quick=False):
     t43_adf(S)
     paper_numbers()
     dashboard(S, T5, T7, T8, T3["t32b"])
+    print("== v2 Tier 2: T10-T14")
+    from . import v2_tier2 as T2
+    T2.run(S=S)
     CACHE.mkdir(parents=True, exist_ok=True)
     (CACHE / "v2_state.pkl").write_bytes(pickle.dumps({"BT": T5["BT"], "t35": T5["t35"], "t36": T5["t36"]}))
     print(f"== v2 done in {time.time() - t0:.0f}s")

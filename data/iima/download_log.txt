@@ -1,0 +1,2 @@
+# run 2026-12-08 13:56
+OK    DATA/2025-12_FourFactors_and_Market_Returns_Monthly_SurvivorshipBiasAdjusted.csv 37496 bytes

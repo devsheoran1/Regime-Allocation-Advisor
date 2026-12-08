@@ -1,0 +1,9 @@
+# run 2026-12-08 13:55
+OK    NIFTY BANK                             6692 daily rows
+OK    NIFTY IT                               6821 daily rows
+OK    NIFTY FMCG                             6945 daily rows
+OK    NIFTY PHARMA                           6441 daily rows
+OK    NIFTY AUTO                             5688 daily rows
+OK    NIFTY METAL                            5688 daily rows
+OK    NIFTY ENERGY                           6441 daily rows
+OK    NIFTY REALTY                           4934 daily rows

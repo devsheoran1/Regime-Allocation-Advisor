@@ -1,0 +1,6 @@
+# run 2026-12-08 13:53
+OK    F-F_Research_Data_5_Factors_2x3_CSV.zip 11971 bytes
+OK    F-F_Momentum_Factor_CSV.zip            5603 bytes
+OK    12_Industry_Portfolios_CSV.zip         139127 bytes
+OK    Europe_5_Factors_CSV.zip               6830 bytes
+OK    Europe_Mom_Factor_CSV.zip              2257 bytes
