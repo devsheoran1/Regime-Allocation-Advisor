@@ -88,7 +88,7 @@ def risk_inputs(VU, r, dates, vols):
         wk = W.reindex(columns=names).loc[:d].iloc[-52:]
         Rw = wk.corr(min_periods=26)
         Rmo = past_m.corr(min_periods=12)
-        Rc = Rw.combine_first(Rmo).reindex(index=names, columns=names).fillna(0).values
+        Rc = Rw.combine_first(Rmo).reindex(index=names, columns=names).fillna(0).to_numpy(copy=True)
         np.fill_diagonal(Rc, 1.0)
         res = {"assets": names}
         for model in ["EWMA", "ML_gated"]:

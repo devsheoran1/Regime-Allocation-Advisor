@@ -5,6 +5,7 @@ vintages published after t) is replaced by noise. Every feature, signal, probabi
 forecast, regime probability and portfolio weight dated <= t must be unchanged.
 
     python -m tests.test_no_lookahead            # about 6 minutes
+    python -m tests.test_no_lookahead --v2       # v2 signals, SAA reviews and weights (D35-D48)
 """
 import sys
 
@@ -89,11 +90,68 @@ def run(t=T):
     return fails
 
 
+def run_v2(t=T):
+    """v2 (DECISIONS D35-D48): every v2 signal, model output, SAA review and weight dated <= t."""
+    from src import v2_data as V, v2_signals as SG, v2_engine as EN
+    from src.v2_study import signals_v2, all_weights
+    B = V.load_bundle_v2(load_bundle())
+    A = signals_v2(B)
+    Pb = signals_v2(perturb(B, t))
+    dd = A["dd"][A["dd"] <= t]
+    od = A["od"][A["od"] <= t]
+    fails = []
+    sel = lambda df: df[df.index.get_level_values("date") <= t]
+    for r in V.REGIONS:
+        _cmp(A["preg"][r]["p_turb"].loc[dd], Pb["preg"][r]["p_turb"].loc[dd], f"v2 GMM P(turbulent) {r}", fails)
+        _cmp(_num(A["eqs"][r]).loc[dd], _num(Pb["eqs"][r]).loc[dd], f"v2 stress / trend inputs {r}", fails)
+        _cmp(_num(A["S1"][r]).loc[dd], _num(Pb["S1"][r]).loc[dd], f"v2 S1 human scores {r}", fails)
+        same = (A["S1"][r]["phase"].loc[dd] == Pb["S1"][r]["phase"].loc[dd]).all()
+        print(f"  {'v2 human phase labels ' + r:55s} {'OK' if same else 'FAIL'}")
+        if not same:
+            fails.append(f"v2 phases {r}")
+        pc = ["tw_mom", "tw_faber", "tw_quad", "twin", "LR", "GBM", "p_ai", "ml_always_raw"]
+        _cmp(sel(A["probs"][r][pc]), sel(Pb["probs"][r][pc]), f"v2 AI probabilities (twins, LR, GBM, gated) {r}", fails)
+        _cmp(_num(A["S2"][r]).loc[dd], _num(Pb["S2"][r]).loc[dd], f"v2 S2 AI scores {r}", fails)
+        _cmp(A["S3"][r].loc[dd], Pb["S3"][r].loc[dd], f"v2 S3 combined scores {r}", fails)
+        vc = ["EWMA", "HAR", "GBM", "ML_gated"]
+        _cmp(sel(A["vols"][r][vc]), sel(Pb["vols"][r][vc]), f"v2 vol forecasts {r}", fails)
+        for tg in EN.TOGGLES:
+            for p in EN.PROFILES:
+                rv = [d for d in A["saa"][(r, tg)][p] if d <= t]
+                wa = pd.DataFrame({d: A["saa"][(r, tg)][p][d][0] for d in rv}).T
+                wb = pd.DataFrame({d: Pb["saa"][(r, tg)][p][d][0] for d in rv}).T
+                _cmp(wa, wb, f"v2 SAA reviews {r} {p} toggle {tg}", fails)
+                Wa, Wb = all_weights(A, r, p, od, tg), all_weights(Pb, r, p, od, tg)
+                for st in EN.STRATS:
+                    _cmp(Wa[st], Wb[st], f"v2 weights {r} {p} {st} toggle {tg}", fails)
+        for b in EN.BENCH:
+            wa = pd.DataFrame({d: EN.bench_weights(A["VU"], r, b, A["rinp"][r][d]) for d in od}).T
+            wb = pd.DataFrame({d: EN.bench_weights(Pb["VU"], r, b, Pb["rinp"][r][d]) for d in od}).T
+            _cmp(wa, wb, f"v2 benchmark weights {r} {b}", fails)
+    for nm, key in [("probability", "pgate"), ("volatility", "vgate")]:
+        ga, gb = A[key][A[key]["year"] <= t.year], Pb[key][Pb[key]["year"] <= t.year]
+        _cmp(_num(ga).reset_index(drop=True), _num(gb).reset_index(drop=True), f"v2 {nm} gate decisions (all regions)", fails)
+    ma, mb = SG.markov_probs(A["VU"], A["dd"]), SG.markov_probs(Pb["VU"], Pb["dd"])
+    for r in V.REGIONS:
+        _cmp(ma[r][0].loc[dd], mb[r][0].loc[dd], f"v2 Markov switching P(high var) {r}", fails)
+    later = A["dd"][A["dd"] > t]
+    moved = not np.allclose(A["preg"]["EU"]["p_turb"].loc[later].values, Pb["preg"]["EU"]["p_turb"].loc[later].values,
+                            equal_nan=True)
+    print(f"  {'sanity: v2 signals after t DO change':55s} {'OK' if moved else 'FAIL'}")
+    if not moved:
+        fails.append("v2 perturbation had no effect")
+    return fails
+
+
 def test_no_lookahead():
     assert run() == []
 
 
+def test_no_lookahead_v2():
+    assert run_v2() == []
+
+
 if __name__ == "__main__":
-    f = run()
+    f = run_v2() if "--v2" in sys.argv else run()
     print("\nNO-LOOK-AHEAD TEST:", "PASSED" if not f else f"FAILED: {f}")
     sys.exit(1 if f else 0)

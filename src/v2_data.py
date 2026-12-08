@@ -130,6 +130,8 @@ def load_bundle_v2(B=None):
     from .bundle import load_bundle
     B = dict(B or load_bundle())
     dl = B["daily"]
+    if "VFISX" in dl:                       # already a v2 bundle (e.g. a perturbed copy)
+        return B
     yv = yahoo_v2()
     new = {"VFISX": yv["VFISX"], "ARBFX": yv["ARBFX"], "CVSIX": yv["CVSIX"],
            "BUND2_Y": bund_yield_daily(2), "BUND5_Y": bund_yield_daily(5)}

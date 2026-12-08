@@ -12,6 +12,7 @@ from .regimes import walk_forward_regimes, refit_dates
 from .signals import regime_inputs, tech_one
 from .models import prob_models, vol_models, shrink, model_years
 from .v2_data import REGIONS, CCY
+from .config import SEED
 
 PHASES = ["Recovery", "Expansion", "Slowdown", "Downturn"]
 SCORE_KEYS = ["s_eq", "s_dur", "s_com", "s_gold", "s_alt"]
@@ -221,7 +222,7 @@ def markov_probs(VU, dates, first_year=2006):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 mod = MarkovRegression(train.values, k_regimes=2, trend="c", switching_variance=True)
-                res = mod.fit(disp=False, search_reps=20)
+                res = mod.fit(disp=False, search_reps=20, rng=SEED)     # seeded random start search (D49)
             params = res.params
             names = list(mod.param_names)
             s2 = [params[names.index(f"sigma2[{k}]")] for k in range(2)]

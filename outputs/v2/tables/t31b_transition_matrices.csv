@@ -1,0 +1,70 @@
+region,classifier,from,to,prob
+US,AI regime,Calm,Calm,0.9010416666666666
+US,AI regime,Calm,Turbulent,0.09895833333333333
+US,AI regime,Turbulent,Calm,0.3275862068965517
+US,AI regime,Turbulent,Turbulent,0.6724137931034483
+US,Human phase,Recovery,Recovery,0.5185185185185185
+US,Human phase,Recovery,Expansion,0.14814814814814814
+US,Human phase,Recovery,Slowdown,0.018518518518518517
+US,Human phase,Recovery,Downturn,0.3148148148148148
+US,Human phase,Expansion,Recovery,0.06493506493506493
+US,Human phase,Expansion,Expansion,0.6493506493506493
+US,Human phase,Expansion,Slowdown,0.19480519480519481
+US,Human phase,Expansion,Downturn,0.09090909090909091
+US,Human phase,Slowdown,Recovery,0.030303030303030304
+US,Human phase,Slowdown,Expansion,0.2727272727272727
+US,Human phase,Slowdown,Slowdown,0.42424242424242425
+US,Human phase,Slowdown,Downturn,0.2727272727272727
+US,Human phase,Downturn,Recovery,0.23255813953488372
+US,Human phase,Downturn,Expansion,0.12790697674418605
+US,Human phase,Downturn,Slowdown,0.03488372093023256
+US,Human phase,Downturn,Downturn,0.6046511627906976
+EU,AI regime,Calm,Calm,0.8011363636363636
+EU,AI regime,Calm,Turbulent,0.19886363636363635
+EU,AI regime,Turbulent,Calm,0.6481481481481481
+EU,AI regime,Turbulent,Turbulent,0.35185185185185186
+EU,Human phase,Recovery,Recovery,0.7457627118644068
+EU,Human phase,Recovery,Expansion,0.1016949152542373
+EU,Human phase,Recovery,Slowdown,0.0
+EU,Human phase,Recovery,Downturn,0.15254237288135594
+EU,Human phase,Expansion,Recovery,0.014285714285714285
+EU,Human phase,Expansion,Expansion,0.8428571428571429
+EU,Human phase,Expansion,Slowdown,0.12857142857142856
+EU,Human phase,Expansion,Downturn,0.014285714285714285
+EU,Human phase,Slowdown,Recovery,0.0
+EU,Human phase,Slowdown,Expansion,0.06779661016949153
+EU,Human phase,Slowdown,Slowdown,0.8305084745762712
+EU,Human phase,Slowdown,Downturn,0.1016949152542373
+EU,Human phase,Downturn,Recovery,0.24193548387096775
+EU,Human phase,Downturn,Expansion,0.0
+EU,Human phase,Downturn,Slowdown,0.016129032258064516
+EU,Human phase,Downturn,Downturn,0.7419354838709677
+IN,AI regime,Calm,Calm,0.8041237113402062
+IN,AI regime,Calm,Turbulent,0.1958762886597938
+IN,AI regime,Turbulent,Calm,0.7037037037037037
+IN,AI regime,Turbulent,Turbulent,0.2962962962962963
+IN,Human phase,Recovery,Recovery,0.5254237288135594
+IN,Human phase,Recovery,Expansion,0.1694915254237288
+IN,Human phase,Recovery,Slowdown,0.03389830508474576
+IN,Human phase,Recovery,Downturn,0.2542372881355932
+IN,Human phase,Recovery,Neutral (stale),0.01694915254237288
+IN,Human phase,Expansion,Recovery,0.06779661016949153
+IN,Human phase,Expansion,Expansion,0.423728813559322
+IN,Human phase,Expansion,Slowdown,0.1864406779661017
+IN,Human phase,Expansion,Downturn,0.3220338983050847
+IN,Human phase,Expansion,Neutral (stale),0.0
+IN,Human phase,Slowdown,Recovery,0.0625
+IN,Human phase,Slowdown,Expansion,0.3125
+IN,Human phase,Slowdown,Slowdown,0.53125
+IN,Human phase,Slowdown,Downturn,0.09375
+IN,Human phase,Slowdown,Neutral (stale),0.0
+IN,Human phase,Downturn,Recovery,0.26506024096385544
+IN,Human phase,Downturn,Expansion,0.1686746987951807
+IN,Human phase,Downturn,Slowdown,0.024096385542168676
+IN,Human phase,Downturn,Downturn,0.5421686746987951
+IN,Human phase,Downturn,Neutral (stale),0.0
+IN,Human phase,Neutral (stale),Recovery,0.0
+IN,Human phase,Neutral (stale),Expansion,0.0
+IN,Human phase,Neutral (stale),Slowdown,0.0
+IN,Human phase,Neutral (stale),Downturn,0.0
+IN,Human phase,Neutral (stale),Neutral (stale),1.0
