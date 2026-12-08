@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+tabulate>=0.9
+yfinance>=0.2.40   # only for 01_download_data.py
+torch>=2.2         # optional: the LSTM forecaster; the study runs without it
