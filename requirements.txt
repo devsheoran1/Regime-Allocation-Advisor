@@ -13,3 +13,5 @@ requests==2.34.2       # downloads (04_download_cp1.py)
 openpyxl==3.1.5        # .xlsx (AQR, IMF WEO, Philly SPF, Richmond Fed)
 xlrd==2.0.2            # .xls (Nareit)
 chronos-forecasting==3.0.0  # Chronos-Bolt zero-shot vol forecasts (D23); pulls transformers 5.27.0, accelerate 1.16.0
+statsmodels==0.15.0   # v2: Markov switching (H1) and ADF table
+joblib==1.6.0         # v2: parallel region x profile grid

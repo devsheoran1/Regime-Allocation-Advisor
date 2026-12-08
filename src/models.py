@@ -134,9 +134,9 @@ def _fit_predict(kind, Xtr, ytr, Xte):
     return m.predict_proba(Xte)[:, 1]
 
 
-def prob_models(P, dates):
-    """Walk-forward ML probabilities, gate log and the shrunk ensemble."""
-    X = _features(P)
+def prob_models(P, dates, feats=None):
+    """Walk-forward ML probabilities, gate log and the shrunk ensemble. feats: feature builder (v2 passes its own)."""
+    X = (feats or _features)(P)
     tw = twin_probs(P)
     pred = pd.DataFrame(index=P.index, columns=["LR", "GBM"], dtype=float)
     gate, on = [], {}

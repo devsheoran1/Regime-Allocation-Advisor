@@ -3,3 +3,13 @@ OK    nifty50_tri                            6820 daily rows (0 empty years befo
 OK    nifty50_price                          7926 daily rows (0 empty years before data start)
 OK    gsec10y_tri                            4029 daily rows (12 empty years before data start)
 OK    gsec10y_clean                          2204 daily rows (19 empty years before data start)
+# run 2026-12-08 13:24
+OK    gsec_4_8y                              2207 daily rows 'Nifty 4-8 yr G-Sec Index'
+FAIL  gsec_5y_bench                          'Nifty 5 yr Benchmark G-Sec Index': no rows for 2020 (name not served)
+OK    gsec_8_13y                             2207 daily rows 'Nifty 8-13 yr G-Sec'
+OK    gsec_11_15y                            2207 daily rows 'Nifty 11-15 yr G-Sec Index'
+OK    gsec_15plus                            2207 daily rows 'Nifty 15 yr and above G-Sec Index'
+OK    gsec_composite                         2207 daily rows 'Nifty Composite G-sec Index'
+FAIL  gsec_1_3y                              'Nifty 1-3 yr G-Sec Index': no rows for 2020 (name not served)
+FAIL  tbill_91d                              'Nifty 91 Day T-Bill Index': no rows for 2020 (name not served)
+OK    rate_1d                                3741 daily rows 'Nifty 1D Rate Index'

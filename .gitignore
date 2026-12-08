@@ -11,3 +11,6 @@ data/nareit/*.xls
 data/aqr/*.xlsx
 data/cboe/*.csv
 outputs/cache/
+outputs/v2/cache/
+# STOXX index data (licensed): re-download with 06_download_v2.py and check data/SHA256.txt
+data/stoxx/h_*.txt

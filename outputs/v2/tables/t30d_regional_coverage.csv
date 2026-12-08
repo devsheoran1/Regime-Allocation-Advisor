@@ -1,0 +1,28 @@
+region,asset,what,first month,last month,months
+US,EQ,Home equity,2001-01,2026-11,311.0
+US,BD_S,Short govt bond,1995-02,2026-11,382.0
+US,BD_M,Medium govt bond,1995-02,2026-11,382.0
+US,BD_L,Long govt bond,1995-02,2026-11,382.0
+US,COMM,Commodities (PCRIX),2002-08,2026-11,292.0
+US,GOLD,Gold (GLD),2004-12,2026-11,264.0
+US,ALT,Alternatives (arb blend),2000-10,2026-11,314.0
+US,CASH,Home cash,1995-02,2026-11,382.0
+US,ALL,first month with every held asset,2004-12,,
+EU,EQ,Home equity,2001-01,2026-11,311.0
+EU,BD_S,Short govt bond,1997-09,2026-11,351.0
+EU,BD_M,Medium govt bond,1997-09,2026-11,351.0
+EU,BD_L,Long govt bond,1997-09,2026-11,351.0
+EU,COMM,Commodities (PCRIX),2002-08,2026-11,292.0
+EU,GOLD,Gold (GLD),2004-12,2026-11,264.0
+EU,ALT,Alternatives (arb blend),2000-10,2026-11,314.0
+EU,CASH,Home cash,1995-02,2026-11,382.0
+EU,ALL,first month with every held asset,2004-12,,
+IN,EQ,Home equity,2001-01,2026-11,311.0
+IN,BD_S,Short govt bond,1995-02,2026-11,382.0
+IN,BD_M,Medium govt bond,,,0.0
+IN,BD_L,Long govt bond,2005-01,2026-11,263.0
+IN,COMM,Commodities (PCRIX),2002-08,2026-11,292.0
+IN,GOLD,Gold (GLD),2004-12,2026-11,264.0
+IN,ALT,Alternatives (arb blend),2000-10,2026-11,314.0
+IN,CASH,Home cash,1995-02,2026-11,382.0
+IN,ALL,first month with every held asset,2005-01,,

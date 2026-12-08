@@ -29,6 +29,19 @@ def tech_features(U, dates):
         p = U.proxy_local[b].dropna()
         if p.empty:
             continue
+        ccy = {"EU": "EUR", "IN": "INR"}.get(REGION[b], "USD")
+        f = tech_one(p, dates, cash[ccy])
+        f["bucket"] = b
+        rows.append(f)
+    out = pd.concat(rows)
+    out.index.name = "date"
+    return out.reset_index().set_index(["date", "bucket"]).sort_index()
+
+
+def tech_one(p, dates, cm):
+    """Spec-4 technicals of one daily price series p sampled at the decision dates; cm = monthly cash
+    returns (Period index) of the series' currency, for 12-1 momentum in excess of cash."""
+    if True:
         f = pd.DataFrame(index=p.index)
         f["mom_1m"] = p / p.shift(21) - 1
         f["mom_3m"] = p / p.shift(63) - 1
@@ -60,15 +73,9 @@ def tech_features(U, dates):
         # wk index labels are Fridays: a week is visible at d only if its Friday <= d (ffill does that)
         f["rv_13w"], f["volvol"] = wk["rv_13w"].values, wk["volvol"].values
         # 12-1 momentum in excess of local cash over the same 11 months (Moskowitz et al. 2012)
-        ccy = {"EU": "EUR", "IN": "INR"}.get(REGION[b], "USD")
-        cm = cash[ccy]
         cx = [cm[(cm.index >= d.to_period("M") - 11) & (cm.index <= d.to_period("M") - 1)].sum() for d in dates]
         f["mom_12_1x"] = f["mom_12_1"] - np.array(cx)
-        f["bucket"] = b
-        rows.append(f.drop(columns="mom_12_1"))
-    out = pd.concat(rows)
-    out.index.name = "date"
-    return out.reset_index().set_index(["date", "bucket"]).sort_index()
+        return f.drop(columns="mom_12_1")
 
 
 # ------------------------------------------------------------------ regimes

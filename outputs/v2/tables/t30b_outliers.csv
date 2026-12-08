@@ -1,0 +1,3 @@
+,series,date,ret_pct,next_day_pct,second,second_move_pct,verdict,clipped_by_25pct_rule
+0,ARBFX,2001-01-03,16.751787573753084,0.7874108199283025,MERFX,0.4507178677515489,not confirmed,False
+1,ARBFX,2001-04-05,19.95106407310758,-8.469384756953557,MERFX,0.706499946261463,not confirmed,False

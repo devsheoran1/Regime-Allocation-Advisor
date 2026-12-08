@@ -1,0 +1,6 @@
+# run 2026-12-08 13:22
+OK    VFISX                                  1995-01-03 -> 2026-11-30  Vanguard Short-Term Treasury fund (US short bucket)
+OK    ARBFX                                  2000-09-18 -> 2026-11-30  The Arbitrage Fund, retail (merger arbitrage)
+OK    CVSIX                                  1995-01-03 -> 2026-11-30  Calamos Market Neutral Income A (relative-value arbitrage)
+FAIL  ^V2TX                                  no rows
+FAIL  V2TX.DE                                no rows

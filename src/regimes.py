@@ -26,7 +26,7 @@ def _fit(train, k=2):
     return scaler, gm
 
 
-def walk_forward_regimes(inputs, first_oos):
+def walk_forward_regimes(inputs, first_oos, turb_col="log_vix"):
     """Returns
     prob : daily probability of the turbulent regime (out-of-sample, real time)
     hist : {refit date: probabilities of all days up to the end of that model's year},
@@ -41,7 +41,7 @@ def walk_forward_regimes(inputs, first_oos):
         end = dates[i + 1] if i + 1 < len(dates) else X.index[-1] + pd.Timedelta(days=1)
         train = X.loc[: d - pd.Timedelta(days=1)].iloc[:: C.SAMPLE_EVERY]
         scaler, gm = _fit(train)
-        turb = int(np.argmax(gm.means_[:, list(X.columns).index("log_vix")]))
+        turb = int(np.argmax(gm.means_[:, list(X.columns).index(turb_col)]))
         upto = X.loc[: end - pd.Timedelta(days=1)]
         p = pd.Series(gm.predict_proba(scaler.transform(upto))[:, turb], index=upto.index)
         live = p.loc[d:]
@@ -50,8 +50,8 @@ def walk_forward_regimes(inputs, first_oos):
         means = pd.DataFrame(scaler.inverse_transform(gm.means_), columns=X.columns)
         log.append({"refit": d.date(), "n_train": len(train),
                     "turbulent_share_train": float((gm.predict_proba(scaler.transform(train))[:, turb] > .5).mean()),
-                    "vix_calm": float(np.exp(means.loc[1 - turb, "log_vix"])),
-                    "vix_turbulent": float(np.exp(means.loc[turb, "log_vix"]))})
+                    ("vix_calm" if turb_col == "log_vix" else f"{turb_col}_calm"): float(np.exp(means.loc[1 - turb, turb_col])),
+                    ("vix_turbulent" if turb_col == "log_vix" else f"{turb_col}_turbulent"): float(np.exp(means.loc[turb, turb_col]))})
     return prob, hist, pd.DataFrame(log)
 
 
