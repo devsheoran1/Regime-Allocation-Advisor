@@ -802,6 +802,9 @@ def run(quick=False):
     nb = 200 if quick else 2000
     print("== v2: signals")
     S = signals_v2()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if not (CACHE / "signals.pkl").exists():                 # the v3 steps read this file; a fresh clone has none (CP8 check)
+        (CACHE / "signals.pkl").write_bytes(pickle.dumps(S))
     print("== v2 T1: data audit")
     t1_data(S["B"], S["VU"])
     print("== v2 T3: regimes")
