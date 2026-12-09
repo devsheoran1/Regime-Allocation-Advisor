@@ -532,7 +532,7 @@ async function pageAI(el) {
   el.innerHTML = header("Inside the AI", "Each month and country: the AI's ranking, what it would change for a Balanced investor, and whether its safety check allowed it.") +
     regionTabs("ai") + monthPicker(months, AI_IDX) +
     `<div id="ai-month"></div>
-     <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E)}</div><p class="means">${interpretation(E)}</p></section>
+     <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E)}</div><p class="means">${interpretation(E)}</p>${(E.baseline_mean.find(x => x.region === S.r) || {}).months !== (E.ic.find(x => x.region === S.r) || {}).months ? `<p class="note">The historical average is measured over more months than the models here, so compare the two loosely.</p>` : ""}</section>
      <section class="sec"><h2>Is the AI better than luck?</h2>
        <p class="sub">Rank skill measures how well the AI's order of assets matched the real order three months later (${F.count(0)} = chance, ${F.count(1)} = perfect). To test for luck we scrambled the outcomes ${F.count(100)} times and refitted; real skill should beat most scrambled runs.</p>
        <div class="g3 luck">${REGIONSEQ().map(r => `<div class="card"><h3>${REG[r]}</h3><div id="luck-${r}" class="plot" style="height:230px"></div>

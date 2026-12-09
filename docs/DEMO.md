@@ -1,15 +1,15 @@
 # 60-second demo (defense), dashboard v4
 
 Start the site before the slot: `cd docs && python3 -m http.server 8765`, open http://localhost:8765.
-If anything fails, show the screenshots in `outputs/v3/figures/dashboard_v4_*.png` (same order).
+If anything fails, show the screenshots in `outputs/v3/figures/dashboard_v4_*.png`.
 
 | # | Click | Say (one sentence) | Fallback screenshot |
 |---|---|---|---|
 | 1 | **Home**: the three framework cards | "Three classic frameworks, tested country by country: most claims hold only in part." | `dashboard_v4_home_1280.png` |
-| 2 | One finding card ("Weak growth + rising prices: cash wins") | "This one holds in the US and Europe with a clear range, and not in India." | `dashboard_v4_home_1280.png` |
-| 3 | **Your plan**: United States, 3 to 10 years, 25% | "Three questions give a Balanced profile; the tolerated decline sets the cap." | `dashboard_v4_plan_done_1280.png` |
-| 4 | Scroll the growth chart and the three cards | "The base portfolio, and what the Cycle-based tilt and the AI would tilt today." | `dashboard_v4_plan_done_1280.png` |
-| 5 | **Inside the AI**: shuffle test box | "Against 100 shuffled runs the AI's skill stands out only in the US, and only just." | `dashboard_v4_ai_1280.png` |
+| 2 | **Home**: the finding "Weak growth + rising prices: cash wins" | "This one holds in the US and Europe with a clear range, and not in India." | `dashboard_v4_home_1280.png` |
+| 3 | **Economy today**: drag the month slider to early 2009 and back | "Every reading is what was known that month: the phase, the turbulence chance and the market." | `dashboard_v4_today_1280.png` |
+| 4 | **Inside the AI**: the table, then "Is the AI better than luck?" | "This is what the AI would change, and against scrambled data its skill stands out only in the US." | `dashboard_v4_ai_1280.png` |
+| 5 | **Your plan**: United States, 3 to 10 years, 25% | "Three questions give a Balanced profile: your base portfolio, then the cycle-based and AI-guided tilts beside it." | `dashboard_v4_plan_done_1280.png` |
 
 Time check: about 12 seconds per stop.
-Side stops if there is time: **Today** (month slider, market snapshot tiles) and **Research** (phase explorer).
+Side stops if there is time: **Research** (pick a study, read the five steps) and the ⓘ next to any strategy name.

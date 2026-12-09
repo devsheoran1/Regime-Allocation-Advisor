@@ -264,3 +264,4 @@ table.strat td.sname{font-weight:600}
 .verdicts{list-style:none;padding-left:0}
 .verdicts li{margin-bottom:6px}
 @media (max-width:900px){.panes{grid-template-columns:minmax(0,1fr)}.pane-r{position:static;max-height:none}.steps{grid-template-columns:1fr}}
+@media (max-width:600px){.tl-row{grid-template-columns:100px minmax(0,1fr);gap:8px}.tl-axis{margin-left:108px}.tl-axis span:nth-child(4){display:none}}

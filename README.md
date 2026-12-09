@@ -157,6 +157,7 @@ python -m tests.test_no_lookahead --v3  # look-ahead test for the v3 features, m
 ## Dashboard v4 (GitHub Pages)
 
 Static site in `docs/` over the frozen v3 outputs. `python docs/build_v4.py` writes `docs/data/v4/*.json`;
+`.venv/bin/python docs/market_snapshot.py` refreshes the market tiles and `.venv/bin/python docs/make_brief.py` writes the AI market brief (needs a Gemini key with web-search quota; the box stays hidden without one);
 `python3 docs/check_v4.py` runs the headless check and writes screenshots to `outputs/v3/figures/dashboard_v4_*.png`;
 `docs/DEMO.md` is the 60-second click path. Display only: it never recomputes a result.
 
