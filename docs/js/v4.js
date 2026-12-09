@@ -111,11 +111,13 @@ function findingLine(f) {
   function names2(rs) { return listWords(rs.map(r => SHORT[r])); }
 }
 function findingRows(f) {
-  const lab = r => `<span class="cn">${REG[r]}</span>`;
-  if (f.kind === "claim") return f.rows.map(x => `<div class="frow">${lab(x.region)}${pill(x.verdict)}<span>${F.month(x.estimate)} ${f.id === "inflation_down" ? "when inflation is rising, against falling" : "vs usual"}</span><span class="muted">range ${F.range(x.lo, x.hi)}</span>${x.robust ? `<span class="tick">✓ also without the 2008 and 2020 crises</span>` : ""}</div>`).join("");
-  if (f.kind === "ic") return f.ic.map(x => `<div class="frow">${lab(x.region)}${pill(Math.abs(x.t) >= 1.645 ? "clear" : "unclear")}<span>rank skill ${F.ratio(x.ic)}</span><span class="muted">over ${F.count(x.months)} months</span></div>`).join("");
-  if (f.kind === "diff") return f.diffs.map(x => `<div class="frow">${lab(x.region)}${pill(x.lo > 0 || x.hi < 0 ? "clear" : "unclear")}<span>Sharpe ${F.diff(x.diff)} vs base portfolio</span><span class="muted">range ${F.diff(x.lo)} to ${F.diff(x.hi)}</span></div>`).join("");
-  return f.placebo.map(x => `<div class="frow">${lab(x.region)}${pill(x.pct >= 95 ? "clear" : "unclear")}<span>beats ${F.share(x.pct)} of shuffled runs</span></div>`).join("");
+  const row = (region, v, main, second, extra) => `<div class="frow"><div class="fcountry">${REG[region]}</div><div class="fpill">${pill(v)}</div>
+    <div class="fdetail"><div class="fmain">${main}</div>${second ? `<div class="frange">${second}</div>` : ""}${extra ? `<div class="fcheck">${extra}</div>` : ""}</div></div>`;
+  if (f.kind === "claim") return f.rows.map(x => row(x.region, x.verdict, `${F.month(x.estimate)} ${f.id === "inflation_down" ? "when inflation is rising, against falling" : "vs usual"}`,
+    `range ${F.range(x.lo, x.hi)}`, x.robust ? "✓ also without the 2008 and 2020 crises" : "")).join("");
+  if (f.kind === "ic") return f.ic.map(x => row(x.region, Math.abs(x.t) >= 1.645 ? "clear" : "unclear", `rank skill ${F.ratio(x.ic)}`, `over ${F.count(x.months)} months`)).join("");
+  if (f.kind === "diff") return f.diffs.map(x => row(x.region, x.lo > 0 || x.hi < 0 ? "clear" : "unclear", `Sharpe ${F.diff(x.diff)} vs base portfolio`, `range ${F.diff(x.lo)} to ${F.diff(x.hi)}`)).join("");
+  return f.placebo.map(x => row(x.region, x.pct >= 95 ? "clear" : "unclear", `beats ${F.share(x.pct)} of shuffled runs`)).join("");
 }
 const HOME_TAG = { clock_peak: "Investment Clock", inflation_down: "All Weather", recession_bonds: "Investment Clock",
   ai_ranking: "Inside the AI", strategies: "AI-guided tilts", placebo: "Shuffle test" };

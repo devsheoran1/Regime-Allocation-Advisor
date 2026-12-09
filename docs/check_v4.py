@@ -2,13 +2,14 @@
 
     python docs/check_v4.py          (system Python with Playwright; not the project venv)
 
-Serves docs/ on a local port and checks, for every page at 1280 px and 375 px:
+Serves docs/ on a local port and checks, for every page at six screen sizes (SIZES):
   * no console errors and no failed requests (the public CDN may be blocked; reported, not fatal);
   * no page-level horizontal scroll (wide tables scroll inside their own box);
+  * no text outside its box and no overlapping blocks;
   * every number on screen is a formatted string produced by format.js (window.FMT_LOG), or a date,
     a year or a fixed method constant (confidence levels, window lengths) from the whitelist below;
   * no internal labels on screen (report codes, table names, model ids, checkpoint codes).
-Screenshots go to outputs/v3/figures/dashboard_v4_<page>_<width>.png. Exit 1 on any failure.
+Screenshots go to outputs/v3/figures/check_v4/<page>_<width>x<height>.png. Exit 1 on any failure.
 """
 import functools
 import http.server
@@ -22,7 +23,41 @@ CODE = Path(__file__).resolve().parents[1]
 DOCS = CODE / "docs"
 FIG = CODE / "outputs" / "v3" / "figures"
 PAGES = ["home", "research", "today", "ai", "plan", "methods"]
-WIDTHS = [(1280, 800), (375, 812)]
+SHOTS = FIG / "check_v4"
+SIZES = [(1280, 800), (1440, 900), (1920, 1080), (1024, 768), (844, 390), (390, 844)]
+DESKTOP = {(1280, 800), (1440, 900)}
+# text must stay inside the nearest box around it; blocks that sit side by side or stacked must not overlap
+LAYOUT_JS = """() => {
+  const out = [], seen = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && r.width > 1 && r.height > 1; };
+  const name = el => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/).join('.') : '');
+  const page = document.getElementById('page');
+  const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const t = walk.currentNode, p = t.parentElement;
+    if (!t.nodeValue.trim() || p.closest('.plot,svg,select,option,.pop,[hidden],details:not([open]) > :not(summary),.srow,.tl-name,.measure')) continue;
+    const box = p.closest('td,th,button,.card,.itile,.tile,.stat,.chip,.tbox,.steps li');
+    if (!box || !seen(p)) continue;
+    const range = document.createRange(); range.selectNodeContents(t);
+    const b = box.getBoundingClientRect();
+    for (const r of range.getClientRects()) {
+      if (r.width && (r.left < b.left - 2 || r.right > b.right + 2 || r.top < b.top - 3 || r.bottom > b.bottom + 3)) {
+        out.push('text outside ' + name(box) + ': ' + t.nodeValue.trim().slice(0, 40)); break; }
+    }
+  }
+  for (const parent of [page, ...page.querySelectorAll('*')]) {
+    if (parent.closest('.plot,svg,.measure,.tl-track,table')) continue;
+    const kids = [...parent.children].filter(k => { const s = getComputedStyle(k); return seen(k) && s.display !== 'inline' && !['absolute','fixed','sticky'].includes(s.position); });
+    for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
+      const a = kids[i].getBoundingClientRect(), b = kids[j].getBoundingClientRect();
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2)
+        out.push('overlap: ' + name(kids[i]) + ' and ' + name(kids[j]));
+    }
+  }
+  return [...new Set(out)];
+}"""
+ROWS_JS = """() => [...document.querySelectorAll('.finding .frow')].map(row => {
+  const x = [...row.querySelectorAll('.fmain,.frange,.fcheck')].map(n => n.getBoundingClientRect().left);
+  return x.length ? Math.max(...x) - Math.min(...x) : 99; })"""
 # Method constants that are part of the rules, not results (D86): confidence levels, window lengths, thresholds.
 WHITELIST = {"90", "95", "99", "36", "12", "60", "75", "3", "10", "25", "50", "20", "1", "2", "4", "5",
              "22", "32", "42",  # the questionnaire's own answer wording (Up to 12/22/32/42%), as in the earlier questionnaire
@@ -54,10 +89,10 @@ def main():
     from playwright.sync_api import sync_playwright
     srv, base = serve()
     fails, report = [], []
-    FIG.mkdir(parents=True, exist_ok=True)
+    SHOTS.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for w, h in WIDTHS:
+        for w, h in SIZES:
             page = browser.new_page(viewport={"width": w, "height": h})
             errors, failed = [], []
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -80,7 +115,7 @@ def main():
                 bad_num = sorted({t for t in tokens if t not in fmt and t.rstrip("%") not in WHITELIST and t not in WHITELIST
                                   and t.lstrip("+-−") not in biblio and t not in biblio})
                 bad_lab = sorted({m.group(0) for m in FORBIDDEN.finditer(text)})
-                tag = f"{name} {w}px"
+                tag = f"{name} {w}x{h}"
                 if errors:
                     fails.append(f"{tag}: console errors: {errors[:3]}")
                 if sw > 2:
@@ -91,7 +126,14 @@ def main():
                     fails.append(f"{tag}: internal labels on screen: {bad_lab[:12]}")
                 if failed:
                     report.append(f"{tag}: blocked requests (not fatal): {len(failed)}")
-                page.screenshot(path=str(FIG / f"dashboard_v4_{name}_{w}.png"), full_page=True)
+                layout = page.evaluate(LAYOUT_JS)
+                if layout:
+                    fails.append(f"{tag}: layout: {layout[:6]}")
+                if name == "home" and (w, h) in DESKTOP:
+                    gaps = page.evaluate(ROWS_JS)
+                    if not gaps or max(gaps) > 2:
+                        fails.append(f"{tag}: finding rows do not line up: {gaps}")
+                page.screenshot(path=str(SHOTS / f"{name}_{w}x{h}.png"), full_page=True)
                 report.append(f"{tag}: {len(tokens)} numbers checked, {len(fmt)} formatted strings")
             page.close()
         # profile and region switches on the plan and AI pages
@@ -110,7 +152,7 @@ def main():
         page.wait_for_timeout(800)
         if "Edit profile" not in page.inner_text("#page"):
             fails.append("plan: answering every question did not show a profile")
-        page.screenshot(path=str(FIG / "dashboard_v4_plan_done_1280.png"), full_page=True)
+        page.screenshot(path=str(SHOTS / "plan_done_1280x800.png"), full_page=True)
         if page.query_selector_all("#wealth-plot .main-svg") == []:
             fails.append("plan: the growth chart did not draw")
         # explorer click, Today slider and phase-explorer text must also be free of internal labels
