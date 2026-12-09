@@ -685,6 +685,9 @@ def main():
     kinds_all = kinds
     eng = json.loads((OUT / "engine.json").read_text())
     eng["agreement"] = agree
+    b82 = pd.read_csv(TAB / "t82_baselines.csv")
+    eng["baseline_mean"] = recs(b82[b82.baseline == "historical mean only"][["country", "months", "mean rank IC", "NW t (lag 2)"]]
+                                .rename(columns={"country": "region", "mean rank IC": "ic", "NW t (lag 2)": "t"}))
     eng["placebo_runs"] = build_placebo_runs()
     eng["gate_monthly"] = build_gate_monthly(t65)
     eng["tilts_balanced"] = monthly_tilts(S, MOD, kinds, od)

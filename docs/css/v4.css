@@ -155,3 +155,15 @@ table.lefty th,table.lefty td{text-align:left!important;white-space:normal!impor
 .pop p+p{margin-top:6px}
 @media (max-width:760px){.itiles{grid-template-columns:repeat(2,minmax(0,1fr))}.slider{position:static}}
 @media (max-width:420px){.itiles{grid-template-columns:1fr}}
+
+/* AI page */
+.callout{background:var(--tint);border:1px solid var(--edge);border-radius:12px;padding:16px 20px;margin-bottom:16px;font-size:15px}
+.gate{display:grid;gap:10px;margin-top:16px}
+.grow,.gaxis{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.gname{font-weight:600;font-size:14px}
+.gblocks{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px}
+.gblocks i{display:block;height:26px;border-radius:4px}
+.g-on{background:#1a7f37}.g-part{background:#8fd0a2}.g-off{background:#d0d7de}
+.gyears b{font-size:11px;font-weight:400;color:var(--ink3);text-align:left;white-space:nowrap;overflow:visible}
+tr.basel td{border-top:2px solid var(--edge);font-style:italic}
+@media (max-width:760px){.grow,.gaxis{grid-template-columns:1fr;gap:4px}.gblocks i{height:20px}}

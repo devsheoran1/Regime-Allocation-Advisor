@@ -22427,6 +22427,26 @@
    }
   ]
  },
+ "baseline_mean": [
+  {
+   "region": "US",
+   "months": 249,
+   "ic": 0.056225,
+   "t": 1.084607
+  },
+  {
+   "region": "EU",
+   "months": 249,
+   "ic": 0.033333,
+   "t": 0.686471
+  },
+  {
+   "region": "IN",
+   "months": 249,
+   "ic": 0.048996,
+   "t": 1.077137
+  }
+ ],
  "placebo_runs": [
   {
    "region": "US",
