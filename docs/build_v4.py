@@ -108,7 +108,8 @@ PHASE_TOPICS = {
     "harvey1989": ["Recession"],    # yield curve
     "page2018": _DOWNSIDE, "chua2009": _DOWNSIDE,   # losses cluster when growth is falling
     # not about the growth and inflation cycle: shown only when no phase is picked
-    "asness2012": [], "campbell1998": [], "demiguel2009": [], "momentum_carry": [], "dacunto2019": [],
+    "momentum_carry": ["Recession"],   # one card for trend following and carry (D92)
+    "asness2012": [], "campbell1998": [], "demiguel2009": [], "dacunto2019": [],
 }
 
 
