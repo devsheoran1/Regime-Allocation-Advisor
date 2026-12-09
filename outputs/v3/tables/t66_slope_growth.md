@@ -1,0 +1,9 @@
+Post-v2 study, pre-registered in commit 11e0545 (amended in 15f4ee0); methods and verdict rule fixed in D81 before the numbers existed. Descriptive, full sample, used by no strategy. Verdict words as D69i (90% interval). Next-4-quarter real GDP growth on the yield-curve slope at the last decision date of each quarter (Harvey 1988, 1989), Newey-West 4 lags, interval = coefficient ± 1.645 standard errors; claim: coefficient above zero.
+
+| region   | slope   |   quarters | first quarter   | last quarter   |   coef (pp growth per pp slope) |   NW t (4 lags) |      R2 |   90% low |   90% high | verdict                                   |
+|:---------|:--------|-----------:|:----------------|:---------------|--------------------------------:|----------------:|--------:|----------:|-----------:|:------------------------------------------|
+| US       | 10y-3m  |    112.000 | 1997Q4          | 2025Q3         |                           0.015 |           0.083 |   0.000 |    -0.284 |      0.315 | partly                                    |
+| US       | 10y-2y  |    112.000 | 1997Q4          | 2025Q3         |                          -0.043 |          -0.183 |   0.000 |    -0.429 |      0.343 | not supported                             |
+| EU       | 10y-3m  |    112.000 | 1997Q4          | 2025Q3         |                           0.521 |           1.328 |   0.034 |    -0.124 |      1.166 | partly                                    |
+| EU       | 10y-2y  |    112.000 | 1997Q4          | 2025Q3         |                           0.162 |           0.331 |   0.002 |    -0.644 |      0.968 | partly                                    |
+| IN       | -       |    nan     | nan             | nan            |                         nan     |         nan     | nan     |   nan     |    nan     | not tested (no long quarterly GDP series) |
