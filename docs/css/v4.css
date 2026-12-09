@@ -236,7 +236,8 @@ td.ph-off,th.ph-off{opacity:.65}
 /* Inside the AI */
 ol.rank{margin:8px 0;padding-left:22px}
 table.change{table-layout:fixed;width:100%;font-size:14px}
-table.change th,table.change td{width:20%;text-align:right;padding:9px 8px;vertical-align:middle}
+table.change th,table.change td{text-align:right;padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere}
+table.change col{width:20%}
 table.change th.l,table.change td.l{text-align:left}
 table.change th.barcell,table.change td.barcell{text-align:left;padding-left:20px}
 .pairbar{display:flex;flex-direction:column;gap:3px}
@@ -244,7 +245,7 @@ table.change th.barcell,table.change td.barcell{text-align:left;padding-left:20p
 .b0,.k0{background:#B9C4D2}.b1,.k1{background:var(--accent)}
 .d-up{color:#1a7f37;font-weight:600}.d-down{color:#cf222e;font-weight:600}.d-same{color:var(--ink3)}
 .luckline{font-weight:600;font-size:15px;margin-top:8px}
-@media (max-width:760px){.g3.luck,#page .g2{grid-template-columns:1fr}table.change .barcell{display:none}table.change th,table.change td{width:auto;padding:8px 4px;font-size:13px}table.change th.l,table.change td.l{width:34%;overflow-wrap:anywhere}}
+@media (max-width:760px){.g3.luck,#page .g2{grid-template-columns:1fr}table.change .barcell{display:none}table.change th,table.change td{padding:8px 4px;font-size:13px}table.change col{width:22%}table.change col.ca{width:34%}table.change col.barcell{width:0}}
 
 /* Home */
 table.strat{table-layout:fixed;width:100%;font-size:14px;margin-top:12px}
@@ -299,3 +300,15 @@ table.strat td.sname{font-weight:600}
   .hero-grid .chips-row{flex-direction:column;align-items:stretch;flex-wrap:nowrap;margin-top:0}
   .hero-grid .stat{border-radius:14px;padding:12px 18px}
 }
+
+/* fixed column widths, so a change of month or answer never resizes a table */
+table.power{table-layout:fixed;width:100%;min-width:640px}
+table.power col{width:14%}table.power col.cm{width:30%}
+table.power th,table.power td{overflow-wrap:anywhere}
+table.state{table-layout:fixed;width:100%}
+table.state col.cs{width:22%}
+table.mix th,table.mix td{overflow-wrap:anywhere}
+.gstate{display:inline-block;width:92px;text-align:center;font-size:16px;font-weight:600;line-height:1;padding:9px 0;border-radius:999px;border:1px solid;margin-top:6px}
+.gstate.open{color:#1a7f37;background:#e6f4ea;border-color:#b7dfc3}
+.gstate.closed{color:#57606a;background:#eef0f2;border-color:#d0d7de}
+.greason{margin-top:10px}

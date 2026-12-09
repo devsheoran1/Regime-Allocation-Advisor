@@ -183,6 +183,29 @@ def main():
             fails.append("today: the month slider did not move to January 2006")
         if FORBIDDEN.search(t):
             fails.append("today (January 2006): internal label on screen")
+        # moving the month must not move the page: same width, and every block below the slider stays put
+        tops = """() => ({ w: document.documentElement.scrollWidth, y: [...document.querySelectorAll('#page section, #page section .card, #page .slider')]
+            .filter(n => !n.closest('.measure')).map(n => Math.round(n.getBoundingClientRect().top + window.scrollY)) })"""
+        for w, h in sorted(DESKTOP):
+            page.set_viewport_size({"width": w, "height": h})
+            for name in ("ai", "today"):
+                for region in ("US", "EU", "IN"):
+                    page.goto(f"{base}#{name}?r={region}", wait_until="load")
+                    page.wait_for_selector("#mslider", timeout=15000)
+                    page.wait_for_timeout(1500)
+                    top = int(page.get_attribute("#mslider", "max"))
+                    first, worst = None, 0
+                    for k in range(10):
+                        page.evaluate(f"const s=document.getElementById('mslider'); s.value={round(k * top / 9)}; s.dispatchEvent(new Event('input'))")
+                        page.wait_for_timeout(120)
+                        now = page.evaluate(tops)
+                        first = first or now
+                        if now["w"] != first["w"] or len(now["y"]) != len(first["y"]):
+                            worst = 999
+                        else:
+                            worst = max([worst] + [abs(a - b) for a, b in zip(now["y"], first["y"])])
+                    if worst > 2:
+                        fails.append(f"{name} {region} {w}x{h}: page moves {worst}px when the month changes")
         page.goto(f"{base}#home", wait_until="load")
         page.wait_for_selector("#scatter-plot .main-svg", timeout=15000)
         if errs:

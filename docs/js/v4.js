@@ -84,6 +84,32 @@ function agreementWord(v) {
   return v == null ? "not available" : v >= 0.5 ? "high" : v >= 0.2 ? "medium" : "low";
 }
 
+/* ---------------------------------------------------------------------------- nothing moves when content changes:
+   render every variant once in a hidden box of the same width, keep the tallest height of each block */
+let RESERVE = null, RESERVE_TIMER = 0;
+function tallest(host, variants, sel) {
+  const m = document.createElement(host.tagName), out = {};
+  m.className = `${host.className} measure`;
+  m.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:${host.getBoundingClientRect().width}px`;
+  host.parentNode.appendChild(m);
+  variants.forEach(v => {
+    m.innerHTML = v();
+    decorate(m);
+    (sel ? [...m.querySelectorAll(sel)] : [m]).forEach((b, k) => {
+      const key = b.dataset.block || k;
+      out[key] = Math.max(out[key] || 0, Math.ceil(b.getBoundingClientRect().height));
+    });
+  });
+  m.remove();
+  return out;
+}
+function reserve(fn) {
+  RESERVE = fn;
+  fn();
+  if (document.fonts) document.fonts.ready.then(() => { if (RESERVE === fn) fn(); });
+}
+window.addEventListener("resize", () => { clearTimeout(RESERVE_TIMER); RESERVE_TIMER = setTimeout(() => { if (RESERVE) RESERVE(); }, 200); });
+
 /* ============================================================================ HOME */
 const PILL = { holds: ["p-holds", "Holds"], partly: ["p-partly", "Partly holds"], "not supported": ["p-no", "Not supported"],
   fails: ["p-fail", "Fails"], insufficient: ["p-few", "Too little data"], clear: ["p-holds", "Clear"], unclear: ["p-no", "Not clear"] };
@@ -481,17 +507,38 @@ async function pageToday(el) {
      <section class="sec tight"><div class="card"><h3>Phase probabilities over time</h3><div id="area-plot" class="plot" style="height:300px"></div></div></section>
      ${briefHTML(BR, S.r)}`;
   const xm = H.months.map(m => m + "-01");
-  const draw = () => {
-    const i = TODAY_IDX, label = R.label[i], conf = ser.conf[i];
-    el.querySelector("#mdate").textContent = `Signals as of ${longDate(H.dates[i], "day")}`;
-    el.querySelector("#ind").innerHTML = indTiles(R, i);
-    el.querySelector("#mkt").innerHTML = marketTiles(mk, i, n - 1);
+  const dateLine = i => `Signals as of ${longDate(H.dates[i], "day")}`;
+  const phaseHTML = i => {
+    const label = R.label[i], conf = ser.conf[i];
     const probs = PH.map(([name, key]) => `<div class="bar-row"><span class="bl">${name}</span><div class="bar"><i style="width:${(ser[key][i] * 100).toFixed(1)}%"></i></div><span class="bv">${F.weight(ser[key][i])}</span></div>`).join("");
-    el.querySelector("#phase").innerHTML = `<h3>Economic phase</h3><p class="light">${esc(LABEL_PUBLIC[label] || label)}</p>
+    return `<h3>Economic phase</h3><p class="light">${esc(LABEL_PUBLIC[label] || label)}</p>
       <p class="note">Confidence: ${confidenceWord(conf)} (${F.weight(conf)} for the most likely phase; "high" means at least ${F.share(60)}).</p>
       <div class="bars">${probs}</div>
       ${R.stale[i] ? `<p class="capnote">The growth or inflation reading for ${REG[S.r]} was more than six months old this month, so the phase is neutral.</p>` : ""}`;
-    el.querySelector("#turb-note").textContent = `In ${monthLabel(H.months[i])} the chance was ${F.weight(ser.p_turb[i])}. VIX, the US fear gauge, was ${ser.vix[i] == null ? "not available" : F.level(ser.vix[i])}.`;
+  };
+  const turbLine = i => `In ${monthLabel(H.months[i])} the chance was ${F.weight(ser.p_turb[i])}. VIX, the US fear gauge, was ${ser.vix[i] == null ? "not available" : F.level(ser.vix[i])}.`;
+  const box = id => el.querySelector(id);
+  reserve(() => {
+    const all = H.months.map((_, i) => i), mrow = el.querySelector(".mrow"), mdate = box("#mdate");
+    const keep = (node, variants) => { node.style.minHeight = ""; node.style.minHeight = `${tallest(node, variants)[0]}px`; };
+    keep(box("#ind"), all.map(i => () => indTiles(R, i)));
+    keep(box("#mkt"), all.map(i => () => marketTiles(mk, i, n - 1)));
+    keep(box("#phase"), all.map(i => () => phaseHTML(i)));
+    keep(box("#turb-note"), all.map(i => () => turbLine(i)));
+    const shown = mdate.textContent;
+    let top = 0;
+    mrow.style.minHeight = "";
+    all.forEach(i => { mdate.textContent = dateLine(i); top = Math.max(top, mrow.getBoundingClientRect().height); });
+    mrow.style.minHeight = `${Math.ceil(top)}px`;
+    mdate.textContent = shown;
+  });
+  const draw = () => {
+    const i = TODAY_IDX;
+    box("#mdate").textContent = dateLine(i);
+    box("#ind").innerHTML = indTiles(R, i);
+    box("#mkt").innerHTML = marketTiles(mk, i, n - 1);
+    box("#phase").innerHTML = phaseHTML(i);
+    box("#turb-note").textContent = turbLine(i);
     wireInfo(el.querySelector("#page-tiles") || el);
     const from = Math.max(0, i - 11), xs = ser.growth.slice(from, i + 1), ys = ser.inflation.slice(from, i + 1), m = xs.length;
     const ext = Math.max(0.6, ...xs.map(Math.abs), ...ys.map(Math.abs)) * 1.5;
@@ -529,7 +576,7 @@ function changeTable(tilt) {
     return `<tr><td class="l">${ASSET_LABEL[k]}</td><td>${F.weight(tilt.base[k])}</td><td>${F.weight(tilt.ai[k])}</td><td class="d-${cls}">${F.pp(d)}</td>
       <td class="barcell"><span class="pairbar">${bar(tilt.base[k], "b0")}${bar(tilt.ai[k], "b1")}</span></td></tr>`;
   }).join("");
-  return `<table class="change"><thead><tr><th class="l">Asset</th><th>Your base portfolio</th><th>AI-guided</th><th>Change, pp</th><th class="barcell">Side by side</th></tr></thead><tbody>${rows}</tbody></table>
+  return `<table class="change"><colgroup><col class="ca"><col><col><col><col class="barcell"></colgroup><thead><tr><th class="l">Asset</th><th>Your base portfolio</th><th>AI-guided</th><th>Change, pp</th><th class="barcell">Side by side</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="legend"><span class="lg"><i class="k0"></i>base</span><span class="lg"><i class="k1"></i>AI-guided</span><span class="muted">pp means percentage points.</span></p>`;
 }
 async function pageAI(el) {
@@ -550,27 +597,43 @@ async function pageAI(el) {
        <p class="note">Grey bars: rank skill in the scrambled runs. Dark line: the AI's real rank skill, for the two models tested this way (ridge regression and gradient boosting together).</p></section>
      <section class="sec"><h2>When the AI-guided tilt was allowed</h2><div class="card"><p>Each month the AI is tested on its previous ${F.count(36)} months. If its rank skill was positive and its t-statistic was above ${F.count(1)} then the AI-guided tilt (record-checked) applies that month; otherwise the portfolio stays at your base portfolio. Each block below is one year.</p>
        ${gateRows(E.gate)}</div></section>`;
-  const draw = () => {
-    const row = log[AI_IDX];
+  const dateLine = i => `Decision made on ${longDate(log[i].date, "day")}, for ${monthLabel(months[i])}`;
+  const monthHTML = i => {
+    const row = log[i];
     const tilt = E.tilts_balanced[S.r].find(x => x.date === row.date);
     const agree = E.agreement[S.r].find(x => x.date === row.date);
-    el.querySelector("#mdate").textContent = `Decision made on ${longDate(row.date, "day")}, for ${monthLabel(months[AI_IDX])}`;
     const rank = (row.ranking || "").split(" > ").filter(Boolean).map(k => `<li>${esc(ASSET_LABEL[k] || k)}</li>`).join("");
     const dr = row.drivers.map(d => `<li><b>${esc(d.label)}</b> ${Math.abs(d.coef) < 0.005 ? "has almost no effect on the score" : d.coef > 0 ? "pushes the score up" : "pushes the score down"} (${F.diff(d.coef)})<br><span class="note">${esc(d.meaning)}</span></li>`).join("");
-    const body = el.querySelector("#ai-month");
-    body.innerHTML = `<section class="sec tight"><div class="g2">
+    return `<section class="sec tight"><div class="g2">
         <div class="card"><h3>The AI's ranking, best first</h3>${rank ? `<ol class="rank">${rank}</ol>` : `<p>No ranking that month.</p>`}<p class="note">Phase that month: ${esc(row.phase || "not available")}.</p></div>
-        <div class="card"><h3>Safety check</h3><p class="light"><span class="dot ${row.gate ? "green" : "grey"}"></span>${row.gate ? "Allowed" : "Not allowed"}</p>
-          <p>${row.gate ? "The AI's recent record passed the test, so the AI-guided tilt (record-checked) moves the portfolio as shown below." : "The AI's recent record did not pass the test, so the AI-guided tilt (record-checked) keeps your base portfolio. The table shows what the AI would have changed."}</p>
+        <div class="card"><h3>Safety check</h3><p><span class="gstate ${row.gate ? "open" : "closed"}">${row.gate ? "Open" : "Closed"}</span></p>
+          <p class="greason">${row.gate ? `Its last ${F.count(36)} months of ranking skill passed the test, so the AI-guided tilt (record-checked) moves the portfolio as shown below.` : `Its last ${F.count(36)} months of ranking skill did not pass the test, so the AI-guided tilt (record-checked) keeps your base portfolio. The table shows what the AI would have changed.`}</p>
           <p class="note">Model agreement: ${agreementWord(agree && agree.agreement)} (${agree && agree.agreement != null ? F.ratio(agree.agreement) : "not available"}). Do the four models rank the assets alike? Shown for information; it changes no result.</p></div></div></section>
       <section class="sec tight"><div class="card"><h3>What the AI would change for a Balanced investor</h3>${changeTable(tilt)}</div></section>
       <section class="sec tight"><div class="g2">
         <div class="card"><h3>Why: the main drivers of the top-ranked asset</h3>${dr ? `<ul class="plain">${dr}</ul>` : `<p class="note">No driver list for this month.</p>`}</div>
         <div class="card"><h3>Historical evidence</h3>${historicalEvidence(row, S.r)}</div></div></section>`;
+  };
+  const body = el.querySelector("#ai-month"), mdate = el.querySelector("#mdate"), mrow = el.querySelector(".mrow");
+  let heights = {};
+  const hold = () => body.querySelectorAll(".card").forEach((c, k) => { c.style.minHeight = heights[k] ? `${heights[k]}px` : ""; });
+  const draw = () => {
+    mdate.textContent = dateLine(AI_IDX);
+    body.innerHTML = monthHTML(AI_IDX);
     decorate(body);
+    hold();
   };
   wirePicker(el, i => { AI_IDX = i; draw(); });
   draw();
+  reserve(() => {
+    mrow.style.minHeight = "";
+    let top = 0;
+    months.forEach((_, i) => { mdate.textContent = dateLine(i); top = Math.max(top, mrow.getBoundingClientRect().height); });
+    mrow.style.minHeight = `${Math.ceil(top)}px`;
+    mdate.textContent = dateLine(AI_IDX);
+    heights = tallest(body, months.map((_, i) => () => monthHTML(i)), ".card");
+    hold();
+  });
   const all = E.placebo_runs.map(x => x.ic).concat(E.placebo.map(x => x["real ridge+GBM mean rank IC"]));
   const lo = Math.min(...all), hi = Math.max(...all), nb = 24, w = (hi - lo) / nb || 1;
   REGIONSEQ().forEach(r => {
@@ -610,7 +673,7 @@ function decisionTable(E) {
   const rows = order.map(m => E.ic.find(x => x.region === S.r && x.model === m)).filter(Boolean).map(x => `<tr><td class="l">${MODEL_NAME[x.model]}</td><td>${F.ratio(x.ic)}</td><td>${F.ratio(x.t)}</td><td>${F.count(x.months)}</td><td>${F.share(x.hit)}</td><td>${F.share(x.top_hit)}</td></tr>`).join("");
   const b = E.baseline_mean.find(x => x.region === S.r);
   const base = b ? `<tr class="basel"><td class="l">HISTORICAL AVERAGE (NO MODEL)</td><td>${F.ratio(b.ic)}</td><td>${F.ratio(b.t)}</td><td>${F.count(b.months)}</td><td>${F.NA}</td><td>${F.NA}</td></tr>` : "";
-  return `<table><thead><tr><th class="l">Model</th><th>Average rank skill</th><th>Test value (t)</th><th>Months</th><th>Months with positive rank skill</th><th>Top pick was the best asset</th></tr></thead><tbody>${rows}${base}</tbody></table>`;
+  return `<table class="power"><colgroup><col class="cm"><col><col><col><col><col></colgroup><thead><tr><th class="l">Model</th><th>Average rank skill</th><th>Test value (t)</th><th>Months</th><th>Months with positive rank skill</th><th>Top pick was the best asset</th></tr></thead><tbody>${rows}${base}</tbody></table>`;
 }
 function interpretation(E) {
   const nm = { ridge: "ridge regression", rf: "the random forest", gbm: "gradient boosting", mlp: "the neural network", ensemble: "the ensemble" };
@@ -640,8 +703,8 @@ const PROFILE_LINE = {
   Growth: "You accept deeper falls in exchange for higher long-run growth.",
   Aggressive: "You accept large falls in pursuit of the highest long-run growth.",
 };
-function planProfile() {
-  const dc = DECLINE_CAP[PLAN.d], hc = HORIZON_CAP[PLAN.h], idx = Math.min(dc, hc);
+function planProfile(ans = PLAN) {
+  const dc = DECLINE_CAP[ans.d], hc = HORIZON_CAP[ans.h], idx = Math.min(dc, hc);
   let cap = "";
   if (dc < hc) cap = `Your tolerated decline caps the profile at ${PROFILES[idx]}.`;
   else if (hc < dc) cap = `Your horizon caps the profile at ${PROFILES[idx]}.`;
@@ -651,18 +714,18 @@ async function pagePlan(el) {
   const I = await J("ips");
   const T = await J("today");
   const E = await J("engine");
+  const BR = await loadBrief();
   const done = PLAN.r != null && PLAN.h != null && PLAN.d != null;
   const showQ = !done || PLAN.edit;
   const cur = { r: PLAN.r == null ? null : Object.keys(REG).indexOf(PLAN.r), h: PLAN.h, d: PLAN.d };
   const qHTML = QUESTIONS.map((qq, i) => `<div class="card q"><p class="tname">${esc(qq.q)}</p><div class="chips">${qq.opts.map((o, j) =>
     `<button class="${cur[qq.key] === j ? "on" : ""}" data-q="${i}" data-a="${j}">${esc(o)}</button>`).join("")}</div>${qq.note ? `<p class="note">${esc(qq.note)}</p>` : ""}</div>`).join("");
-  let bar = "", result = "";
-  if (done) {
-    const region = PLAN.r, { profile: p, cap } = planProfile();
-    const long = PLAN.h === 2;
-    bar = `<div class="card profbar"><p><b>${REG[region]}</b> · ${HORIZON_WORD[PLAN.h].toLowerCase()} · ${DECLINE_WORD[PLAN.d]} → <b>${esc(p)}</b></p>
+  const resultHTML = ans => {
+    const region = ans.r, { profile: p, cap } = planProfile(ans);
+    const long = ans.h === 2;
+    const bar = `<div class="card profbar" data-block="bar"><p><b>${REG[region]}</b> · ${HORIZON_WORD[ans.h].toLowerCase()} · ${DECLINE_WORD[ans.d]} → <b>${esc(p)}</b></p>
       <button class="btn alt small" id="edit-profile">Edit profile</button></div>
-      <p class="note">${esc(PROFILE_LINE[p])}${cap ? " " + esc(cap) : ""}</p>`;
+      <p class="note" data-block="line">${esc(PROFILE_LINE[p])}${cap ? " " + esc(cap) : ""}</p>`;
     const rd = I.regions[region], pdata = rd.profiles[p], today = T.regions[region], gate = rd.gate_open, pr = I.profiles[p];
     const agreeToday = E.agreement[region].slice(-1)[0].agreement, confW = today.confidence;
     const clockWord = confW >= 0.6 ? "full" : "reduced";
@@ -671,35 +734,46 @@ async function pagePlan(el) {
     const warn = pr.maxdd * 0.75;
     const ASSETS6 = ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"];
     const tiltCell = (w, a) => `<td><b>${F.weight(w[a])}</b> <span class="chg">${F.pp((w[a] - pdata.saa[a]) * 100)}</span></td>`;
-    const mixTable = `<table class="mix"><thead><tr><th class="l">Asset</th><th>Your base portfolio</th>${long ? "" : "<th>Cycle-based tilt</th><th>AI-guided tilt (record-checked)</th>"}</tr></thead><tbody>${ASSETS6.map(a =>
+    const mixTable = `<table class="mix"><colgroup>${(long ? [1, 2] : [1, 2, 3, 4]).map(() => "<col>").join("")}</colgroup><thead><tr><th class="l">Asset</th><th>Your base portfolio</th>${long ? "" : "<th>Cycle-based tilt</th><th>AI-guided tilt (record-checked)</th>"}</tr></thead><tbody>${ASSETS6.map(a =>
       `<tr><td class="l">${ASSET_LABEL[a]}</td><td><b>${F.weight(pdata.saa[a])}</b></td>${long ? "" : tiltCell(pdata.clock, a) + tiltCell(pdata.ai, a)}</tr>`).join("")}</tbody></table>`;
-    const BR = await loadBrief();
     const briefLine = `For your ${p} profile: a tilt can move equities or government bonds at most ${F.count(pr.band)} percentage points away from your base portfolio, and this brief changes no weight.`;
     const phaseKey = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" }[today.phase];
     const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${pill(c.verdict)} ${c.phase === today.phase ? `<span class="chip-now">today's phase</span> ` : ""}${c.switched_off_today ? " (the tilt is switched off today) " : ""}<a href="#research?fw=clock">See the study</a></li>`).join("");
-    result = `<section class="sec tight"><div class="card"><h3>Growth of ${F.start(region)} over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3>
+    const result = `<section class="sec tight" data-block="growth"><div class="card"><h3>Growth of ${F.start(region)} over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3>
         <div class="chart-tools"><button class="btn alt small" id="reset-zoom">Reset zoom</button><span class="note">Drag to zoom, double-click to reset.</span></div>
         <div id="wealth-plot" class="plot" style="height:400px"></div>
         <p class="note chart-key">Lines: ${(long ? ["Your base portfolio", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"] : ["Your base portfolio", "Cycle-based tilt", "AI-guided tilt (record-checked)", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"]).map(n => `<span>${n}</span>`).join(" · ")}</p>
         <p class="note">Monthly, net of costs, in ${region === "IN" ? "rupees" : region === "EU" ? "euros" : "dollars"}. Display arithmetic only: the start amount times the frozen growth of 1.</p></div></section>
-      <section class="sec tight"><div class="card"><h3>Your portfolio</h3>
+      <section class="sec tight" data-block="mix"><div class="card"><h3>Your portfolio</h3>
         ${long ? "" : `<p class="note" style="margin:0 0 12px">Your base portfolio is the long-term mix; the two tilts are short-term adjustments within your limits.</p>`}${mixTable}
         ${long ? `<p class="capnote">For horizons over 10 years, short-term tilts add little; stick to your base portfolio and rebalance.</p>` : `<p class="note">The small figure is the change against your base portfolio, in percentage points (pp).</p>`}</div></section>
-      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Why the tilt</h3><p class="note" style="margin:0 0 12px"><span class="chip-now">${esc(today.phase)} now: ${F.weight(today.probs[phaseKey])} probability</span></p>
+      ${long ? "" : `<section class="sec tight" data-block="why"><div class="card"><h3>Why the tilt</h3><p class="note" style="margin:0 0 12px"><span class="chip-now">${esc(today.phase)} now: ${F.weight(today.probs[phaseKey])} probability</span></p>
         <p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`}
-      <section class="sec tight"><div class="card"><h3>Drawdown monitor</h3>
-        <table class="ind lefty"><tr><th class="l">State</th><th class="l">Meaning</th></tr>
+      <section class="sec tight" data-block="monitor"><div class="card"><h3>Drawdown monitor</h3>
+        <table class="ind lefty state"><colgroup><col class="cs"><col></colgroup><tr><th class="l">State</th><th class="l">Meaning</th></tr>
         <tr><td class="l">Normal</td><td class="l">Losses from the peak are smaller than ${F.pct(warn)}.</td></tr>
         <tr><td class="l">Warning</td><td class="l">Losses reach ${F.pct(warn)} (${F.share(75)} of the limit).</td></tr>
         <tr><td class="l">Breach</td><td class="l">Losses reach ${F.pct(pr.maxdd)} (the limit).</td></tr></table>
         <p class="note">This is a risk-monitoring threshold, not a guarantee. Your live state needs your holdings, which this site does not see.</p>
         <p><b>History for this profile in this country:</b> the worst drawdown of your base portfolio was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p></div></section>
-      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Conviction</h3><p>Cycle-based tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI-guided tilt: <b>${esc(aiWord)}</b> (safety check ${gate ? "passed" : "not passed"}; model agreement ${agreementWord(agreeToday)}).</p>
+      ${long ? "" : `<section class="sec tight" data-block="conviction"><div class="card"><h3>Conviction</h3><p>Cycle-based tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI-guided tilt: <b>${esc(aiWord)}</b> (safety check ${gate ? "passed" : "not passed"}; model agreement ${agreementWord(agreeToday)}).</p>
         <p class="note">Conviction comes from frozen states only: whether the safety check passed, how confident the phase reading is, and whether the four models agree.</p></div></section>`}
       ${briefHTML(BR, region, briefLine)}`;
-  }
+    return { bar, result };
+  };
+  const { bar, result } = done ? resultHTML(PLAN) : { bar: "", result: "" };
   el.innerHTML = header("Your plan", "Answer three questions and see your base portfolio, today's tilts and the monitoring thresholds for your profile. Educational, not investment advice.") +
-    (showQ ? `<div class="qgrid">${qHTML}</div>` : bar) + result;
+    (showQ ? `<div class="qgrid">${qHTML}</div>` : bar) + `<div id="plan-out">${result}</div>`;
+  if (done) {
+    const answers = [];
+    Object.keys(REG).forEach(r => [0, 1, 2].forEach(h => [0, 1, 2, 3, 4].forEach(d => answers.push({ r, h, d }))));
+    reserve(() => {
+      const host = el.querySelector("#plan-out");
+      if (!host) return;
+      const heights = tallest(host, answers.map(a => () => { const x = resultHTML(a); return x.bar + x.result; }), "[data-block]");
+      el.querySelectorAll("[data-block]").forEach(b => { b.style.minHeight = `${heights[b.dataset.block]}px`; });
+    });
+  }
   if (done && !showQ) {
     const C = await J("charts");
     const reg = PLAN.r, p = planProfile().profile;
@@ -821,6 +895,7 @@ async function render() {
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
   const el = document.getElementById("page");
   el.dataset.page = page;
+  RESERVE = null;
   el.innerHTML = `<div class="loading">Loading…</div>`;
   try {
     GLOSS = (await J("methods")).strategies;
