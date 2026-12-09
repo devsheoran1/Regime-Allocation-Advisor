@@ -5,7 +5,7 @@
 
 const REG = { US: "United States", EU: "Europe", IN: "India" };
 const PROFILES = ["Conservative", "Balanced", "Growth", "Aggressive"];
-const PAGE_NAMES = { home: "Home", research: "Research", today: "Today", ai: "How the AI decides", plan: "Your plan", methods: "Methods" };
+const PAGE_NAMES = { home: "Home", research: "Research", today: "Economy today", ai: "Inside the AI", plan: "Your plan", methods: "Methods" };
 const CLOCK_WORD = { Recovery: "Recovery", Expansion: "Expansion", Peak: "Peak", Recession: "Recession" };
 const VERDICT_WORD = { holds: "holds", partly: "partly holds", "not supported": "not supported", fails: "fails", insufficient: "too little data",
   pending: "to come", "context only": "context", "not built": "not built", "not tested": "not tested", descriptive: "descriptive" };
@@ -105,7 +105,7 @@ function findingLine(f) {
     return `In no country is this clear enough to rely on: ${what[0]} only in part.`;
   }
   if (f.kind === "ic") return "Treat the AI's ranking as a weak hint about which assets may do better, not as a forecast.";
-  if (f.kind === "diff") return "An investor gains no clear edge from the AI strategies over simply holding the strategic mix.";
+  if (f.kind === "diff") return "An investor gains no clear edge from the AI-guided tilts over simply holding the base portfolio.";
   const stand = f.placebo.filter(x => x.pct >= 95).map(x => x.region);
   return stand.length ? `Only in ${names2(stand)} does the AI's skill stand out from shuffled data.` : "In no country does the AI's skill stand out clearly from shuffled data.";
   function names2(rs) { return listWords(rs.map(r => SHORT[r])); }
@@ -114,11 +114,11 @@ function findingRows(f) {
   const lab = r => `<span class="cn">${REG[r]}</span>`;
   if (f.kind === "claim") return f.rows.map(x => `<div class="frow">${lab(x.region)}${pill(x.verdict)}<span>${F.month(x.estimate)} vs usual</span><span class="muted">range ${F.range(x.lo, x.hi)}</span>${x.robust ? `<span class="tick">✓ also without the 2008 and 2020 crises</span>` : ""}</div>`).join("");
   if (f.kind === "ic") return f.ic.map(x => `<div class="frow">${lab(x.region)}${pill(Math.abs(x.t) >= 1.645 ? "clear" : "unclear")}<span>rank skill ${F.ratio(x.ic)}</span><span class="muted">over ${F.count(x.months)} months</span></div>`).join("");
-  if (f.kind === "diff") return f.diffs.map(x => `<div class="frow">${lab(x.region)}${pill(x.lo > 0 || x.hi < 0 ? "clear" : "unclear")}<span>Sharpe ${F.diff(x.diff)} vs strategic mix</span><span class="muted">range ${F.diff(x.lo)} to ${F.diff(x.hi)}</span></div>`).join("");
+  if (f.kind === "diff") return f.diffs.map(x => `<div class="frow">${lab(x.region)}${pill(x.lo > 0 || x.hi < 0 ? "clear" : "unclear")}<span>Sharpe ${F.diff(x.diff)} vs base portfolio</span><span class="muted">range ${F.diff(x.lo)} to ${F.diff(x.hi)}</span></div>`).join("");
   return f.placebo.map(x => `<div class="frow">${lab(x.region)}${pill(x.pct >= 95 ? "clear" : "unclear")}<span>beats ${F.share(x.pct)} of shuffled runs</span></div>`).join("");
 }
 const HOME_TAG = { clock_peak: "Investment Clock", inflation_down: "All Weather", recession_bonds: "Investment Clock",
-  ai_ranking: "How the AI decides", strategies: "AI strategies", placebo: "Shuffle test" };
+  ai_ranking: "Inside the AI", strategies: "AI-guided tilts", placebo: "Shuffle test" };
 function stackBar(counts) {
   const tot = VERDICT_ORDER.reduce((a, k) => a + (counts[k] || 0), 0);
   return `<span class="stack" role="img" aria-label="Claims by verdict">${VERDICT_ORDER.filter(k => counts[k]).map(k =>
@@ -151,9 +151,9 @@ async function pageHome(el) {
       <div class="frows">${findingRows(f)}</div><p class="line">${esc(findingLine(f))}</p></article>`).join("");
   const B = I.profiles.Balanced;
   const sc = charts.scatter;
-  const SERIES = [["Buy-and-hold", "Strategic mix", "#1F3A5F"], ["Benchmark Permanent", "Permanent Portfolio (Browne)", "#9a6700"],
-    ["All Weather (Bridgewater-style)", "All Weather (Bridgewater-style)", "#1a7f37"], ["Clock rules", "Clock rules", "#8250df"],
-    ["AI ranking, with safety gate", "AI with safety gate", "#cf222e"], ["Output-gap cycle rules (frozen v2 S1)", "Output-gap cycle rules", "#57606a"]];
+  const SERIES = [["Buy-and-hold", "Your base portfolio", "#1F3A5F"], ["Benchmark Permanent", "Permanent Portfolio (Browne)", "#9a6700"],
+    ["All Weather (Bridgewater-style)", "All Weather (Bridgewater-style)", "#1a7f37"], ["Clock rules", "Cycle-based tilt", "#8250df"],
+    ["AI ranking, with safety gate", "AI-guided tilt (record-checked)", "#cf222e"], ["Output-gap cycle rules (frozen v2 S1)", "Output-gap cycle rules", "#57606a"]];
   const SYM = { US: "circle", EU: "square", IN: "diamond" };
   setTimeout(() => plot("scatter-plot", SERIES.map(([key, name, col]) => {
     const pts = sc.filter(x => x.strategy === key);
@@ -162,14 +162,6 @@ async function pageHome(el) {
       text: pts.map(x => REG[x.region]), hovertemplate: "%{text}: worst loss %{x:.1f}%, return %{y:.1f}%<extra>" + name + "</extra>" };
   }), { xaxis: { title: "Worst fall from the peak (%): further right is a smaller loss" }, yaxis: { title: "Risk-adjusted return (% a year)" },
     legend: { orientation: "h", y: -0.28 }, margin: { l: 56, r: 16, t: 16, b: 96 } }), 0);
-  const defs = [
-    ["Balanced investor", `a middle-risk investor, about ${F.share(B.eq[0])}–${F.share(B.eq[1])} in equities, aiming for about ${F.share(B.sigma)} yearly volatility, with losses beyond ${F.share(-B.maxdd)} flagged.`],
-    ["Strategic mix", "the long-term mix for each profile, rebalanced back to target every month and reviewed each December."],
-    ["Permanent Portfolio (Browne)", `a fixed mix of ${F.share(25)} each in equities, long government bonds, gold and cash.`],
-    ["All Weather (Bridgewater-style)", "weights set so each of the four growth and inflation environments carries equal risk, with borrowing allowed."],
-    ["Clock rules", "tilts the strategic mix toward the asset the Investment Clock favours in the current phase."],
-    ["AI with safety gate", "tilts by the AI's ranking only in years when its recent ranking skill passed a test."],
-    ["Output-gap cycle rules", "the earlier rule-based strategy that tilts by the stage of the output-gap cycle."]];
   el.innerHTML = `
     <section class="hero compact">
       <p class="eyebrow">2006–2026 · United States, Europe and India</p>
@@ -189,13 +181,13 @@ async function pageHome(el) {
     <section class="sec"><h2>Risk and return, Balanced profile</h2><div class="card"><p class="chart-fact">Each dot is one strategy in one country for a Balanced investor, January 2006 to November 2026. Up is better (more risk-adjusted return); right is better (smaller worst loss).</p>
       <div id="scatter-plot" class="plot" style="height:460px"></div>
       <p class="note">Circle: United States. Square: Europe. Diamond: India. Risk-adjusted return is the certainty-equivalent return: the steady return an investor would accept instead of the risky mix, after a penalty for variance.</p>
-      <dl class="defs">${defs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div></section>
+      </div></section>
     <section class="sec"><div class="card finding"><p class="tag">Upper bound</p><h3>Even knowing next month's phase in advance adds little</h3>
       <p class="line">For a Balanced investor inside the normal bands, perfect knowledge of the next month's phase would have added at most ${F.pct(hi)} a year of certainty-equivalent return across the three countries. This is the most a phase model can earn with this mapping; it is not something an investor can buy.</p></div></section>
     <section class="sec"><div class="card finding"><p class="tag">Permanent Portfolio</p><h3>The best Sharpe ratio of the strategies tested, with a gold caveat</h3>
-      <p class="line">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(bal("US", "Benchmark Permanent")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for the strategic mix, with a worst drawdown of ${F.pct(bal("US", "Benchmark Permanent")["Max DD %"])}. Its gold holding is ${F.share(25)} of the mix, so the result may lean on gold; the Methods page lists the checks.</p></div></section>
+      <p class="line">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(bal("US", "Benchmark Permanent")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for your base portfolio, with a worst drawdown of ${F.pct(bal("US", "Benchmark Permanent")["Max DD %"])}. Gold is ${F.share(25)} of it, so the result may lean on gold; the Methods page lists the checks.</p></div></section>
     <section class="sec"><div class="card finding"><p class="tag">Output-gap rules</p><h3>They buy protection in falls, not extra return</h3>
-      <p class="line">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["Max DD %"])} against ${F.pct(bal("US", "Buy-and-hold")["Max DD %"])} for the strategic mix, while their yearly growth was ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["CAGR %"])} against ${F.pct(bal("US", "Buy-and-hold")["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
+      <p class="line">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["Max DD %"])} against ${F.pct(bal("US", "Buy-and-hold")["Max DD %"])} for the base portfolio, while their yearly growth was ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["CAGR %"])} against ${F.pct(bal("US", "Buy-and-hold")["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
     <section class="sec"><div class="card finding"><p class="tag">Limits</p><h3>What this site does not show</h3>
       <p class="line">The AI results are small and not statistically clear in every country. Several tests have too little data. The site uses the data as it was in the period covered; it does not claim the findings will hold in future.</p></div></section>`;
 }
@@ -238,9 +230,9 @@ async function pageResearch(el) {
   el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
     const key = b.dataset.f, v = b.dataset.v;
     FILTER[key] = FILTER[key] === v ? "" : v;
-    pageResearch(el);
+    pageResearch(el).then(() => decorate(el));
   });
-  el.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { PHASE_SEL = b.dataset.ph; pageResearch(el); });
+  el.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { PHASE_SEL = b.dataset.ph; pageResearch(el).then(() => decorate(el)); });
 }
 let PHASE_SEL = "";
 const QUAD_POS = [["Peak", "Stagflation"], ["Expansion", "Overheat"], ["Recession", "Reflation"], ["Recovery", "Recovery"]];   // top-left, top-right, bottom-left, bottom-right
@@ -447,14 +439,14 @@ async function pageAI(el) {
   const tiltRows = tilt ? ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"].map(k => `<tr><td class="l">${ASSET_LABEL[k]}</td><td>${F.weight(tilt.ai[k])}</td></tr>`).join("") : "";
   const dates = log.map(x => x.date);
   const idx = dates.indexOf(AIMONTH);
-  el.innerHTML = header("How the AI decides", "For each month and country: the predicted ranking, the tilt it implies for a Balanced investor, whether the safety gate is open, and why.") +
+  el.innerHTML = header("Inside the AI", "Each month and country: the AI's ranking, what it would change for a Balanced investor, and whether its safety check allowed it.") +
     regionTabs("ai") +
     `<section class="sec"><div class="card"><div class="pills"><label>Month <select id="mon">${dates.map(d => `<option value="${d}" ${d === AIMONTH ? "selected" : ""}>${monthLabel(d)}</option>`).join("")}</select></label>
        <span class="note">${idx + 1} of ${F.count(dates.length)}</span></div>
        <div class="g3">
          <div><h3>Predicted ranking</h3><p>${esc(row.ranking || "no ranking that month")}</p>
            <p class="note">Phase that month: ${esc(row.phase || "not available")}.</p>
-           <p><b>Safety gate:</b> ${row.gate ? "open: the tilt is applied" : "closed: the strategic mix is held"}.</p>
+           <p><b>Safety check:</b> ${row.gate ? "allowed: the AI-guided tilt is applied" : "not allowed: the base portfolio is kept"}.</p>
            <p><b>Model agreement:</b> ${agreementWord(agree && agree.agreement)} (${agree && agree.agreement != null ? F.ratio(agree.agreement) : "not available"}). Four models; this is display only and changes no result.</p></div>
          <div><h3>Tilt, Balanced profile</h3><table class="ind">${tiltRows}</table></div>
          <div><h3>Model explanation</h3>${dr ? `<ul class="plain">${dr}</ul>` : `<p class="note">No driver list for this month.</p>`}</div>
@@ -471,9 +463,9 @@ async function pageAI(el) {
        <p class="note">Each bar counts how many of the shuffled runs (${REG[S.r]}) reached that average rank skill. The vertical line is the real ranking (ridge and gradient boosting together, the version tested against shuffles).</p></div></section>
      <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E)}</div>
        <p class="means">${interpretation(E)}</p></section>
-     <section class="sec"><h2>When the AI was allowed to tilt</h2><div class="card"><p>Each month the AI is tested on its previous ${F.count(36)} months. If its ranking skill was positive and its t-statistic was above ${F.count(1)} it may tilt that month; otherwise the portfolio stays at the strategic mix. Each block below is one year.</p>
+     <section class="sec"><h2>When the AI-guided tilt was allowed</h2><div class="card"><p>Each month the AI is tested on its previous ${F.count(36)} months. If its ranking skill was positive and its t-statistic was above ${F.count(1)} it may tilt that month; otherwise the portfolio stays at the strategic mix. Each block below is one year.</p>
        ${gateRows(E.gate)}</div></section>`;
-  el.querySelector("#mon").onchange = e => { AIMONTH = e.target.value; pageAI(el); };
+  el.querySelector("#mon").onchange = e => { AIMONTH = e.target.value; pageAI(el).then(() => decorate(el)); };
   const pr = E.placebo_runs.filter(x => x.region === S.r).map(x => x.ic);
   const realP = E.placebo.find(x => x.region === S.r);
   const lo = Math.min(...pr), hiV = Math.max(...pr), nb = 20, w = (hiV - lo) / nb || 1;
@@ -487,10 +479,10 @@ function gateRows(gate) {
   const rows = REGIONSEQ().map(r => `<div class="grow"><span class="gname">${REG[r]}</span><span class="gblocks">${years.map(y => {
     const x = gate.find(g => g.region === r && g.year === y);
     const sh = x ? x.share : 0, cls = sh >= 0.999 ? "g-on" : sh > 0 ? "g-part" : "g-off";
-    const tip = `${REG[r]} ${y}: ${sh >= 0.999 ? "the AI was allowed to tilt all year" : sh > 0 ? `the AI was allowed to tilt in ${F.weight(sh)} of the months` : "the AI held the strategic mix"}`;
+    const tip = `${REG[r]} ${y}: ${sh >= 0.999 ? "the AI-guided tilt was allowed all year" : sh > 0 ? `the AI was allowed to tilt in ${F.weight(sh)} of the months` : "the base portfolio was kept"}`;
     return `<i class="${cls}" title="${esc(tip)}"></i>`; }).join("")}</span></div>`).join("");
   return `<div class="gate">${rows}<div class="gaxis"><span class="gname"></span><span class="gblocks gyears">${years.map(y => `<b>${y % 5 === 0 || y === 2006 ? y : ""}</b>`).join("")}</span></div></div>
-    <p class="legend"><span class="lg"><i class="g-on"></i>AI allowed to tilt this year</span><span class="lg"><i class="g-part"></i>allowed in some months</span><span class="lg"><i class="g-off"></i>AI held the strategic mix</span></p>`;
+    <p class="legend"><span class="lg"><i class="g-on"></i>AI allowed to tilt this year</span><span class="lg"><i class="g-part"></i>allowed in some months</span><span class="lg"><i class="g-off"></i>base portfolio kept</span></p>`;
 }
 const pl = r => (window.__E.placebo.find(x => x.region === r) || {})["real IC percentile in placebo"];
 
@@ -572,15 +564,15 @@ async function pagePlan(el) {
     const warn = pr.maxdd * 0.75;
     const ASSETS6 = ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"];
     const mixCard = (title, w, base) => `<div class="card mixcard"><h3>${title}</h3><table class="ind">${ASSETS6.map(a => `<tr><td class="l">${ASSET_LABEL[a]}</td><td>${F.weight(w[a])}</td>${base ? `<td class="chg">${F.pp((w[a] - base[a]) * 100)}</td>` : ""}</tr>`).join("")}</table>
-      ${base ? `<p class="note">The right-hand figure is the change against the strategic mix, in percentage points (pp).</p>` : `<p class="note">The starting point for every profile.</p>`}</div>`;
+      ${base ? `<p class="note">The right-hand figure is the change against your base portfolio, in percentage points (pp).</p>` : `<p class="note">The starting point for every profile.</p>`}</div>`;
     const phaseKey = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" }[today.phase];
     const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${pill(c.verdict)} ${c.phase === today.phase ? `<span class="chip-now">today's phase</span> ` : ""}${c.switched_off_today ? " (the tilt is switched off today) " : ""}<a href="#research?fw=clock">See the study</a></li>`).join("");
     result = `<section class="sec tight"><div class="card"><h3>Growth of ${F.start(region)} over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3>
         <div class="chart-tools"><button class="btn alt small" id="reset-zoom">Reset zoom</button><span class="note">Drag to zoom, double-click to reset.</span></div>
         <div id="wealth-plot" class="plot" style="height:400px"></div>
         <p class="note">Monthly, net of costs, in ${region === "IN" ? "rupees" : region === "EU" ? "euros" : "dollars"}. Display arithmetic only: the start amount times the frozen growth of 1.</p></div></section>
-      <section class="sec tight"><div class="g3 mixgrid">${mixCard("Strategic mix", pdata.saa)}${long ? "" : mixCard("Today: Clock rules", pdata.clock, pdata.saa) + mixCard("Today: AI with safety gate", pdata.ai, pdata.saa)}</div>
-        ${long ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">For horizons over 10 years, short-term tilts add little; stick to the strategic mix and rebalance.</p>` : ""}</section>
+      <section class="sec tight"><div class="g3 mixgrid">${mixCard("Your base portfolio", pdata.saa)}${long ? "" : mixCard("Cycle-based tilt", pdata.clock, pdata.saa) + mixCard("AI-guided tilt (record-checked)", pdata.ai, pdata.saa)}</div>
+        ${long ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">For horizons over 10 years, short-term tilts add little; stick to your base portfolio and rebalance.</p>` : ""}</section>
       ${long ? "" : `<section class="sec tight"><div class="card"><h3>Why the tilt</h3><p class="note" style="margin:0 0 12px"><span class="chip-now">${esc(today.phase)} now: ${F.weight(today.probs[phaseKey])} probability</span></p>
         <p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`}
       <section class="sec tight"><div class="card"><h3>Drawdown monitor</h3>
@@ -589,18 +581,18 @@ async function pagePlan(el) {
         <tr><td class="l">Warning</td><td class="l">Losses reach ${F.pct(warn)} (${F.share(75)} of the limit).</td></tr>
         <tr><td class="l">Breach</td><td class="l">Losses reach ${F.pct(pr.maxdd)} (the limit).</td></tr></table>
         <p class="note">This is a risk-monitoring threshold, not a guarantee. Your live state needs your holdings, which this site does not see.</p>
-        <p><b>History for this profile in this country:</b> the strategic mix's worst drawdown was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p></div></section>
-      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Conviction</h3><p>Clock tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI tilt: <b>${esc(aiWord)}</b> (safety gate ${gate ? "open" : "closed"}; model agreement ${agreementWord(agreeToday)}).</p>
-        <p class="note">Conviction comes from frozen states only: whether the gate is open, how confident the phase reading is, and whether the four models agree.</p></div></section>`}`;
+        <p><b>History for this profile in this country:</b> the worst drawdown of your base portfolio was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p></div></section>
+      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Conviction</h3><p>Cycle-based tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI-guided tilt: <b>${esc(aiWord)}</b> (safety check ${gate ? "passed" : "not passed"}; model agreement ${agreementWord(agreeToday)}).</p>
+        <p class="note">Conviction comes from frozen states only: whether the safety check passed, how confident the phase reading is, and whether the four models agree.</p></div></section>`}`;
   }
-  el.innerHTML = header("Your plan", "Answer three questions and see a strategic mix, today's tilt and the monitoring thresholds for your profile. Educational, not investment advice.") +
+  el.innerHTML = header("Your plan", "Answer three questions and see your base portfolio, today's tilts and the monitoring thresholds for your profile. Educational, not investment advice.") +
     (showQ ? `<div class="qgrid">${qHTML}</div>` : bar) + result;
   if (done && !showQ) {
     const C = await J("charts");
     const reg = PLAN.r, p = planProfile().profile;
     const sets = C.wealth[`${reg}|${p}`];
-    const keep = PLAN.h === 2 ? ["Strategic mix", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"] :
-      ["Strategic mix", "Clock rules", "AI with safety gate", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"];
+    const keep = PLAN.h === 2 ? ["Your base portfolio", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"] :
+      ["Your base portfolio", "Cycle-based tilt", "AI-guided tilt (record-checked)", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"];
     if (sets) {
       const traces = keep.filter(n => sets[n]).map(name => ({ type: "scatter", mode: "lines", name, x: sets[name].months, y: sets[name].wealth,
         text: sets[name].wealth.map(w => F.money(reg, w)), hovertemplate: "%{text}<extra>" + name + "</extra>" }));
@@ -613,13 +605,13 @@ async function pagePlan(el) {
     }
   }
   const ed = document.getElementById("edit-profile");
-  if (ed) ed.onclick = () => { PLAN.edit = true; pagePlan(el); };
+  if (ed) ed.onclick = () => { PLAN.edit = true; pagePlan(el).then(() => decorate(el)); };
   el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
     const qq = QUESTIONS[+b.dataset.q], j = +b.dataset.a;
     PLAN[qq.key] = qq.key === "r" ? qq.vals[j] : j;
     if (qq.key === "r") S.r = PLAN.r;
     if (PLAN.r != null && PLAN.h != null && PLAN.d != null) PLAN.edit = false;
-    pagePlan(el);
+    pagePlan(el).then(() => decorate(el));
   });
 }
 
@@ -650,7 +642,7 @@ async function pageMethods(el) {
      <section class="sec"><h2>Names on this site</h2><div class="card">${names}</div></section>
      <section class="sec"><div class="card"><h3>Limits</h3><ul class="plain">
        <li>All results are over one 20-year period and three countries. A null result is a valid result.</li>
-       <li>The safety gate, the Clock tilts and the AI ranking are switched on by rules fixed before the results; they are not tuned.</li>
+       <li>The safety check, the cycle-based tilt and the AI ranking are switched on by rules fixed before the results; they are not tuned.</li>
        <li>Deflated Sharpe ratios correct for the number of variants tried; none of the new strategies clears the threshold.</li>
        <li>Educational, not investment advice. Past performance does not predict future results.</li>
      </ul></div></section>
@@ -660,6 +652,55 @@ async function pageMethods(el) {
      </ul></div></section>`;
 }
 
+/* ---------------------------------------------------------------------------- strategy names: one glossary, an (i) on every mention */
+let GLOSS = null;
+function glossRe() {
+  const names = GLOSS.flatMap(g => g.match).sort((a, b) => b.length - a.length);
+  return new RegExp("(" + names.map(n => n.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")).join("|") + ")", "g");
+}
+function decorate(root) {
+  if (!GLOSS || !root) return;
+  const re = glossRe(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (!n.parentElement.closest("button, option, select, svg, .plot, .gl, .pop, a, .nogl")) nodes.push(n);
+  }
+  nodes.forEach(n => {
+    const parts = n.nodeValue.split(re);
+    if (parts.length < 2) return;
+    const frag = document.createDocumentFragment();
+    parts.forEach((part, i) => {
+      if (i % 2 === 0) { if (part) frag.appendChild(document.createTextNode(part)); return; }
+      const k = GLOSS.findIndex(g => g.match.includes(part));
+      const span = document.createElement("span");
+      span.className = "gl";
+      span.innerHTML = `${esc(part)}<button type="button" class="gi" data-g="${k}" aria-label="What this means">ⓘ</button>`;
+      frag.appendChild(span);
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+}
+function showGloss(btn) {
+  let pop = document.getElementById("gpop");
+  if (!pop) { pop = document.createElement("div"); pop.id = "gpop"; pop.setAttribute("role", "tooltip"); document.body.appendChild(pop); }
+  const g = GLOSS[+btn.dataset.g];
+  pop.innerHTML = `<b>${esc(g.name)}</b><p>${esc(g.what)}</p>`;
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24);
+  pop.style.width = w + "px";
+  pop.style.left = Math.max(12, Math.min(r.left - w / 2, window.innerWidth - w - 12)) + window.scrollX + "px";
+  pop.style.top = r.bottom + 8 + window.scrollY + "px";
+  pop.dataset.for = btn.dataset.g;
+}
+const hideGloss = () => { const p = document.getElementById("gpop"); if (p) p.hidden = true; };
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".gi");
+  if (b) { e.preventDefault(); showGloss(b); } else if (!(e.target.closest && e.target.closest("#gpop"))) hideGloss();
+});
+document.addEventListener("mouseover", e => { const b = e.target.closest && e.target.closest(".gi"); if (b) showGloss(b); });
+document.addEventListener("mouseout", e => { if (e.target.closest && e.target.closest(".gi")) hideGloss(); });
+window.addEventListener("hashchange", hideGloss);
+
 /* ============================================================================ ROUTER */
 const PAGE_FN = { home: pageHome, research: pageResearch, today: pageToday, ai: pageAI, plan: pagePlan, methods: pageMethods };
 async function render() {
@@ -668,7 +709,9 @@ async function render() {
   const el = document.getElementById("page");
   el.innerHTML = `<div class="loading">Loading…</div>`;
   try {
+    GLOSS = (await J("methods")).strategies;
     await PAGE_FN[page](el);
+    decorate(el);
     document.getElementById("status").textContent = "Data cut-off 30 Nov 2026";
   } catch (e) {
     el.innerHTML = `<p class="capnote">Something did not load (${esc(e.message)}). Please reload.</p>`;

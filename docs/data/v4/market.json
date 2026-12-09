@@ -35,7 +35,7 @@
    "region": "US",
    "name": "S&P 500 trailing P/E (via ETF)",
    "available": true,
-   "value": 21.98405,
+   "value": 21.985872,
    "kind": "ratio",
    "unit": "",
    "change_kind": null,
@@ -62,12 +62,12 @@
    "region": "US",
    "name": "2-year Treasury yield",
    "available": true,
-   "value": 4.79,
+   "value": 4.83,
    "kind": "rate",
    "unit": "",
    "change_kind": "pp",
-   "change_1m": 0.28000000000000025,
-   "change_12m": 1.23,
+   "change_1m": 0.3200000000000003,
+   "change_12m": 1.2600000000000002,
    "spark": [
     3.52,
     3.38,
@@ -80,9 +80,9 @@
     4.88,
     4.56,
     4.74,
-    4.79
+    4.83
    ],
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "grain": "day",
    "source": "FRED, Federal Reserve Bank of St. Louis",
    "info": "What the US government pays to borrow for two years. It moves with what investors expect the Federal Reserve to do with its policy rate."
@@ -97,7 +97,7 @@
    "unit": "",
    "change_kind": "pp",
    "change_1m": 0.14999999999999947,
-   "change_12m": 0.8700000000000001,
+   "change_12m": 0.8399999999999999,
    "spark": [
     4.26,
     3.97,
@@ -112,7 +112,7 @@
     4.93,
     5.01
    ],
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "grain": "day",
    "source": "FRED, Federal Reserve Bank of St. Louis",
    "info": "What the US government pays to borrow for ten years. Higher yields make bonds cheaper and compete with shares for investors' money."
@@ -122,12 +122,12 @@
    "region": "US",
    "name": "Yield curve, 10-year minus 2-year",
    "available": true,
-   "value": 0.21999999999999975,
+   "value": 0.17999999999999972,
    "kind": "rate",
    "unit": "pp",
    "change_kind": "pp",
-   "change_1m": -0.13000000000000078,
-   "change_12m": -0.3599999999999999,
+   "change_1m": -0.17000000000000082,
+   "change_12m": -0.4200000000000004,
    "spark": [
     0.7399999999999998,
     0.5900000000000003,
@@ -140,9 +140,9 @@
     0.41000000000000014,
     0.3800000000000008,
     0.1899999999999995,
-    0.21999999999999975
+    0.17999999999999972
    ],
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "grain": "day",
    "source": "FRED, Federal Reserve Bank of St. Louis",
    "info": "The gap between long and short government yields, in percentage points. A gap below zero (an inverted curve) has often come before slowdowns."
@@ -212,12 +212,12 @@
    "region": "US",
    "name": "Gold (USD an ounce)",
    "available": true,
-   "value": 3870.800048828125,
+   "value": 3858.5,
    "kind": "level",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -5.922954214895492,
-   "change_12m": -8.62565812844971,
+   "change_1m": -6.221898165026129,
+   "change_12m": -8.91601383075422,
    "spark": [
     4745.10009765625,
     5247.89990234375,
@@ -230,7 +230,7 @@
     4186.7001953125,
     3898.89990234375,
     3665.800048828125,
-    3870.800048828125
+    3858.5
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -272,12 +272,12 @@
    "region": "US",
    "name": "VIX (fear gauge)",
    "available": true,
-   "value": 20.860000610351562,
+   "value": 20.729999542236328,
    "kind": "level",
    "unit": "",
    "change_kind": "pp",
-   "change_1m": 0.9400005340576172,
-   "change_12m": 3.9300003051757812,
+   "change_1m": 0.8099994659423828,
+   "change_12m": 3.799999237060547,
    "spark": [
     17.440000534057617,
     19.860000610351562,
@@ -290,7 +290,7 @@
     16.34000015258789,
     19.420000076293945,
     21.959999084472656,
-    20.860000610351562
+    20.729999542236328
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -332,7 +332,7 @@
    "region": "EU",
    "name": "Euro Stoxx 50 trailing P/E (via ETF)",
    "available": true,
-   "value": 17.715347,
+   "value": 17.717955,
    "kind": "ratio",
    "unit": "",
    "change_kind": null,
@@ -529,12 +529,12 @@
    "region": "EU",
    "name": "EUR/USD",
    "available": true,
-   "value": 1.089561939239502,
+   "value": 1.0893245935440063,
    "kind": "fx",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -2.25757334979928,
-   "change_12m": -6.406623282866808,
+   "change_1m": -2.278865158366783,
+   "change_12m": -6.427011279446626,
    "spark": [
     1.19657301902771,
     1.1803030967712402,
@@ -547,7 +547,7 @@
     1.134082555770874,
     1.1182805299758911,
     1.0933263301849365,
-    1.089561939239502
+    1.0893245935440063
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -559,12 +559,12 @@
    "region": "EU",
    "name": "Brent oil (EUR a barrel)",
    "available": true,
-   "value": 80.82146997540895,
+   "value": 80.9308852334728,
    "kind": "level",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -2.6748033876520916,
-   "change_12m": 51.90160455752615,
+   "change_1m": -2.543045557626289,
+   "change_12m": 52.10724735600569,
    "spark": [
     59.07704863581687,
     61.40795830766279,
@@ -577,7 +577,7 @@
     91.2896492874137,
     105.19721683090076,
     87.49446621845141,
-    80.82146997540895
+    80.9308852334728
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -589,12 +589,12 @@
    "region": "EU",
    "name": "Gold (EUR an ounce)",
    "available": true,
-   "value": 3552.6204701403994,
+   "value": 3542.1030819168086,
    "kind": "level",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -3.7500407864988206,
-   "change_12m": -2.37093149474612,
+   "change_1m": -4.034984871030645,
+   "change_12m": -2.6599583761728107,
    "spark": [
     3965.5750398851037,
     4446.230732342871,
@@ -607,7 +607,7 @@
     3691.706722767338,
     3486.5132655290045,
     3352.887374630458,
-    3552.6204701403994
+    3542.1030819168086
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -649,7 +649,7 @@
    "region": "IN",
    "name": "Nifty 50 trailing P/E (via ETF)",
    "available": true,
-   "value": 22.594187,
+   "value": 22.598442,
    "kind": "ratio",
    "unit": "",
    "change_kind": null,
@@ -816,12 +816,12 @@
    "region": "IN",
    "name": "Brent oil (INR a barrel)",
    "available": true,
-   "value": 8186.937973022461,
+   "value": 8196.235540466309,
    "kind": "level",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -5.8442351915838024,
-   "change_12m": 47.02480664192974,
+   "change_1m": -5.737306376877016,
+   "change_12m": 47.19177664465559,
    "spark": [
     6502.066424560548,
     6597.854705581665,
@@ -834,7 +834,7 @@
     9921.27978302002,
     11168.741542053222,
     8829.418338012694,
-    8186.937973022461
+    8196.235540466309
    ],
    "as_of": "2026-12-09",
    "grain": "day",
@@ -846,12 +846,12 @@
    "region": "IN",
    "name": "Gold (INR an ounce)",
    "available": true,
-   "value": 359868.28053955076,
+   "value": 358724.745,
    "kind": "level",
    "unit": "",
    "change_kind": "pct",
-   "change_1m": -6.884457078237361,
-   "change_12m": -5.5053107475191325,
+   "change_1m": -7.180345708532743,
+   "change_12m": -5.805581822527484,
    "spark": [
     436454.3069824219,
     477716.3281103516,
@@ -864,7 +864,7 @@
     401211.4797167969,
     370161.5567285156,
     338353.3445068359,
-    359868.28053955076
+    358724.745
    ],
    "as_of": "2026-12-09",
    "grain": "day",

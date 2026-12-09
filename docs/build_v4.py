@@ -56,6 +56,11 @@ _SNAKE = _re.compile(r"\b[A-Za-z0-9]+_[A-Za-z0-9_]+\b")
 _NUM = _re.compile(r"(?<![\w.])[+\-−]?\d+(?:\.\d+)?%?(?![\w.])")
 
 
+PUBLIC_NAMES = [("Clock rules strategy", "cycle-based tilt"), ("Clock rules", "cycle-based tilt"), ("Buy-and-hold", "base portfolio"),
+                ("AI ranking, with safety gate", "AI-guided tilt (record-checked)"), ("AI ranking, always on", "AI-guided tilt (always on)"),
+                ("safety gate", "safety check"), ("strategic mix", "base portfolio")]
+
+
 def public_text(s):
     """Plain text for the site: no table or decision codes, no snake_case file names, no embedded numbers (the numbers
     are shown from their own fields, through the formatter). Years are kept."""
@@ -67,6 +72,8 @@ def public_text(s):
            .replace("output-gap claims O1 to O12", "the twelve output-gap claims")
            .replace("computed in CP6d", "not yet computed")
            .replace("(CP6d)", "").replace("in CP6d", "later"))
+    for old, new in PUBLIC_NAMES:
+        s = s.replace(old, new)
     s = re.sub(r"\b[BCO]\d{1,2}\b(?: to [BCO]\d{1,2}\b)?", "", s)
     code = r"(?:\bD\d{1,3}[a-z]?\b|\bt\d{1,3}[a-z]?(?:_[A-Za-z0-9]+)*\b|\bv[123]\b|\bS\d{1,2}\b|\bCP\d+\b|_[A-Za-z0-9_]+)"
     out = _re.sub(r"\([^()]*" + code + r"[^()]*\)", "", s)       # parenthetical that names a code: drop it whole
@@ -153,7 +160,7 @@ def build_landing(V, t64a, t71, t72):
          "rows": [row("C4", "US"), row("C4", "EU"), row("C4", "IN")], "kind": "claim"},
         {"id": "ai_ranking", "title": "The AI's asset ranking is only weakly informative",
          "ic": ens, "kind": "ic"},
-        {"id": "strategies", "title": "AI strategies do not clearly beat the strategic mix",
+        {"id": "strategies", "title": "AI-guided tilts do not clearly beat the base portfolio",
          "diffs": bal, "kind": "diff"},
         {"id": "placebo", "title": "Against shuffled data, the AI is barely better",
          "placebo": placebo, "kind": "placebo"},
@@ -457,34 +464,34 @@ def build_engine(t64a, t64b, t65, t70, t71, t72, t73, S=None):
 
 
 # ============================================================================ methods
-FOOTNOTE_INDIA = ("India stale-month fix: a corrected run zeroes the Clock tilt in months where India's growth or inflation reading "
-                  "is stale. It changes India's Balanced Clock Sharpe only in the fourth decimal (0.33975 to 0.33976). The frozen "
+FOOTNOTE_INDIA = ("India stale-month fix: a corrected run switches off the cycle-based tilt in months where India's growth or inflation reading "
+                  "is stale. It changes the Balanced Sharpe of that tilt in India only in the fourth decimal (0.33975 to 0.33976). The frozen "
                   "numbers are the ones shown; the corrected outputs are kept separately.")
 
 
-PUBLIC_STRATEGY = [
-    ("Strategic mix (rebalanced monthly)", "The frozen starting mix for each profile, held with a monthly rebalance."),
-    ("Output-gap cycle rules", "Asset weights set by the output-gap phase, the earlier human-rules strategy."),
-    ("AI model (earlier version)", "The earlier AI model, frozen; it is not re-run here."),
-    ("Clock rules", "Tilts set by the Investment Clock phase, switched off where its claim fails."),
-    ("AI ranking, always on", "Tilts set by the AI ranking every month."),
-    ("AI ranking, with safety gate", "The AI ranking, applied only when the safety gate is open."),
-    ("Perfect foresight (upper bound)", "Clock rules with next month's phase known in advance. Never investable."),
-    ("Half foresight (upper bound)", "Perfect foresight in a random half of months. Never investable."),
-    ("60/40", "Sixty percent equity and forty percent government bonds."),
-    ("Diversified 60/20", "Sixty percent equity, twenty percent bonds, and five percent each of commodities, gold, alternatives and cash."),
-    ("Permanent Portfolio (Browne)", "A quarter each in equity, long bonds, gold and cash."),
-    ("All Weather (Bridgewater-style)", "Equal risk across the four phases, with borrowing allowed."),
-    ("1/N", "Equal weight across the asset classes."),
-    ("Risk parity", "Equal risk contribution from each asset class."),
+# One shared glossary: the Methods table and every (i) pop-up on the site read this list.
+GLOSSARY = [
+    ("Your base portfolio", "The long-term mix for your profile, rebalanced monthly.", ["Your base portfolio", "base portfolio"]),
+    ("Cycle-based tilt", "Moves the base portfolio toward the asset the Investment Clock favours in the current growth and inflation phase, within your limits.", ["Cycle-based tilt"]),
+    ("AI-guided tilt (record-checked)", "Moves the base portfolio by the AI's ranking of assets, but only in months when the AI's past 36-month record passed a test; otherwise it keeps the base portfolio.", ["AI-guided tilt (record-checked)"]),
+    ("AI-guided tilt (always on)", "Moves the base portfolio by the AI's ranking of assets every month, whatever its past record.", ["AI-guided tilt (always on)"]),
+    ("Output-gap cycle rules", "Asset weights set by where the economy sits in its output-gap cycle, the earlier rule-based strategy.", ["Output-gap cycle rules", "output-gap cycle rules"]),
+    ("Permanent Portfolio (Browne)", "A quarter each in equities, long government bonds, gold and cash.", ["Permanent Portfolio (Browne)", "Permanent Portfolio"]),
+    ("All Weather (Bridgewater-style)", "Weights set so each of the four growth and inflation environments carries equal risk, with borrowing allowed.", ["All Weather (Bridgewater-style)"]),
+    ("60/40", "Sixty percent equity and forty percent government bonds.", ["60/40"]),
+    ("Diversified 60/20", "Sixty percent equity, twenty percent bonds, and five percent each of commodities, gold, alternatives and cash.", ["Diversified 60/20"]),
+    ("Equal weight (1/N)", "The same weight in every asset class.", ["Equal weight (1/N)"]),
+    ("Risk parity", "Each asset class contributes the same amount of risk.", ["Risk parity"]),
+    ("Perfect foresight (upper bound)", "The cycle-based tilt with next month's phase known in advance. Nobody can invest this way.", ["Perfect foresight (upper bound)"]),
+    ("Half foresight (upper bound)", "Perfect foresight in a random half of months. Nobody can invest this way.", ["Half foresight (upper bound)"]),
+    ("AI model (earlier version)", "The earlier AI model, kept as it was; it is not run again here.", ["AI model (earlier version)"]),
 ]
-
 
 def methods():
     return {
         "footnote": FOOTNOTE_INDIA,
         "europe_placebo": {"table": 30, "full_precision": 31},   # D86: one shuffled run moved by rounding; frozen table kept
-        "strategies": [{"name": a, "what": b} for a, b in PUBLIC_STRATEGY],
+        "strategies": [{"name": a, "what": b, "match": m} for a, b, m in GLOSSARY],
         "assets": [{"name": ASSET_PUBLIC[k]} for k in ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"]],
         "phases": [{"name": DISPLAY[q], "clock": CLOCK_TERM[q]} for q in QUADS],
     }
@@ -588,9 +595,9 @@ def build_charts(S, t70):
         for p in PROFILES:
             res = frozen[(r, p)]
             series = {
-                "Strategic mix": res["Buy-and-hold"],
-                "Clock rules": res["Clock rules"],
-                "AI with safety gate": res["AI ranking, with safety gate"],
+                "Your base portfolio": res["Buy-and-hold"],
+                "Cycle-based tilt": res["Clock rules"],
+                "AI-guided tilt (record-checked)": res["AI ranking, with safety gate"],
                 "Output-gap cycle rules": v2[(r, p, "S1")],
                 "Permanent Portfolio (Browne)": v2[(r, "Benchmark", "Permanent")],
                 "All Weather (Bridgewater-style)": res["All Weather (Bridgewater-style)"],

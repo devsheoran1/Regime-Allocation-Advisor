@@ -180,3 +180,9 @@ tr.basel td{border-top:2px solid var(--edge);font-style:italic}
 .quad{height:84px;border-radius:12px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:15px}
 .quad.on{background:var(--tint);border-color:var(--accent)}
 @media (max-width:760px){.explorer{grid-template-columns:1fr}}
+
+/* strategy-name pop-ups */
+.gl{white-space:normal}
+.gi{border:0;background:none;color:var(--accent);font-size:.82em;line-height:1;padding:0 0 0 3px;cursor:pointer;vertical-align:baseline;font-weight:400}
+#gpop{position:absolute;z-index:30;background:#fff;color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;font-weight:400;text-transform:none;letter-spacing:0;box-shadow:0 8px 24px rgba(20,23,28,.16)}
+#gpop p{margin-top:4px}

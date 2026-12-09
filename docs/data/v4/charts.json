@@ -1,7 +1,7 @@
 {
  "wealth": {
   "US|Conservative": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -509,7 +509,7 @@
      3.618915
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -1017,7 +1017,7 @@
      3.750153
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -3051,7 +3051,7 @@
    }
   },
   "US|Balanced": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -3559,7 +3559,7 @@
      4.886443
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -4067,7 +4067,7 @@
      5.010767
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -6101,7 +6101,7 @@
    }
   },
   "US|Growth": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -6609,7 +6609,7 @@
      6.28568
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -7117,7 +7117,7 @@
      6.448056
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -9151,7 +9151,7 @@
    }
   },
   "US|Aggressive": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -9659,7 +9659,7 @@
      6.920843
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -10167,7 +10167,7 @@
      6.898706
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -12201,7 +12201,7 @@
    }
   },
   "EU|Conservative": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -12709,7 +12709,7 @@
      2.373058
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -13217,7 +13217,7 @@
      2.527327
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -15251,7 +15251,7 @@
    }
   },
   "EU|Balanced": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -15759,7 +15759,7 @@
      2.864653
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -16267,7 +16267,7 @@
      3.053123
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -18301,7 +18301,7 @@
    }
   },
   "EU|Growth": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -18809,7 +18809,7 @@
      3.359346
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -19317,7 +19317,7 @@
      3.583897
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -21351,7 +21351,7 @@
    }
   },
   "EU|Aggressive": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -21859,7 +21859,7 @@
      3.596699
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -22367,7 +22367,7 @@
      3.788304
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -24401,7 +24401,7 @@
    }
   },
   "IN|Conservative": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -24909,7 +24909,7 @@
      5.775785
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -25417,7 +25417,7 @@
      5.391969
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -27451,7 +27451,7 @@
    }
   },
   "IN|Balanced": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -27959,7 +27959,7 @@
      6.628941
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -28467,7 +28467,7 @@
      6.038844
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -30501,7 +30501,7 @@
    }
   },
   "IN|Growth": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -31009,7 +31009,7 @@
      7.753435
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -31517,7 +31517,7 @@
      7.094103
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",
@@ -33551,7 +33551,7 @@
    }
   },
   "IN|Aggressive": {
-   "Strategic mix": {
+   "Your base portfolio": {
     "months": [
      "2006-01",
      "2006-02",
@@ -34059,7 +34059,7 @@
      8.789811
     ]
    },
-   "Clock rules": {
+   "Cycle-based tilt": {
     "months": [
      "2006-01",
      "2006-02",
@@ -34567,7 +34567,7 @@
      7.819044
     ]
    },
-   "AI with safety gate": {
+   "AI-guided tilt (record-checked)": {
     "months": [
      "2006-01",
      "2006-02",

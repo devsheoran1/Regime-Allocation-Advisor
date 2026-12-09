@@ -24,7 +24,7 @@
     "S",
     "T"
    ],
-   "our_test": "Claims (asset against its own average in each phase, interval); the Clock rules strategy trades the mapping.",
+   "our_test": "Claims (asset against its own average in each phase, interval); the cycle-based tilt trades the mapping.",
    "tests": [
     {
      "id": "C1",
