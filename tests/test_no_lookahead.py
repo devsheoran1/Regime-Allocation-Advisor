@@ -143,6 +143,65 @@ def run_v2(t=T):
     return fails
 
 
+def run_v3(t=T):
+    """v3 (DECISIONS D70-D81): every v3 feature, model score, gate state, quadrant verdict and strategy weight dated <= t
+    must be unchanged when everything published after t is replaced by noise (v2 bundle, BIS and Eurostat, OECD CLI)."""
+    from src import v3_features as F, v3_engine as E, v3_strategies as ST, v3_study as V3
+    from src.v2_study import signals_v2
+    from src import v2_data as V
+    B = V.load_bundle_v2(load_bundle())
+    ex = F.load_extra()
+    A = signals_v2(B)
+    Pb = signals_v2(perturb(B, t))
+    exb = F.perturb_extra(ex, t)
+    FA, FB = F.build(A, ex), F.build(Pb, exb)
+    fails = []
+    dd = A["dd"][A["dd"] <= t]
+    od = [i for i, d in enumerate(A["dd"]) if d in set(A["od"]) and d <= t]
+    od_dates = A["dd"][od]
+    for r in V.REGIONS:
+        _cmp(_num(FA["date"][r]).loc[dd], _num(FB["date"][r]).loc[dd], f"v3 date features {r}", fails, tol=1e-9)
+        for k in FA["asset"][r]:
+            _cmp(FA["asset"][r][k].loc[dd], FB["asset"][r][k].loc[dd], f"v3 asset feature {k} {r}", fails, tol=1e-9)
+    kinds = ["ridge", "gbm"]
+    for ri, r in enumerate(V.REGIONS):
+        PA, PB = E.Panel(A, FA, r, 3), E.Panel(Pb, FB, r, 3)
+        ens = []
+        for mi, k in enumerate(kinds):
+            sa, *_ = E.walk_forward(PA, k, ri, mi, od)
+            sb, *_ = E.walk_forward(PB, k, ri, mi, od)
+            ens.append((sa, sb))
+            _cmp(pd.DataFrame(sa[od]), pd.DataFrame(sb[od]), f"v3 model scores {k} {r} (dates <= t)", fails, tol=1e-7)
+        ea, eb = E.ensemble([x[0] for x in ens]), E.ensemble([x[1] for x in ens])
+        _cmp(pd.DataFrame(ea[od]), pd.DataFrame(eb[od]), f"v3 ensemble scores {r}", fails, tol=1e-7)
+        cva, cvb = ST.ClockVerdicts(A, r), ST.ClockVerdicts(Pb, r)
+        for d in od_dates:
+            if cva.at(d) != cvb.at(d):
+                fails.append(f"clock verdicts {r} {d.date()}")
+                break
+        else:
+            print(f"  {'v3 Clock verdicts ' + r + ' (every decision date)':55s} OK")
+        for p in ["Balanced"]:
+            Wa = ST.weights_frame(A, r, p, od_dates, lambda d: ST.clock_score({q: float(A["mac"]["quadrants"][r].loc[d, f"p_{q}"]) for q in ST.QUADS}, set()))
+            Wb = ST.weights_frame(Pb, r, p, od_dates, lambda d: ST.clock_score({q: float(Pb["mac"]["quadrants"][r].loc[d, f"p_{q}"]) for q in ST.QUADS}, set()))
+            _cmp(Wa, Wb, f"v3 Clock weights {r} {p}", fails, tol=1e-9)
+            ga = ST.all_weather(A, r, p, od_dates, levered=True)[0]
+            gb = ST.all_weather(Pb, r, p, od_dates, levered=True)[0]
+            _cmp(ga, gb, f"v3 All Weather weights {r} {p}", fails, tol=1e-9)
+            Ga = {d: ST.gate_open(E.ic_series(PA, ea, od).dropna(), d, A["dd"]) for d in od_dates}
+            Gb = {d: ST.gate_open(E.ic_series(PB, eb, od).dropna(), d, Pb["dd"]) for d in od_dates}
+            same = all(Ga[d] == Gb[d] for d in od_dates)
+            print(f"  {'v3 safety gate states ' + r:55s} {'OK' if same else 'FAIL'}")
+            if not same:
+                fails.append(f"gate {r}")
+    later = A["dd"][A["dd"] > t]
+    moved = not np.allclose(FA["date"]["US"].loc[later, "p_turb"].values, FB["date"]["US"].loc[later, "p_turb"].values, equal_nan=True)
+    print(f"  {'sanity: v3 features after t DO change':55s} {'OK' if moved else 'FAIL'}")
+    if not moved:
+        fails.append("v3 perturbation had no effect")
+    return fails
+
+
 def test_no_lookahead():
     assert run() == []
 
@@ -152,6 +211,6 @@ def test_no_lookahead_v2():
 
 
 if __name__ == "__main__":
-    f = run_v2() if "--v2" in sys.argv else run()
+    f = run_v3() if "--v3" in sys.argv else (run_v2() if "--v2" in sys.argv else run())
     print("\nNO-LOOK-AHEAD TEST:", "PASSED" if not f else f"FAILED: {f}")
     sys.exit(1 if f else 0)

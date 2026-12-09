@@ -1,0 +1,85 @@
+variant,SR monthly
+v3 | US | Conservative | Clock rules,0.19572114369020907
+"v3 | US | Conservative | AI ranking, always on",0.19196459409760527
+"v3 | US | Conservative | AI ranking, with safety gate",0.194051335013814
+v3 | US | Conservative | Perfect foresight (upper bound),0.1978713867322147
+v3 | US | Conservative | Half foresight (upper bound),0.1959567323330038
+v3 | US | Conservative | All Weather (Bridgewater-style),0.1336229892135858
+"v3 | US | Conservative | All Weather (Bridgewater-style), unlevered",0.14780242612103814
+v3 | US | Balanced | Clock rules,0.19234988755176724
+"v3 | US | Balanced | AI ranking, always on",0.18772567141401444
+"v3 | US | Balanced | AI ranking, with safety gate",0.19042774253097478
+v3 | US | Balanced | Perfect foresight (upper bound),0.19575878313431355
+v3 | US | Balanced | Half foresight (upper bound),0.1933042831984453
+v3 | US | Balanced | All Weather (Bridgewater-style),0.13960244458892235
+"v3 | US | Balanced | All Weather (Bridgewater-style), unlevered",0.157535450250011
+v3 | US | Growth | Clock rules,0.183844151748207
+"v3 | US | Growth | AI ranking, always on",0.17971195115377778
+"v3 | US | Growth | AI ranking, with safety gate",0.17962856904333174
+v3 | US | Growth | Perfect foresight (upper bound),0.18640365331130151
+v3 | US | Growth | Half foresight (upper bound),0.1844698969035328
+v3 | US | Growth | All Weather (Bridgewater-style),0.14845905466792078
+"v3 | US | Growth | All Weather (Bridgewater-style), unlevered",0.157535450250011
+v3 | US | Aggressive | Clock rules,0.18391646144767784
+"v3 | US | Aggressive | AI ranking, always on",0.1781791830921027
+"v3 | US | Aggressive | AI ranking, with safety gate",0.1780530333142314
+v3 | US | Aggressive | Perfect foresight (upper bound),0.18741393934980913
+v3 | US | Aggressive | Half foresight (upper bound),0.1849405876795837
+v3 | US | Aggressive | All Weather (Bridgewater-style),0.15034171656379844
+"v3 | US | Aggressive | All Weather (Bridgewater-style), unlevered",0.157535450250011
+v3 | EU | Conservative | Clock rules,0.1585865863575066
+"v3 | EU | Conservative | AI ranking, always on",0.15755539188871504
+"v3 | EU | Conservative | AI ranking, with safety gate",0.14423311614151366
+v3 | EU | Conservative | Perfect foresight (upper bound),0.1487525051264083
+v3 | EU | Conservative | Half foresight (upper bound),0.15331309681153074
+v3 | EU | Conservative | All Weather (Bridgewater-style),0.11168275002968035
+"v3 | EU | Conservative | All Weather (Bridgewater-style), unlevered",0.12482266343146388
+v3 | EU | Balanced | Clock rules,0.14977094238144545
+"v3 | EU | Balanced | AI ranking, always on",0.15365000700334078
+"v3 | EU | Balanced | AI ranking, with safety gate",0.1369985503033027
+v3 | EU | Balanced | Perfect foresight (upper bound),0.14393037608810894
+v3 | EU | Balanced | Half foresight (upper bound),0.1467502851873098
+v3 | EU | Balanced | All Weather (Bridgewater-style),0.1127661361350054
+"v3 | EU | Balanced | All Weather (Bridgewater-style), unlevered",0.12482266343146388
+v3 | EU | Growth | Clock rules,0.14094414043026346
+"v3 | EU | Growth | AI ranking, always on",0.14368315125818287
+"v3 | EU | Growth | AI ranking, with safety gate",0.13049886714961983
+v3 | EU | Growth | Perfect foresight (upper bound),0.1367189589604549
+v3 | EU | Growth | Half foresight (upper bound),0.13869388988456677
+v3 | EU | Growth | All Weather (Bridgewater-style),0.1127661361350054
+"v3 | EU | Growth | All Weather (Bridgewater-style), unlevered",0.12482266343146388
+v3 | EU | Aggressive | Clock rules,0.14181783208177035
+"v3 | EU | Aggressive | AI ranking, always on",0.14596995457954176
+"v3 | EU | Aggressive | AI ranking, with safety gate",0.13020814145920934
+v3 | EU | Aggressive | Perfect foresight (upper bound),0.1409035150884597
+v3 | EU | Aggressive | Half foresight (upper bound),0.1411102566768688
+v3 | EU | Aggressive | All Weather (Bridgewater-style),0.1127661361350054
+"v3 | EU | Aggressive | All Weather (Bridgewater-style), unlevered",0.12482266343146388
+v3 | IN | Conservative | Clock rules,0.10328966559701992
+"v3 | IN | Conservative | AI ranking, always on",0.11606324843138457
+"v3 | IN | Conservative | AI ranking, with safety gate",0.10808971663872104
+v3 | IN | Conservative | Perfect foresight (upper bound),0.1024202706860305
+v3 | IN | Conservative | Half foresight (upper bound),0.10323018601599229
+v3 | IN | Conservative | All Weather (Bridgewater-style),0.09388302204637244
+"v3 | IN | Conservative | All Weather (Bridgewater-style), unlevered",0.1225717236418265
+v3 | IN | Balanced | Clock rules,0.09807847725086001
+"v3 | IN | Balanced | AI ranking, always on",0.1092848545263909
+"v3 | IN | Balanced | AI ranking, with safety gate",0.10272127827849593
+v3 | IN | Balanced | Perfect foresight (upper bound),0.10766810360455509
+v3 | IN | Balanced | Half foresight (upper bound),0.10327445541407372
+v3 | IN | Balanced | All Weather (Bridgewater-style),0.11139320491930653
+"v3 | IN | Balanced | All Weather (Bridgewater-style), unlevered",0.12913895119757204
+v3 | IN | Growth | Clock rules,0.10075148175347062
+"v3 | IN | Growth | AI ranking, always on",0.10907821259209373
+"v3 | IN | Growth | AI ranking, with safety gate",0.10382104297953804
+v3 | IN | Growth | Perfect foresight (upper bound),0.1083306710523792
+v3 | IN | Growth | Half foresight (upper bound),0.10473914861194933
+v3 | IN | Growth | All Weather (Bridgewater-style),0.11786329793587012
+"v3 | IN | Growth | All Weather (Bridgewater-style), unlevered",0.13101226898969093
+v3 | IN | Aggressive | Clock rules,0.09845198015461772
+"v3 | IN | Aggressive | AI ranking, always on",0.10564241793657288
+"v3 | IN | Aggressive | AI ranking, with safety gate",0.10300452404876202
+v3 | IN | Aggressive | Perfect foresight (upper bound),0.1102258803470925
+v3 | IN | Aggressive | Half foresight (upper bound),0.10427117377873084
+v3 | IN | Aggressive | All Weather (Bridgewater-style),0.12100966256305071
+"v3 | IN | Aggressive | All Weather (Bridgewater-style), unlevered",0.13204215364051267

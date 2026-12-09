@@ -7,6 +7,7 @@
     python run_all.py --dashboard  # Part B: rebuild docs/data from the frozen v2.1 outputs (no model runs)
     python run_all.py --v2         # v2 only: regional home investors, human vs AI (outputs/v2); add --quick for 200 draws
     python run_all.py --v3         # v3 only (outputs/v3); add --quick for 200 draws
+    python run_all.py --v3-engine  # v3 AI engine and strategies (needs --v3 first); --quick: 200 draws, 10 placebo runs
     python -m tests.test_no_lookahead      # look-ahead unit test (perturbs all data after a date)
 
 Inputs : data/prices_daily.csv (created by 01_download_data.py)
@@ -323,6 +324,10 @@ def main():
     if "--rebuild-baseline" in sys.argv:
         from src.baseline import baseline_returns
         baseline_returns(rebuild=True)
+    if "--v3-engine" in sys.argv:           # v3 AI engine, strategies, decision power, placebo (outputs/v3; needs the v3 features cache)
+        from src import v3_study
+        v3_study.run(quick=QUICK)
+        return
     if "--v3" in sys.argv:                  # v3 only (post-v2 study, DECISIONS D67-D79; outputs/v3), reads the frozen v2 cache
         from src import v3_cards, v3_features, v3_quadrants, v3_tests
         v3_quadrants.run(quick=QUICK)

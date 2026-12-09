@@ -1,0 +1,1272 @@
+{
+ "label": "post-v2 study, pre-registered in commit 11e0545 (amended in 15f4ee0 and by D83/D84 before freeze)",
+ "numbers": [
+  {
+   "key": "US Balanced Buy-and-hold Sharpe",
+   "value": 0.6466,
+   "table": "t70_headline",
+   "row": "US|Balanced|Buy-and-hold",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced Buy-and-hold CAGR %",
+   "value": 7.8797,
+   "table": "t70_headline",
+   "row": "US|Balanced|Buy-and-hold",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced Buy-and-hold max DD %",
+   "value": -34.0161,
+   "table": "t70_headline",
+   "row": "US|Balanced|Buy-and-hold",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced Clock rules Sharpe",
+   "value": 0.6663,
+   "table": "t70_headline",
+   "row": "US|Balanced|Clock rules",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced Clock rules CAGR %",
+   "value": 8.0094,
+   "table": "t70_headline",
+   "row": "US|Balanced|Clock rules",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced Clock rules max DD %",
+   "value": -32.4355,
+   "table": "t70_headline",
+   "row": "US|Balanced|Clock rules",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced AI ranking, always on Sharpe",
+   "value": 0.6503,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, always on",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced AI ranking, always on CAGR %",
+   "value": 8.1199,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, always on",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced AI ranking, always on max DD %",
+   "value": -33.7012,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, always on",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced AI ranking, with safety gate Sharpe",
+   "value": 0.6597,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, with safety gate",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced AI ranking, with safety gate CAGR %",
+   "value": 8.1334,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, with safety gate",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced AI ranking, with safety gate max DD %",
+   "value": -34.0161,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI ranking, with safety gate",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced Perfect foresight (upper bound) Sharpe",
+   "value": 0.6781,
+   "table": "t70_headline",
+   "row": "US|Balanced|Perfect foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced Perfect foresight (upper bound) CAGR %",
+   "value": 8.0448,
+   "table": "t70_headline",
+   "row": "US|Balanced|Perfect foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced Perfect foresight (upper bound) max DD %",
+   "value": -32.0024,
+   "table": "t70_headline",
+   "row": "US|Balanced|Perfect foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced Half foresight (upper bound) Sharpe",
+   "value": 0.6696,
+   "table": "t70_headline",
+   "row": "US|Balanced|Half foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced Half foresight (upper bound) CAGR %",
+   "value": 7.9924,
+   "table": "t70_headline",
+   "row": "US|Balanced|Half foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced Half foresight (upper bound) max DD %",
+   "value": -32.2353,
+   "table": "t70_headline",
+   "row": "US|Balanced|Half foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced All Weather (Bridgewater-style) Sharpe",
+   "value": 0.4836,
+   "table": "t70_headline",
+   "row": "US|Balanced|All Weather (Bridgewater-style)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced All Weather (Bridgewater-style) CAGR %",
+   "value": 5.8945,
+   "table": "t70_headline",
+   "row": "US|Balanced|All Weather (Bridgewater-style)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced All Weather (Bridgewater-style) max DD %",
+   "value": -21.5096,
+   "table": "t70_headline",
+   "row": "US|Balanced|All Weather (Bridgewater-style)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced AI model (frozen v2 S2) Sharpe",
+   "value": 0.6325,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI model (frozen v2 S2)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced AI model (frozen v2 S2) CAGR %",
+   "value": 7.2461,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI model (frozen v2 S2)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced AI model (frozen v2 S2) max DD %",
+   "value": -28.2001,
+   "table": "t70_headline",
+   "row": "US|Balanced|AI model (frozen v2 S2)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US Balanced Benchmark 60/40 Sharpe",
+   "value": 0.6581,
+   "table": "t70_headline",
+   "row": "US|Balanced|Benchmark 60/40",
+   "column": "Sharpe"
+  },
+  {
+   "key": "US Balanced Benchmark 60/40 CAGR %",
+   "value": 7.6223,
+   "table": "t70_headline",
+   "row": "US|Balanced|Benchmark 60/40",
+   "column": "CAGR %"
+  },
+  {
+   "key": "US Balanced Benchmark 60/40 max DD %",
+   "value": -30.539,
+   "table": "t70_headline",
+   "row": "US|Balanced|Benchmark 60/40",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced Buy-and-hold Sharpe",
+   "value": 0.4757,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Buy-and-hold",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced Buy-and-hold CAGR %",
+   "value": 5.1604,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Buy-and-hold",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced Buy-and-hold max DD %",
+   "value": -34.6195,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Buy-and-hold",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced Clock rules Sharpe",
+   "value": 0.5188,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Clock rules",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced Clock rules CAGR %",
+   "value": 5.4812,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Clock rules",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced Clock rules max DD %",
+   "value": -30.6588,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Clock rules",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced AI ranking, always on Sharpe",
+   "value": 0.5323,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, always on",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced AI ranking, always on CAGR %",
+   "value": 5.4639,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, always on",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced AI ranking, always on max DD %",
+   "value": -31.4903,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, always on",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced AI ranking, with safety gate Sharpe",
+   "value": 0.4746,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, with safety gate",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced AI ranking, with safety gate CAGR %",
+   "value": 5.171,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, with safety gate",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced AI ranking, with safety gate max DD %",
+   "value": -34.6195,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI ranking, with safety gate",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced Perfect foresight (upper bound) Sharpe",
+   "value": 0.4986,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Perfect foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced Perfect foresight (upper bound) CAGR %",
+   "value": 5.2855,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Perfect foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced Perfect foresight (upper bound) max DD %",
+   "value": -28.7476,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Perfect foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced Half foresight (upper bound) Sharpe",
+   "value": 0.5084,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Half foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced Half foresight (upper bound) CAGR %",
+   "value": 5.3774,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Half foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced Half foresight (upper bound) max DD %",
+   "value": -29.6925,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Half foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced All Weather (Bridgewater-style) Sharpe",
+   "value": 0.3906,
+   "table": "t70_headline",
+   "row": "EU|Balanced|All Weather (Bridgewater-style)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced All Weather (Bridgewater-style) CAGR %",
+   "value": 3.4646,
+   "table": "t70_headline",
+   "row": "EU|Balanced|All Weather (Bridgewater-style)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced All Weather (Bridgewater-style) max DD %",
+   "value": -14.7179,
+   "table": "t70_headline",
+   "row": "EU|Balanced|All Weather (Bridgewater-style)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced AI model (frozen v2 S2) Sharpe",
+   "value": 0.4554,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI model (frozen v2 S2)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced AI model (frozen v2 S2) CAGR %",
+   "value": 4.789,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI model (frozen v2 S2)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced AI model (frozen v2 S2) max DD %",
+   "value": -31.02,
+   "table": "t70_headline",
+   "row": "EU|Balanced|AI model (frozen v2 S2)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "EU Balanced Benchmark 60/40 Sharpe",
+   "value": 0.4132,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Benchmark 60/40",
+   "column": "Sharpe"
+  },
+  {
+   "key": "EU Balanced Benchmark 60/40 CAGR %",
+   "value": 4.4691,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Benchmark 60/40",
+   "column": "CAGR %"
+  },
+  {
+   "key": "EU Balanced Benchmark 60/40 max DD %",
+   "value": -32.7469,
+   "table": "t70_headline",
+   "row": "EU|Balanced|Benchmark 60/40",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced Buy-and-hold Sharpe",
+   "value": 0.3746,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Buy-and-hold",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced Buy-and-hold CAGR %",
+   "value": 9.4642,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Buy-and-hold",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced Buy-and-hold max DD %",
+   "value": -24.8119,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Buy-and-hold",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced Clock rules Sharpe",
+   "value": 0.3398,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Clock rules",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced Clock rules CAGR %",
+   "value": 8.9774,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Clock rules",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced Clock rules max DD %",
+   "value": -22.9908,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Clock rules",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced AI ranking, always on Sharpe",
+   "value": 0.3786,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, always on",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced AI ranking, always on CAGR %",
+   "value": 9.8275,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, always on",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced AI ranking, always on max DD %",
+   "value": -24.8119,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, always on",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced AI ranking, with safety gate Sharpe",
+   "value": 0.3558,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, with safety gate",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced AI ranking, with safety gate CAGR %",
+   "value": 9.3607,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, with safety gate",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced AI ranking, with safety gate max DD %",
+   "value": -24.8119,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI ranking, with safety gate",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced Perfect foresight (upper bound) Sharpe",
+   "value": 0.373,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Perfect foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced Perfect foresight (upper bound) CAGR %",
+   "value": 9.1833,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Perfect foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced Perfect foresight (upper bound) max DD %",
+   "value": -16.1386,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Perfect foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced Half foresight (upper bound) Sharpe",
+   "value": 0.3578,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Half foresight (upper bound)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced Half foresight (upper bound) CAGR %",
+   "value": 9.0817,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Half foresight (upper bound)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced Half foresight (upper bound) max DD %",
+   "value": -19.6329,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Half foresight (upper bound)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced All Weather (Bridgewater-style) Sharpe",
+   "value": 0.3859,
+   "table": "t70_headline",
+   "row": "IN|Balanced|All Weather (Bridgewater-style)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced All Weather (Bridgewater-style) CAGR %",
+   "value": 8.9855,
+   "table": "t70_headline",
+   "row": "IN|Balanced|All Weather (Bridgewater-style)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced All Weather (Bridgewater-style) max DD %",
+   "value": -9.2707,
+   "table": "t70_headline",
+   "row": "IN|Balanced|All Weather (Bridgewater-style)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced AI model (frozen v2 S2) Sharpe",
+   "value": 0.3251,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI model (frozen v2 S2)",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced AI model (frozen v2 S2) CAGR %",
+   "value": 8.926,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI model (frozen v2 S2)",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced AI model (frozen v2 S2) max DD %",
+   "value": -24.8185,
+   "table": "t70_headline",
+   "row": "IN|Balanced|AI model (frozen v2 S2)",
+   "column": "Max DD %"
+  },
+  {
+   "key": "IN Balanced Benchmark 60/40 Sharpe",
+   "value": 0.3333,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Benchmark 60/40",
+   "column": "Sharpe"
+  },
+  {
+   "key": "IN Balanced Benchmark 60/40 CAGR %",
+   "value": 10.1624,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Benchmark 60/40",
+   "column": "CAGR %"
+  },
+  {
+   "key": "IN Balanced Benchmark 60/40 max DD %",
+   "value": -36.3358,
+   "table": "t70_headline",
+   "row": "IN|Balanced|Benchmark 60/40",
+   "column": "Max DD %"
+  },
+  {
+   "key": "US ridge mean rank IC (3m)",
+   "value": 0.0462,
+   "table": "t64a_ic_by_model",
+   "row": "US|ridge",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "US ridge NW t (lag 2)",
+   "value": 0.9695,
+   "table": "t64a_ic_by_model",
+   "row": "US|ridge",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "US gbm mean rank IC (3m)",
+   "value": 0.0968,
+   "table": "t64a_ic_by_model",
+   "row": "US|gbm",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "US gbm NW t (lag 2)",
+   "value": 1.9714,
+   "table": "t64a_ic_by_model",
+   "row": "US|gbm",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "US rf mean rank IC (3m)",
+   "value": 0.0414,
+   "table": "t64a_ic_by_model",
+   "row": "US|rf",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "US rf NW t (lag 2)",
+   "value": 0.8524,
+   "table": "t64a_ic_by_model",
+   "row": "US|rf",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "US mlp mean rank IC (3m)",
+   "value": 0.0876,
+   "table": "t64a_ic_by_model",
+   "row": "US|mlp",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "US mlp NW t (lag 2)",
+   "value": 2.1895,
+   "table": "t64a_ic_by_model",
+   "row": "US|mlp",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "US ensemble mean rank IC (3m)",
+   "value": 0.0787,
+   "table": "t64a_ic_by_model",
+   "row": "US|ensemble",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "US ensemble NW t (lag 2)",
+   "value": 1.7415,
+   "table": "t64a_ic_by_model",
+   "row": "US|ensemble",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "EU ridge mean rank IC (3m)",
+   "value": -0.006,
+   "table": "t64a_ic_by_model",
+   "row": "EU|ridge",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "EU ridge NW t (lag 2)",
+   "value": -0.1415,
+   "table": "t64a_ic_by_model",
+   "row": "EU|ridge",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "EU gbm mean rank IC (3m)",
+   "value": -0.0311,
+   "table": "t64a_ic_by_model",
+   "row": "EU|gbm",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "EU gbm NW t (lag 2)",
+   "value": -0.7399,
+   "table": "t64a_ic_by_model",
+   "row": "EU|gbm",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "EU rf mean rank IC (3m)",
+   "value": 0.0084,
+   "table": "t64a_ic_by_model",
+   "row": "EU|rf",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "EU rf NW t (lag 2)",
+   "value": 0.2037,
+   "table": "t64a_ic_by_model",
+   "row": "EU|rf",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "EU mlp mean rank IC (3m)",
+   "value": -0.0293,
+   "table": "t64a_ic_by_model",
+   "row": "EU|mlp",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "EU mlp NW t (lag 2)",
+   "value": -0.7204,
+   "table": "t64a_ic_by_model",
+   "row": "EU|mlp",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "EU ensemble mean rank IC (3m)",
+   "value": -0.0084,
+   "table": "t64a_ic_by_model",
+   "row": "EU|ensemble",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "EU ensemble NW t (lag 2)",
+   "value": -0.1885,
+   "table": "t64a_ic_by_model",
+   "row": "EU|ensemble",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "IN ridge mean rank IC (3m)",
+   "value": 0.0883,
+   "table": "t64a_ic_by_model",
+   "row": "IN|ridge",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "IN ridge NW t (lag 2)",
+   "value": 1.8042,
+   "table": "t64a_ic_by_model",
+   "row": "IN|ridge",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "IN gbm mean rank IC (3m)",
+   "value": 0.0009,
+   "table": "t64a_ic_by_model",
+   "row": "IN|gbm",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "IN gbm NW t (lag 2)",
+   "value": 0.0224,
+   "table": "t64a_ic_by_model",
+   "row": "IN|gbm",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "IN rf mean rank IC (3m)",
+   "value": 0.0326,
+   "table": "t64a_ic_by_model",
+   "row": "IN|rf",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "IN rf NW t (lag 2)",
+   "value": 0.7532,
+   "table": "t64a_ic_by_model",
+   "row": "IN|rf",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "IN mlp mean rank IC (3m)",
+   "value": 0.015,
+   "table": "t64a_ic_by_model",
+   "row": "IN|mlp",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "IN mlp NW t (lag 2)",
+   "value": 0.3494,
+   "table": "t64a_ic_by_model",
+   "row": "IN|mlp",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "IN ensemble mean rank IC (3m)",
+   "value": 0.0606,
+   "table": "t64a_ic_by_model",
+   "row": "IN|ensemble",
+   "column": "mean rank IC"
+  },
+  {
+   "key": "IN ensemble NW t (lag 2)",
+   "value": 1.269,
+   "table": "t64a_ic_by_model",
+   "row": "IN|ensemble",
+   "column": "NW t (lag 2)"
+  },
+  {
+   "key": "US Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0522,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "US Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.055,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "US Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0198,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "US Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0488,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "US Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0119,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "US Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0417,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "US Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% low",
+   "value": -0.0389,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "US Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% high",
+   "value": 0.1508,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "US Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% low",
+   "value": -0.0297,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "US Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% high",
+   "value": 0.0517,
+   "table": "t71_bootstrap",
+   "row": "US|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0276,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "EU Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.1299,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0216,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "EU Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0161,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0109,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "EU Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0901,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% low",
+   "value": -0.0993,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "EU Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% high",
+   "value": 0.0102,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% low",
+   "value": -0.1276,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "EU Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% high",
+   "value": 0.0218,
+   "table": "t71_bootstrap",
+   "row": "EU|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "IN Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.066,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "IN Balanced: AI ranking, always on minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0665,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, always on minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "IN Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0503,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "IN Balanced: AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0015,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, with safety gate minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "IN Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% low",
+   "value": -0.0746,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "IN Balanced: Clock rules minus Buy-and-hold (frozen v2 S0) Sharpe diff 90% high",
+   "value": 0.0094,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|Clock rules minus Buy-and-hold (frozen v2 S0)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "IN Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% low",
+   "value": -0.1722,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "IN Balanced: Clock rules minus Output-gap cycle rules (frozen v2 S1) Sharpe diff 90% high",
+   "value": 0.0199,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|Clock rules minus Output-gap cycle rules (frozen v2 S1)",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "IN Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% low",
+   "value": -0.0848,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% low"
+  },
+  {
+   "key": "IN Balanced: AI ranking, with safety gate minus AI ranking, always on Sharpe diff 90% high",
+   "value": 0.0412,
+   "table": "t71_bootstrap",
+   "row": "IN|Balanced|AI ranking, with safety gate minus AI ranking, always on",
+   "column": "Sharpe 90% high"
+  },
+  {
+   "key": "EU placebo mean rank IC (100 runs)",
+   "value": 0.0055,
+   "table": "t72_placebo",
+   "row": "EU",
+   "column": "mean"
+  },
+  {
+   "key": "EU placebo sd",
+   "value": 0.0491,
+   "table": "t72_placebo",
+   "row": "EU",
+   "column": "std"
+  },
+  {
+   "key": "EU real ridge+GBM IC percentile in placebo",
+   "value": 30.0,
+   "table": "t72_placebo",
+   "row": "EU",
+   "column": "real IC percentile in placebo"
+  },
+  {
+   "key": "IN placebo mean rank IC (100 runs)",
+   "value": 0.0021,
+   "table": "t72_placebo",
+   "row": "IN",
+   "column": "mean"
+  },
+  {
+   "key": "IN placebo sd",
+   "value": 0.0493,
+   "table": "t72_placebo",
+   "row": "IN",
+   "column": "std"
+  },
+  {
+   "key": "IN real ridge+GBM IC percentile in placebo",
+   "value": 81.0,
+   "table": "t72_placebo",
+   "row": "IN",
+   "column": "real IC percentile in placebo"
+  },
+  {
+   "key": "US placebo mean rank IC (100 runs)",
+   "value": -0.0118,
+   "table": "t72_placebo",
+   "row": "US",
+   "column": "mean"
+  },
+  {
+   "key": "US placebo sd",
+   "value": 0.0494,
+   "table": "t72_placebo",
+   "row": "US",
+   "column": "std"
+  },
+  {
+   "key": "US real ridge+GBM IC percentile in placebo",
+   "value": 95.0,
+   "table": "t72_placebo",
+   "row": "US",
+   "column": "real IC percentile in placebo"
+  },
+  {
+   "key": "US Balanced Clock rules Deflated Sharpe probability",
+   "value": 0.8843,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|Clock rules",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced AI ranking, always on Deflated Sharpe probability",
+   "value": 0.8689,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|AI ranking, always on",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced AI ranking, with safety gate Deflated Sharpe probability",
+   "value": 0.8781,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|AI ranking, with safety gate",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced Perfect foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.8919,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|Perfect foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced Half foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.886,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|Half foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced All Weather (Bridgewater-style) Deflated Sharpe probability",
+   "value": 0.6627,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|All Weather (Bridgewater-style)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced All Weather (Bridgewater-style), unlevered Deflated Sharpe probability",
+   "value": 0.754,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|All Weather (Bridgewater-style), unlevered",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "US Balanced Buy-and-hold (frozen v2 S0) Deflated Sharpe probability",
+   "value": 0.8658,
+   "table": "t73_deflated_sharpe",
+   "row": "US|Balanced|Buy-and-hold (frozen v2 S0)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced Clock rules Deflated Sharpe probability",
+   "value": 0.7203,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|Clock rules",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced AI ranking, always on Deflated Sharpe probability",
+   "value": 0.7416,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|AI ranking, always on",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced AI ranking, with safety gate Deflated Sharpe probability",
+   "value": 0.6514,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|AI ranking, with safety gate",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced Perfect foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.6891,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|Perfect foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced Half foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.7043,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|Half foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced All Weather (Bridgewater-style) Deflated Sharpe probability",
+   "value": 0.5093,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|All Weather (Bridgewater-style)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced All Weather (Bridgewater-style), unlevered Deflated Sharpe probability",
+   "value": 0.5828,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|All Weather (Bridgewater-style), unlevered",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "EU Balanced Buy-and-hold (frozen v2 S0) Deflated Sharpe probability",
+   "value": 0.6532,
+   "table": "t73_deflated_sharpe",
+   "row": "EU|Balanced|Buy-and-hold (frozen v2 S0)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced Clock rules Deflated Sharpe probability",
+   "value": 0.4193,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|Clock rules",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced AI ranking, always on Deflated Sharpe probability",
+   "value": 0.4879,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|AI ranking, always on",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced AI ranking, with safety gate Deflated Sharpe probability",
+   "value": 0.4477,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|AI ranking, with safety gate",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced Perfect foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.478,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|Perfect foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced Half foresight (upper bound) Deflated Sharpe probability",
+   "value": 0.4509,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|Half foresight (upper bound)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced All Weather (Bridgewater-style) Deflated Sharpe probability",
+   "value": 0.5009,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|All Weather (Bridgewater-style)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced All Weather (Bridgewater-style), unlevered Deflated Sharpe probability",
+   "value": 0.6188,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|All Weather (Bridgewater-style), unlevered",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "IN Balanced Buy-and-hold (frozen v2 S0) Deflated Sharpe probability",
+   "value": 0.4809,
+   "table": "t73_deflated_sharpe",
+   "row": "IN|Balanced|Buy-and-hold (frozen v2 S0)",
+   "column": "Deflated Sharpe probability"
+  },
+  {
+   "key": "Deflated Sharpe trial count N",
+   "value": 553.0,
+   "table": "t73_deflated_sharpe",
+   "row": "all",
+   "column": "trial count N"
+  },
+  {
+   "key": "t61 verdicts: partly (count of 69)",
+   "value": 32.0,
+   "table": "t61_framework_verdicts",
+   "row": "all",
+   "column": "verdict"
+  },
+  {
+   "key": "t61 verdicts: not supported (count of 69)",
+   "value": 19.0,
+   "table": "t61_framework_verdicts",
+   "row": "all",
+   "column": "verdict"
+  },
+  {
+   "key": "t61 verdicts: holds (count of 69)",
+   "value": 9.0,
+   "table": "t61_framework_verdicts",
+   "row": "all",
+   "column": "verdict"
+  },
+  {
+   "key": "t61 verdicts: insufficient (count of 69)",
+   "value": 6.0,
+   "table": "t61_framework_verdicts",
+   "row": "all",
+   "column": "verdict"
+  },
+  {
+   "key": "t61 verdicts: fails (count of 69)",
+   "value": 3.0,
+   "table": "t61_framework_verdicts",
+   "row": "all",
+   "column": "verdict"
+  },
+  {
+   "key": "mean of region-year gate-open shares (unweighted, 66 region-years)",
+   "value": 0.2033,
+   "table": "t64b_gate_by_year",
+   "row": "all years",
+   "column": "gate open"
+  }
+ ]
+}
