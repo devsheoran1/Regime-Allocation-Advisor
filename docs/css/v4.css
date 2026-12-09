@@ -216,3 +216,16 @@ tr.basel td{border-top:2px solid var(--edge);font-style:italic}
 .trace{margin-top:14px;font-size:13px}
 .trace summary{cursor:pointer;color:var(--accent);font-weight:600}
 .trace pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:10px;font-size:12px;max-height:320px;overflow:auto}
+
+/* Inside the AI */
+ol.rank{margin:8px 0;padding-left:22px}
+table.change{table-layout:fixed;width:100%;font-size:14px}
+table.change th,table.change td{width:20%;text-align:right;padding:9px 8px;vertical-align:middle}
+table.change th.l,table.change td.l{text-align:left}
+table.change th.barcell,table.change td.barcell{text-align:left;padding-left:20px}
+.pairbar{display:flex;flex-direction:column;gap:3px}
+.pairbar i{display:block;height:7px;border-radius:99px;min-width:2px}
+.b0,.k0{background:#B9C4D2}.b1,.k1{background:var(--accent)}
+.d-up{color:#1a7f37;font-weight:600}.d-down{color:#cf222e;font-weight:600}.d-same{color:var(--ink3)}
+.luckline{font-weight:600;font-size:15px;margin-top:8px}
+@media (max-width:760px){.g3.luck,#page .g2{grid-template-columns:1fr}table.change .barcell{display:none}table.change th,table.change td{width:auto;padding:8px 4px;font-size:13px}}

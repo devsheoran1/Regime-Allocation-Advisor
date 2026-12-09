@@ -465,17 +465,15 @@ def history(t70, r, p):
     return out
 
 
-DRIVER_RE = __import__("re").compile(r"^(.*) \[(.*)\] ([+-][0-9.]+)$")
+# "name [study; study] +0.12; ..." -- a study list can itself contain "; ", so match whole entries instead of splitting
+DRIVER_RE = re.compile(r"\s*([^;\[\]]+?) \[([^\]]*)\] ([+-][0-9.]+)(?:;|$)")
 
 
 def parse_drivers(text):
-    """'name [study] +0.12; ...' -> public drivers with the economic meaning (fixed text, never generated)."""
+    """Public drivers with the economic meaning (fixed text, never generated)."""
     out = []
-    for item in (text or "").split("; "):
-        m = DRIVER_RE.match(item.strip())
-        if not m:
-            continue
-        raw, study, coef = m.group(1), m.group(2), float(m.group(3))
+    for raw, study, coef in DRIVER_RE.findall(text or ""):
+        coef = float(coef)
         base = raw.split(" x ")[0]
         out.append({"label": pub_feature(raw), "study": study, "coef": clean(coef),
                     "meaning": FEATURE_MEANING.get(base, "")})

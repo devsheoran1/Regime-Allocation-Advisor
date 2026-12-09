@@ -458,55 +458,70 @@ async function pageToday(el) {
 }
 
 /* ============================================================================ AI */
-let AIMONTH = null;
+let AI_IDX = null;
+const ASSETS_ALL = ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"];
+const holdMonth = d => { const [y, m] = d.split("-").map(Number); return `${m === 12 ? y + 1 : y}-${String(m === 12 ? 1 : m + 1).padStart(2, "0")}`; };
+function changeTable(tilt) {
+  if (!tilt) return `<p class="note">No weights for this month.</p>`;
+  const top = Math.max(...ASSETS_ALL.map(k => Math.max(tilt.base[k], tilt.ai[k])));
+  const bar = (v, cls) => `<i class="${cls}" style="width:${(100 * v / top).toFixed(1)}%"></i>`;
+  const rows = ASSETS_ALL.map(k => {
+    const d = (tilt.ai[k] - tilt.base[k]) * 100, cls = Math.abs(d) < 0.05 ? "same" : d > 0 ? "up" : "down";
+    return `<tr><td class="l">${ASSET_LABEL[k]}</td><td>${F.weight(tilt.base[k])}</td><td>${F.weight(tilt.ai[k])}</td><td class="d-${cls}">${F.pp(d)}</td>
+      <td class="barcell"><span class="pairbar">${bar(tilt.base[k], "b0")}${bar(tilt.ai[k], "b1")}</span></td></tr>`;
+  }).join("");
+  return `<table class="change"><thead><tr><th class="l">Asset</th><th>Your base portfolio</th><th>AI-guided</th><th>Change, pp</th><th class="barcell">Side by side</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="legend"><span class="lg"><i class="k0"></i>base</span><span class="lg"><i class="k1"></i>AI-guided</span><span class="muted">pp means percentage points.</span></p>`;
+}
 async function pageAI(el) {
   const E = await J("engine");
   const C = await J("charts");
   window.CHARTS_HEAT = C.heat;
-  window.__E = E;
   const log = E.log.filter(x => x.region === S.r);
-  if (!AIMONTH || !log.some(x => x.date === AIMONTH)) AIMONTH = log[log.length - 1].date;
-  const row = log.find(x => x.date === AIMONTH);
-  const tilt = E.tilts_balanced[S.r].find(x => x.date === AIMONTH);
-  const agree = E.agreement[S.r].find(x => x.date === AIMONTH);
-  const dr = row.drivers.map(d => `<li><b>${esc(d.label)}</b> ${d.coef >= 0 ? "pushes the score up" : "pushes the score down"} (${F.diff(d.coef)})<br><span class="note">${esc(d.meaning)}</span></li>`).join("");
-  const tiltRows = tilt ? ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"].map(k => `<tr><td class="l">${ASSET_LABEL[k]}</td><td>${F.weight(tilt.ai[k])}</td></tr>`).join("") : "";
-  const dates = log.map(x => x.date);
-  const idx = dates.indexOf(AIMONTH);
+  const months = log.map(x => holdMonth(x.date));
+  if (AI_IDX == null || AI_IDX >= log.length) AI_IDX = log.length - 1;
   el.innerHTML = header("Inside the AI", "Each month and country: the AI's ranking, what it would change for a Balanced investor, and whether its safety check allowed it.") +
-    regionTabs("ai") +
-    `<section class="sec"><div class="card"><div class="pills"><label>Month <select id="mon">${dates.map(d => `<option value="${d}" ${d === AIMONTH ? "selected" : ""}>${monthLabel(d)}</option>`).join("")}</select></label>
-       <span class="note">${idx + 1} of ${F.count(dates.length)}</span></div>
-       <div class="g3">
-         <div><h3>Predicted ranking</h3><p>${esc(row.ranking || "no ranking that month")}</p>
-           <p class="note">Phase that month: ${esc(row.phase || "not available")}.</p>
-           <p><b>Safety check:</b> ${row.gate ? "allowed: the AI-guided tilt is applied" : "not allowed: the base portfolio is kept"}.</p>
-           <p><b>Model agreement:</b> ${agreementWord(agree && agree.agreement)} (${agree && agree.agreement != null ? F.ratio(agree.agreement) : "not available"}). Four models; this is display only and changes no result.</p></div>
-         <div><h3>Tilt, Balanced profile</h3><table class="ind">${tiltRows}</table></div>
-         <div><h3>Model explanation</h3>${dr ? `<ul class="plain">${dr}</ul>` : `<p class="note">No driver list for this month.</p>`}</div>
-       </div>
-       <div class="g2" style="margin-top:20px">
-         <div><h3>What it means economically</h3><p>${row.drivers.length ? esc(row.drivers[0].meaning) : "No driver to explain this month."}</p></div>
-         <div><h3>Historical evidence</h3>${historicalEvidence(row, S.r)}</div>
-       </div></div></section>
-     <section class="sec"><h2>Rank skill against shuffled data</h2><div class="card">
-       <div class="callout"><p><b>Rank skill</b> measures how well the AI's order of assets matched the real order three months later (${F.count(0)} means no better than chance and ${F.count(1)} means perfect).
-         <b>Shuffle test</b>: we scrambled the outcomes ${F.count(100)} times and refitted; if the real skill beats most scrambled runs, it is unlikely to be luck.
-         Out of ${F.count(100)} scrambled runs, the real ranking beat ${F.count(pl("US"))} for the United States, ${F.count(pl("IN"))} for India and ${F.count(pl("EU"))} for Europe.</p></div>
-       <div id="placebo-plot" class="plot"></div>
-       <p class="note">Each bar counts how many of the shuffled runs (${REG[S.r]}) reached that average rank skill. The vertical line is the real ranking (ridge and gradient boosting together, the version tested against shuffles).</p></div></section>
-     <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E)}</div>
-       <p class="means">${interpretation(E)}</p></section>
-     <section class="sec"><h2>When the AI-guided tilt was allowed</h2><div class="card"><p>Each month the AI is tested on its previous ${F.count(36)} months. If its ranking skill was positive and its t-statistic was above ${F.count(1)} it may tilt that month; otherwise the portfolio stays at the strategic mix. Each block below is one year.</p>
+    regionTabs("ai") + monthPicker(months, AI_IDX) +
+    `<div id="ai-month"></div>
+     <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E)}</div><p class="means">${interpretation(E)}</p></section>
+     <section class="sec"><h2>Is the AI better than luck?</h2>
+       <p class="sub">Rank skill measures how well the AI's order of assets matched the real order three months later (${F.count(0)} = chance, ${F.count(1)} = perfect). To test for luck we scrambled the outcomes ${F.count(100)} times and refitted; real skill should beat most scrambled runs.</p>
+       <div class="g3 luck">${REGIONSEQ().map(r => `<div class="card"><h3>${REG[r]}</h3><div id="luck-${r}" class="plot" style="height:230px"></div>
+         <p class="luckline">The AI beat ${F.count((E.placebo.find(x => x.region === r) || {})["real IC percentile in placebo"])} of ${F.count(100)} scrambled runs.</p></div>`).join("")}</div>
+       <p class="note">Grey bars: rank skill in the scrambled runs. Dark line: the AI's real rank skill, for the two models tested this way (ridge regression and gradient boosting together).</p></section>
+     <section class="sec"><h2>When the AI-guided tilt was allowed</h2><div class="card"><p>Each month the AI is tested on its previous ${F.count(36)} months. If its rank skill was positive and its t-statistic was above ${F.count(1)} then the AI-guided tilt (record-checked) applies that month; otherwise the portfolio stays at your base portfolio. Each block below is one year.</p>
        ${gateRows(E.gate)}</div></section>`;
-  el.querySelector("#mon").onchange = e => { AIMONTH = e.target.value; pageAI(el).then(() => decorate(el)); };
-  const pr = E.placebo_runs.filter(x => x.region === S.r).map(x => x.ic);
-  const realP = E.placebo.find(x => x.region === S.r);
-  const lo = Math.min(...pr), hiV = Math.max(...pr), nb = 20, w = (hiV - lo) / nb || 1;
-  const cnt = Array(nb).fill(0); pr.forEach(v => { cnt[Math.min(nb - 1, Math.floor((v - lo) / w))]++; });
-  plot("placebo-plot", [{ x: cnt.map((_, k) => lo + (k + 0.5) * w), y: cnt, width: w * 0.95, type: "bar", marker: { color: "#B9C4D2" }, name: "Shuffled runs" }],
-    { shapes: realP ? [{ type: "line", x0: realP["real ridge+GBM mean rank IC"], x1: realP["real ridge+GBM mean rank IC"], y0: 0, y1: 1, yref: "paper", line: { color: "#B45309", width: 2 } }] : [],
-      xaxis: { title: "Average rank skill" }, yaxis: { title: "Runs" }, showlegend: false });
+  const draw = () => {
+    const row = log[AI_IDX];
+    const tilt = E.tilts_balanced[S.r].find(x => x.date === row.date);
+    const agree = E.agreement[S.r].find(x => x.date === row.date);
+    el.querySelector("#mdate").textContent = `Decision made on ${longDate(row.date, "day")}, for ${monthLabel(months[AI_IDX])}`;
+    const rank = (row.ranking || "").split(" > ").filter(Boolean).map(k => `<li>${esc(ASSET_LABEL[k] || k)}</li>`).join("");
+    const dr = row.drivers.map(d => `<li><b>${esc(d.label)}</b> ${Math.abs(d.coef) < 0.005 ? "has almost no effect on the score" : d.coef > 0 ? "pushes the score up" : "pushes the score down"} (${F.diff(d.coef)})<br><span class="note">${esc(d.meaning)}</span></li>`).join("");
+    const body = el.querySelector("#ai-month");
+    body.innerHTML = `<section class="sec tight"><div class="g2">
+        <div class="card"><h3>The AI's ranking, best first</h3>${rank ? `<ol class="rank">${rank}</ol>` : `<p>No ranking that month.</p>`}<p class="note">Phase that month: ${esc(row.phase || "not available")}.</p></div>
+        <div class="card"><h3>Safety check</h3><p class="light"><span class="dot ${row.gate ? "green" : "grey"}"></span>${row.gate ? "Allowed" : "Not allowed"}</p>
+          <p>${row.gate ? "The AI's recent record passed the test, so the AI-guided tilt (record-checked) moves the portfolio as shown below." : "The AI's recent record did not pass the test, so the AI-guided tilt (record-checked) keeps your base portfolio. The table shows what the AI would have changed."}</p>
+          <p class="note">Model agreement: ${agreementWord(agree && agree.agreement)} (${agree && agree.agreement != null ? F.ratio(agree.agreement) : "not available"}). Do the four models rank the assets alike? Shown for information; it changes no result.</p></div></div></section>
+      <section class="sec tight"><div class="card"><h3>What the AI would change for a Balanced investor</h3>${changeTable(tilt)}</div></section>
+      <section class="sec tight"><div class="g2">
+        <div class="card"><h3>Why: the main drivers of the top-ranked asset</h3>${dr ? `<ul class="plain">${dr}</ul>` : `<p class="note">No driver list for this month.</p>`}</div>
+        <div class="card"><h3>Historical evidence</h3>${historicalEvidence(row, S.r)}</div></div></section>`;
+    decorate(body);
+  };
+  wirePicker(el, i => { AI_IDX = i; draw(); });
+  draw();
+  const all = E.placebo_runs.map(x => x.ic).concat(E.placebo.map(x => x["real ridge+GBM mean rank IC"]));
+  const lo = Math.min(...all), hi = Math.max(...all), nb = 24, w = (hi - lo) / nb || 1;
+  REGIONSEQ().forEach(r => {
+    const cnt = Array(nb).fill(0);
+    E.placebo_runs.filter(x => x.region === r).forEach(x => { cnt[Math.min(nb - 1, Math.floor((x.ic - lo) / w))]++; });
+    const real = E.placebo.find(x => x.region === r);
+    plot(`luck-${r}`, [{ x: cnt.map((_, k) => lo + (k + 0.5) * w), y: cnt, width: w * 0.95, type: "bar", marker: { color: "#B9C4D2" }, hovertemplate: "%{y} runs<extra></extra>" }],
+      { shapes: real ? [{ type: "line", x0: real["real ridge+GBM mean rank IC"], x1: real["real ridge+GBM mean rank IC"], y0: 0, y1: 1, yref: "paper", line: { color: "#14171C", width: 4 } }] : [],
+        xaxis: { title: "Rank skill", range: [lo - w, hi + w] }, yaxis: { title: "Runs" }, showlegend: false, margin: { l: 40, r: 8, t: 8, b: 40 } });
+  });
 }
 function gateRows(gate) {
   const years = []; for (let y = 2006; y <= 2026; y++) years.push(y);
@@ -518,7 +533,6 @@ function gateRows(gate) {
   return `<div class="gate">${rows}<div class="gaxis"><span class="gname"></span><span class="gblocks gyears">${years.map(y => `<b>${y % 5 === 0 || y === 2006 ? y : ""}</b>`).join("")}</span></div></div>
     <p class="legend"><span class="lg"><i class="g-on"></i>AI allowed to tilt this year</span><span class="lg"><i class="g-part"></i>allowed in some months</span><span class="lg"><i class="g-off"></i>base portfolio kept</span></p>`;
 }
-const pl = r => (window.__E.placebo.find(x => x.region === r) || {})["real IC percentile in placebo"];
 
 const PHASE_KEY = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" };
 const ASSET_KEY = { EQ: "EQ", BD: null, COMM: "COMM", GOLD: "GOLD", ALT: "ALT", CASH: null };
@@ -529,7 +543,7 @@ function historicalEvidence(row, region) {
   const asset = first === "BD" ? (region === "IN" ? "BD_L" : "BD_M") : ASSET_KEY[first];
   const cell = cells.find(c => c.region === region && c.phase === key && c.asset === asset);
   if (!key || !cell) return `<p class="note">No matching phase and asset result for this month.</p>`;
-  return `<p>In ${esc(row.phase)} months, ${esc(ASSET_LABEL[first] || first)} did ${F.diff(cell.diff)} percentage points a month against its own average (90%: ${F.diff(cell.lo90)} to ${F.diff(cell.hi90)}), over ${F.count(cell.n)} months in ${F.count(cell.spells)} separate spells.</p>`;
+  return `<p>In ${esc(row.phase)} months, ${esc((ASSET_LABEL[first] || first).toLowerCase())} did ${F.month(cell.diff)} against its own average (90% range ${F.range(cell.lo90, cell.hi90)}), over ${F.count(cell.n)} months in ${F.count(cell.spells)} separate spells.</p>`;
 }
 const MODEL_NAME = { ridge: "RIDGE REGRESSION", rf: "RANDOM FOREST", gbm: "GRADIENT BOOSTING", mlp: "NEURAL NETWORK", ensemble: "ENSEMBLE (AVERAGE OF THE FOUR)" };
 function decisionTable(E) {
@@ -540,13 +554,13 @@ function decisionTable(E) {
   return `<table><thead><tr><th class="l">Model</th><th>Average rank skill</th><th>Test value (t)</th><th>Months</th><th>Months with positive rank skill</th><th>Top pick was the best asset</th></tr></thead><tbody>${rows}${base}</tbody></table>`;
 }
 function interpretation(E) {
-  const ens = r => E.ic.find(x => x.region === r && x.model === "ensemble").ic, hm = r => E.baseline_mean.find(x => x.region === r).ic;
-  const R = REGIONSEQ(), gap = R.map(r => ens(r) - hm(r));
-  const close = gap.every(g => Math.abs(g) < 0.05);
-  const ahead = R.filter((r, i) => gap[i] > 0), behind = R.filter((r, i) => gap[i] <= 0);
-  const nm = rs => listWords(rs.map(r => SHORT[r]));
-  return `${close ? "A simple historical-average ranking does about as well as the models" : "A simple historical-average ranking is a close rival to the models"}: most of the measured skill comes from assets that usually beat others, not from reading the economy. ` +
-    (ahead.length && behind.length ? `The ensemble is modestly ahead in ${nm(ahead)} and behind in ${nm(behind)}.` : ahead.length ? `The ensemble is modestly ahead in every country.` : `The ensemble is behind the historical average in every country.`);
+  const nm = { ridge: "ridge regression", rf: "the random forest", gbm: "gradient boosting", mlp: "the neural network", ensemble: "the ensemble" };
+  const R = REGIONSEQ();
+  const best = R.map(r => E.ic.filter(x => x.region === r).reduce((m, x) => (x.ic > m.ic ? x : m)));
+  const hm = R.map(r => E.baseline_mean.find(x => x.region === r).ic);
+  return `The best ranking came from ${nm[best[0].model]} in the United States (${F.ratio(best[0].ic)}), ${nm[best[1].model]} in Europe (${F.ratio(best[1].ic)}) and ${nm[best[2].model]} in India (${F.ratio(best[2].ic)}). ` +
+    `A simple historical average, with no model, does about as well (${F.ratio(hm[0])}, ${F.ratio(hm[1])} and ${F.ratio(hm[2])}), so most of the measured skill is that some assets usually beat others. ` +
+    `For an investor, the ranking is a weak clue, not a reason on its own to move far from your base portfolio.`;
 }
 
 /* ============================================================================ PLAN */
