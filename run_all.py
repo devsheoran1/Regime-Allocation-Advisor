@@ -324,8 +324,9 @@ def main():
         from src.baseline import baseline_returns
         baseline_returns(rebuild=True)
     if "--v3" in sys.argv:                  # v3 only (post-v2 study, DECISIONS D67-D79; outputs/v3), reads the frozen v2 cache
-        from src import v3_quadrants
+        from src import v3_features, v3_quadrants
         v3_quadrants.run(quick=QUICK)
+        v3_features.run()
         return
     from src import study, v2_study
     if "--v2" in sys.argv:                  # v2 only (regional, human vs AI; DECISIONS D35-D48)

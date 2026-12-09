@@ -6,3 +6,4 @@ OK    unemployment                           322 obs, 1983-01 -> 2026-10, geo ['
 OK    industrial_production                  858 obs, 1953-01 -> 2026-10, geo ['EA21', 'EA20']
 OK    esi                                    1115 obs, 1980-01 -> 2026-11, geo ['EA21', 'EA20']
 OK    industry_confidence                    1115 obs, 1980-01 -> 2026-11, geo ['EA21', 'EA20']
+2026-12-09T17:05:08Z fetched Eurostat namq_10_gdp geo=EA20 unit=CLV10_MEUR s_adj=SCA na_item=B1GQ since 1995-Q1 (CP6c, D70b)
