@@ -1,0 +1,44 @@
+country,series,source,vintage type,publication lag (months),first date,last date,catalogue status
+EU,"Policy rate (BIS, euro area)",BIS,as set (no revision),0,1999-01,2026-11,OK (added after catalogue)
+EU,EC Economic Sentiment Indicator,Eurostat/EC,latest revised value,0,1980-01,2026-11,OK
+EU,EC industry confidence,Eurostat/EC,latest revised value,0,1980-01,2026-11,OK
+EU,Euro-area HICP ex energy & food,Eurostat,latest revised value,1,2000-12,2026-11,OK
+EU,Euro-area HICP inflation,Eurostat,latest revised value,1,1997-01,2026-11,OK
+EU,Euro-area IP (B-D),Eurostat,latest revised value,2,1991-01,2026-09,OK
+EU,"Euro-area real GDP (Eurostat, EA20, seasonally adjusted)",Eurostat,latest revised value,2,1995-Q1,2026-Q3,OK (added after catalogue)
+EU,Euro-area unemployment rate,Eurostat,latest revised value,1,2000-01,2026-10,OK
+EU,OECD CLI big-4 euro area,OECD,latest revised value,1,1990-01,2026-11,OK
+EU,10y Bund yield (Svensson),Bundesbank,market data (no revision),0,1997-08,2026-11,OK
+EU,ECB deposit rate,FRED,market data (no revision),0,1999-01,2026-11,OK
+EU,"ECB SPF inflation expectation, 1y ahead",ECB,real-time survey (as published),0,1999-12,2026-09,OK
+EU,ECB SPF long-term inflation expectation,ECB,real-time survey (as published),0,1999-01,2026-10,OK
+EU,ECB SPF real GDP growth expectation (~1y ahead),ECB,real-time survey (as published),0,1999-07,2026-10,OK
+EU,"ECB SPF unemployment expectation, 1y",ECB,real-time survey (as published),0,1999-11,2026-11,OK
+IN,"Policy rate (BIS, India)",BIS,as set (no revision),0,2001-04,2026-09,OK (added after catalogue)
+IN,India CPI (OECD via FRED),FRED,latest revised value,1,1995-01,2025-03,WARN
+IN,India CPI index (IMF IFS),IMF/DBnomics,latest revised value,1,1957-01,2025-06,WARN
+IN,India IP index (IMF IFS),IMF/DBnomics,latest revised value,2,1971-01,2024-10,WARN
+IN,OECD CLI India,OECD,latest revised value,1,1994-04,2026-11,OK
+IN,India 10y yield (OECD via FRED),FRED,market data (no revision),1,2011-12,2026-10,OK
+IN,India G-sec yield (IMF IFS),IMF/DBnomics,market data (no revision),0,1960-01,2017-05,WARN
+IN,India call money rate (OECD via FRED),FRED,market data (no revision),1,1995-01,2026-10,OK
+IN,RBI policy rate (IMF IFS),IMF/DBnomics,market data (no revision),0,2005-12,2017-07,WARN
+US,Policy rate (BIS central-bank dataset),BIS,as set (no revision),0,2001-04,2026-11,OK (added after catalogue)
+US,Chicago Fed activity index,FRED,first release (vintage archive),1,1995-01,2026-10,OK
+US,US CPI,FRED,first release (vintage archive),1,1995-01,2026-10,OK
+US,US industrial production,FRED,first release (vintage archive),1,1995-01,2026-10,OK
+US,US real GDP,FRED,first release (vintage archive),2,1995-01,2026-07,OK
+US,US unemployment rate,FRED,first release (vintage archive),1,1995-01,2026-11,OK
+US,Chicago Fed financial conditions,FRED,latest revised value,0,1995-01,2026-11,OK
+US,Dallas Fed mfg activity,FRED,latest revised value,0,2004-06,2026-11,OK
+US,Empire State mfg conditions,FRED,latest revised value,0,2001-07,2026-11,OK
+US,OECD CLI US,OECD,latest revised value,1,1990-01,2026-11,OK
+US,Richmond Fed mfg composite,Richmond Fed,latest revised value,0,1993-11,2026-11,OK
+US,US core PCE price index,FRED,latest revised value,1,1995-01,2026-10,OK
+US,10y - 2y slope,FRED,market data (no revision),0,1995-01,2026-11,OK
+US,Baa - 10y spread,FRED,market data (no revision),0,1995-01,2026-11,OK
+US,Philly Fed mfg activity,FRED,real-time survey (as published),0,1995-01,2026-11,OK
+US,"SPF median CPI forecast, next quarter",Philadelphia Fed,real-time survey (as published),0,1981-08,2026-11,OK
+US,"SPF median real GDP level, next quarter",Philadelphia Fed,real-time survey (as published),0,1968-11,2026-11,OK
+US,"SPF median unemployment, next quarter",Philadelphia Fed,real-time survey (as published),0,1968-11,2026-11,OK
+US,"Sahm rule, real-time",FRED,real-time survey (as published),1,1995-01,2026-11,OK

@@ -1,0 +1,4 @@
+country,months,months with a top driver,share of months where the top driver changes (%),most frequent top driver,share of months (%),2nd most frequent,3rd most frequent
+US,251,224,46.18834080717489,12-month momentum,12.053571428571429,Realised volatility for home equity,Yield curve 10y minus 3m for gold
+EU,251,237,49.57627118644068,Yield curve 10y minus 3m for gold,12.236286919831224,dummy GOLD,Probability of a turbulent market for gold
+IN,215,213,44.339622641509436,Yield curve 10y minus 3m for gold,27.699530516431924,Yield curve 10y minus 3m for home equity,Leading indicator change for home equity

@@ -1,0 +1,13 @@
+country,episode,months,turbulent months,turbulent months flagged by VIX above 25,months flagged by VIX above 25
+US,2008-09 financial crisis,18,15,8,9
+US,2011 euro-area crisis,6,4,2,3
+US,2020 pandemic,3,3,3,3
+US,2022,12,10,7,8
+EU,2008-09 financial crisis,18,12,7,9
+EU,2011 euro-area crisis,6,4,2,3
+EU,2020 pandemic,3,3,3,3
+EU,2022,12,6,4,8
+IN,2008-09 financial crisis,18,14,8,9
+IN,2011 euro-area crisis,6,2,0,3
+IN,2020 pandemic,3,3,3,3
+IN,2022,12,6,4,8

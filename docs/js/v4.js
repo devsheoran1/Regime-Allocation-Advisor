@@ -233,7 +233,7 @@ async function pageToday(el) {
   }).join("");
   const ind = r.indicators;
   const ven = (x, f) => (x == null ? "not available" : f(x));
-  const vixLine = `Over 2006–2026, a rule that flags turbulence when the VIX is above ${F.count(25)} had the lowest forecast error for next-month turbulence in all three markets. In the United States that gap is clear against the human phase reading; in Europe and India it is clear against the regime model.`;
+  const vixLine = `Over 2006–2026, a rule that flags turbulence when the VIX is above ${F.count(25)} had the lowest forecast error for next-month turbulence in all three markets. In the United States that gap is clear against the human phase reading; in Europe and India it is clear against the regime model. A measure of each country's own recent volatility does about as well.`;
   el.innerHTML = header("Today", "Signals as of 27 November 2026. Data cut-off 30 November 2026.") +
     regionTabs("today") +
     `<section class="sec"><div class="g2">
