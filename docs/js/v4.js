@@ -112,7 +112,7 @@ function findingLine(f) {
 }
 function findingRows(f) {
   const lab = r => `<span class="cn">${REG[r]}</span>`;
-  if (f.kind === "claim") return f.rows.map(x => `<div class="frow">${lab(x.region)}${pill(x.verdict)}<span>${F.month(x.estimate)} vs usual</span><span class="muted">range ${F.range(x.lo, x.hi)}</span>${x.robust ? `<span class="tick">✓ also without the 2008 and 2020 crises</span>` : ""}</div>`).join("");
+  if (f.kind === "claim") return f.rows.map(x => `<div class="frow">${lab(x.region)}${pill(x.verdict)}<span>${F.month(x.estimate)} ${f.id === "inflation_down" ? "when inflation is rising, against falling" : "vs usual"}</span><span class="muted">range ${F.range(x.lo, x.hi)}</span>${x.robust ? `<span class="tick">✓ also without the 2008 and 2020 crises</span>` : ""}</div>`).join("");
   if (f.kind === "ic") return f.ic.map(x => `<div class="frow">${lab(x.region)}${pill(Math.abs(x.t) >= 1.645 ? "clear" : "unclear")}<span>rank skill ${F.ratio(x.ic)}</span><span class="muted">over ${F.count(x.months)} months</span></div>`).join("");
   if (f.kind === "diff") return f.diffs.map(x => `<div class="frow">${lab(x.region)}${pill(x.lo > 0 || x.hi < 0 ? "clear" : "unclear")}<span>Sharpe ${F.diff(x.diff)} vs base portfolio</span><span class="muted">range ${F.diff(x.lo)} to ${F.diff(x.hi)}</span></div>`).join("");
   return f.placebo.map(x => `<div class="frow">${lab(x.region)}${pill(x.pct >= 95 ? "clear" : "unclear")}<span>beats ${F.share(x.pct)} of shuffled runs</span></div>`).join("");
@@ -181,15 +181,28 @@ async function pageHome(el) {
     <section class="sec"><h2>Risk and return, Balanced profile</h2><div class="card"><p class="chart-fact">Each dot is one strategy in one country for a Balanced investor, January 2006 to November 2026. Up is better (more risk-adjusted return); right is better (smaller worst loss).</p>
       <div id="scatter-plot" class="plot" style="height:460px"></div>
       <p class="note">Circle: United States. Square: Europe. Diamond: India. Risk-adjusted return is the certainty-equivalent return: the steady return an investor would accept instead of the risky mix, after a penalty for variance.</p>
-      </div></section>
-    <section class="sec"><div class="card finding"><p class="tag">Upper bound</p><h3>Even knowing next month's phase in advance adds little</h3>
-      <p class="line">For a Balanced investor inside the normal bands, perfect knowledge of the next month's phase would have added at most ${F.pct(hi)} a year of certainty-equivalent return across the three countries. This is the most a phase model can earn with this mapping; it is not something an investor can buy.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="tag">Permanent Portfolio</p><h3>The best Sharpe ratio of the strategies tested, with a gold caveat</h3>
-      <p class="line">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(bal("US", "Benchmark Permanent")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for your base portfolio, with a worst drawdown of ${F.pct(bal("US", "Benchmark Permanent")["Max DD %"])}. Gold is ${F.share(25)} of it, so the result may lean on gold; the Methods page lists the checks.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="tag">Output-gap rules</p><h3>They buy protection in falls, not extra return</h3>
-      <p class="line">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["Max DD %"])} against ${F.pct(bal("US", "Buy-and-hold")["Max DD %"])} for the base portfolio, while their yearly growth was ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["CAGR %"])} against ${F.pct(bal("US", "Buy-and-hold")["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="tag">Limits</p><h3>What this site does not show</h3>
-      <p class="line">The AI results are small and not statistically clear in every country. Several tests have too little data. The site uses the data as it was in the period covered; it does not claim the findings will hold in future.</p></div></section>`;
+      </div>
+      <div class="card" style="margin-top:20px"><div class="pills"><span class="seg">${REGIONSEQ().map(r => `<button class="chip ${S.r === r ? "on" : ""}" data-hr="${r}">${REG[r]}</button>`).join("")}</span></div>
+        <div id="strat"></div><p class="note">Balanced investor, January 2006 to November 2026, after costs. Sharpe: return above cash per unit of risk. Worst loss: the largest fall from a peak. Certainty-equivalent: a year, after a penalty for risk.</p></div></section>
+    <section class="sec"><h2>Three things every investor should know</h2><div class="g3 know">
+      <article class="card"><h3>Even knowing next month's phase adds little</h3>
+        <p>For a Balanced investor, perfect foresight of the phase would have added at most ${F.pct(hi)} a year of certainty-equivalent return. Nobody can buy that.</p></article>
+      <article class="card"><h3>The Permanent Portfolio did best per unit of risk, helped by gold</h3>
+        <p>In the United States its Sharpe ratio was ${F.ratio(bal("US", "Benchmark Permanent")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for your base portfolio. Gold is ${F.share(25)} of it, so the result leans on gold.</p></article>
+      <article class="card"><h3>Output-gap rules protect rather than earn</h3>
+        <p>In the United States the worst fall was ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["Max DD %"])} against ${F.pct(bal("US", "Buy-and-hold")["Max DD %"])}, with yearly growth of ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["CAGR %"])} against ${F.pct(bal("US", "Buy-and-hold")["CAGR %"])} for the base portfolio.</p></article>
+      </div><p class="limits-link"><a href="#methods">Limits →</a></p></section>`;
+  const table = r => `<table class="strat"><thead><tr><th class="l">Strategy</th><th class="l">What it is</th><th>Sharpe</th><th>Worst loss</th><th>Certainty-equivalent</th></tr></thead><tbody>${SERIES.map(([key, name]) => {
+    const x = bal(r, key), g = GLOSS.find(q => q.match.includes(name));
+    return x ? `<tr><td class="l sname">${name}</td><td class="l what">${esc(g ? g.what : "")}</td><td data-h="Sharpe">${F.ratio(x["Sharpe"])}</td><td data-h="Worst loss">${F.pct(x["Max DD %"])}</td><td data-h="Certainty-equivalent">${F.pct(x["CE at profile gamma %"])}</td></tr>` : "";
+  }).join("")}</tbody></table>`;
+  const show = r => {
+    el.querySelector("#strat").innerHTML = table(r);
+    el.querySelectorAll("[data-hr]").forEach(b => b.classList.toggle("on", b.dataset.hr === r));
+    decorate(el.querySelector("#strat"));
+  };
+  el.querySelectorAll("[data-hr]").forEach(b => b.onclick = () => show(b.dataset.hr));
+  el.querySelector("#strat").innerHTML = table(S.r);
 }
 function REGIONSEQ() { return ["US", "EU", "IN"]; }
 
@@ -199,7 +212,11 @@ const REGION_TEST = { US: /\bUS\b/i, Europe: /europe|euro/i, India: /india/i, gl
 const REGION_LABEL = { US: "United States", Europe: "Europe", India: "India", global: "Global" };
 const ASSET_TEST = { Stocks: /stock|equit/i, Bonds: /bond|rates/i, Commodities: /commodit/i, Gold: /gold/i, "Multi-asset": /multi|all assets|asset classes|alternatives/i };
 let FILTER = { role: "", region: "", asset: "" };
-const matchCard = (c, f) => (!f.role || c.use.includes(f.role)) && (!f.region || REGION_TEST[f.region].test(c.markets || "")) &&
+const REGION_CODE = { US: "US", Europe: "EU", India: "IN" };
+const NO_RESULT = ["not tested", "not built", "context only", "pending"];
+// a study counts for a country if its authors studied it or we have a result of our own there
+const inCountry = (c, k) => REGION_TEST[k].test(c.markets || "") || (!!REGION_CODE[k] && c.tests.some(t => t.regions.some(r => r.region === REGION_CODE[k] && !NO_RESULT.includes(r.verdict))));
+const matchCard = (c, f) => (!f.role || c.use.includes(f.role)) && (!f.region || inCountry(c, f.region)) &&
   (!f.asset || ASSET_TEST[f.asset].test(c.asset_classes || ""));
 async function pageResearch(el) {
   const R = await J("research");
@@ -214,26 +231,51 @@ async function pageResearch(el) {
     const off = (key === "asset" && assetOff) || (!would && FILTER[key] !== v);
     return `<button class="${FILTER[key] === v ? "on" : ""}" data-f="${key}" data-v="${esc(v)}" ${off ? `disabled title="No studies for this combination"` : ""}>${esc(labels ? labels[v] || v : v)}</button>`;
   }).join("")}</span>`;
-  el.innerHTML = header("Research", "Each study, what we tested, and the verdict in each country. Click a filter to narrow the list.") +
+  if (!cards.some(c => c.id === STUDY_SEL)) STUDY_SEL = cards.length ? cards[0].id : "";
+  const steps = ["What it claims", "Where and when they tested it", "How we re-tested it", "Verdict in each country", "How our model uses it"];
+  const rules = [["holds", "the whole 90% range is on the claimed side"], ["partly", "right direction, but the range crosses zero"], ["not supported", "wrong direction, but it could be luck"],
+    ["fails", "clearly the opposite"], ["insufficient", `under ${F.count(36)} months or fewer than ${F.count(3)} separate episodes`]];
+  el.innerHTML = header("Research", "Each study, what we tested, and the verdict in each country. Pick a study on the left to read it.") +
     (fwSel ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">Showing the studies for ${esc(fwSel.name)}. <a href="#research">Show all studies</a></p>` : "") +
-    `<div class="filters">
-       <p><b>Country</b></p>${chips("region", Object.keys(REGION_LABEL), REGION_LABEL)}
-       <p><b>Asset class</b></p>${chips("asset", Object.keys(ASSET_TEST), null)}
-       <p><b>How the study is used</b></p>${chips("role", ["F", "G", "S", "T", "C"], ROLE_LABEL)}
+    `<div class="card howstudy"><p><b>How to read a study</b></p><ol class="steps">${steps.map(t => `<li>${t}</li>`).join("")}</ol>
+       <p class="rules">${rules.map(([k, t]) => `<span>${pill(k)} ${t}</span>`).join("")}</p></div>
+     <div class="panes">
+       <div class="pane-l">
+         <div class="filters">
+           <p><b>Country</b></p>${chips("region", Object.keys(REGION_LABEL), REGION_LABEL)}
+           <p><b>Asset class</b></p>${chips("asset", Object.keys(ASSET_TEST), null)}
+           <p><b>How the study is used</b></p>${chips("role", ["F", "G", "S", "T", "C"], ROLE_LABEL)}
+         </div>
+         <h2 class="count">Studies (${F.count(cards.length)})</h2>
+         <div class="slist">${cards.map(c => `<button type="button" class="srow ${c.id === STUDY_SEL ? "on" : ""}" data-s="${esc(c.id)}"><b>${esc(c.authors.split(",")[0])} ${c.year || ""}</b><span>${esc(c.title)}</span></button>`).join("")}</div>
+       </div>
+       <div class="pane-r" id="study"></div>
      </div>
      <section class="sec"><h2>Phase explorer</h2><p class="sub">Pick a phase to see, for each country, the asset with the best average month in that phase.</p>${explorerHTML(H.heat)}</section>
      <section class="sec"><h2>Timeline</h2><div class="card timeline">${timelineHTML(cards)}</div></section>
      <section class="sec"><h2>Phase by asset, by country</h2><p class="heat-sub">How each asset did in the month after each phase was identified (return above cash, % a month, versus the asset's usual average)</p>
        <p class="sub">Green: the 90% range is above zero. Red: below zero. Grey: not statistically clear. Hover any cell for the detail.</p>
-       ${heatHTML(H.heat)}</section>
-     <section class="sec"><h2>Studies (${F.count(cards.length)})</h2><div class="cards">${cards.map(c => cardHTML(c)).join("")}</div></section>`;
-  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
-    const key = b.dataset.f, v = b.dataset.v;
-    FILTER[key] = FILTER[key] === v ? "" : v;
-    pageResearch(el).then(() => decorate(el));
+       ${heatHTML(H.heat)}</section>`;
+  const showStudy = () => {
+    const box = el.querySelector("#study"), c = cards.find(x => x.id === STUDY_SEL);
+    box.innerHTML = c ? cardHTML(c) : `<p class="note">No study matches these filters.</p>`;
+    box.scrollTop = 0;
+    el.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", b.dataset.s === STUDY_SEL));
+    decorate(box);
+  };
+  showStudy();
+  el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    STUDY_SEL = b.dataset.s; showStudy();
+    if (window.innerWidth <= 900) el.querySelector("#study").scrollIntoView({ behavior: "smooth" });
   });
-  el.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { PHASE_SEL = b.dataset.ph; pageResearch(el).then(() => decorate(el)); });
+  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const key = b.dataset.f, v = b.dataset.v, y = window.scrollY;
+    FILTER[key] = FILTER[key] === v ? "" : v;
+    pageResearch(el).then(() => { decorate(el); window.scrollTo(0, y); });
+  });
+  el.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { const y = window.scrollY; PHASE_SEL = b.dataset.ph; pageResearch(el).then(() => { decorate(el); window.scrollTo(0, y); }); });
 }
+let STUDY_SEL = "";
 let PHASE_SEL = "";
 const QUAD_POS = [["Peak", "Stagflation"], ["Expansion", "Overheat"], ["Recession", "Reflation"], ["Recovery", "Recovery"]];   // top-left, top-right, bottom-left, bottom-right
 function explorerHTML(cells) {
@@ -265,13 +307,20 @@ function timelineHTML(cards) {
   const ticks = [1920, 1950, 1980, 2000, 2026].map(y => `<span style="left:${pct(y).toFixed(2)}%">${y}</span>`).join("");
   return `${rows}<div class="tl-axis">${ticks}</div><p class="note">Dot: publication year. Bar: the sample period the study used. The axis runs from 1920; a study that starts earlier is drawn from the left edge and labelled with its start year.</p>`;
 }
+const USE_LINE = { F: "Its measure is one of the inputs to the AI model.", G: "It sets a safety rule that limits what the strategies may do.",
+  S: "It is run as a strategy or used as a benchmark.", T: "Its claim is tested on our data.", C: "Background reading: it does not change any portfolio." };
 function cardHTML(c) {
-  const tests = c.tests.map(t => `<div class="test"><p class="tname">${esc(t.claim || "")}</p>
-      <ul class="verdicts">${t.regions.map(r => `<li><b>${REG[r.region] || r.region}:</b> <span class="${verdictClass(r.verdict)}">${VERDICT_WORD[r.verdict] || r.verdict}</span>${r.estimate != null ? ` · ${F.diff(r.estimate)} (90%: ${F.diff(r.lo90)} to ${F.diff(r.hi90)})` : ""}${r.note ? ` <span class="note">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
-  return `<article class="card study"><p class="k">${c.use.map(u => ROLE_LABEL[u]).join(" · ")}</p>
-    <h3>${esc(c.authors)} ${c.year || ""}</h3><p class="sub">${esc(c.title)}</p>
-    <p><b>Claim:</b> ${esc(c.claim)}</p><p><b>How we tested it:</b> ${esc(c.our_test)}</p>${tests || ""}
-    <p class="note">Source status: ${esc(c.citation_status)}${c.sample_period ? ` · sample ${esc(c.sample_period)}` : ""}</p></article>`;
+  const verdict = v => (PILL[v] ? pill(v) : `<span class="${verdictClass(v)}">${VERDICT_WORD[v] || v}</span>`);
+  const tests = c.tests.map(t => `<div class="test">${t.claim ? `<p class="tname">${esc(t.claim)}</p>` : ""}
+      <ul class="verdicts">${t.regions.map(r => `<li><b>${REG[r.region] || r.region}</b> ${verdict(r.verdict)}${r.estimate != null ? ` <span>${F.diff(r.estimate)} (90% range ${F.diff(r.lo90)} to ${F.diff(r.hi90)})</span>` : ""}${r.note ? ` <span class="note">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+  const step = (n, title, body) => `<h4><i>${n}</i>${title}</h4>${body}`;
+  return `<article class="card study"><h3>${esc(c.authors)} ${c.year || ""}</h3><p class="sub">${esc(c.title)}</p>
+    ${step("①", "What it claims", `<p>${esc(c.claim)}</p>`)}
+    ${step("②", "Where and when they tested it", `<p>${esc(c.markets || "Not stated")}${c.asset_classes ? `; ${esc(c.asset_classes.toLowerCase())}` : ""}. ${c.sample_period ? `Data: ${esc(c.sample_period)}.` : "Sample period not stated."}</p>`)}
+    ${step("③", "How we re-tested it", `<p>${esc(c.our_test)}</p>`)}
+    ${step("④", "Verdict in each country", tests || `<p class="note">No separate test of our own.</p>`)}
+    ${step("⑤", "How our model uses it", `<ul class="plain">${c.use.map(u => `<li><b>${ROLE_LABEL[u]}.</b> ${USE_LINE[u]}</li>`).join("")}</ul>`)}
+    <p class="note">Source status: ${esc(c.citation_status)}</p></article>`;
 }
 function heatHTML(cells) {
   const phases = [["Recovery", "Recovery"], ["Expansion", "Overheat"], ["Peak", "Stagflation"], ["Recession", "Reflation"]];

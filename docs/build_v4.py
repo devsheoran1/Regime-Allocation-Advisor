@@ -93,7 +93,7 @@ def public_text(s):
 def research_public():
     cards = json.loads((DOCS / "data" / "research_cards.json").read_text())
     for c in cards["cards"]:
-        for k in ["claim", "our_test", "title", "summary", "venue", "citation_status", "chapter"]:
+        for k in ["claim", "our_test", "summary", "venue", "citation_status", "chapter"]:   # titles are bibliographic: kept as published
             if isinstance(c.get(k), str):
                 c[k] = public_text(c[k])
         for t in c.get("tests", []):
