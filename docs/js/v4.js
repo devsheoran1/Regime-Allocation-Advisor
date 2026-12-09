@@ -376,98 +376,102 @@ function decisionTable(ic) {
 
 /* ============================================================================ PLAN */
 const QUESTIONS = [
-  ["Which is your home market?", ["United States", "Euro area", "India"], null],
-  ["What is your investment horizon?", ["Less than 3 years", "3 to 5 years", "5 to 10 years", "More than 10 years"], [1, 2, 3, 4]],
-  ["If your portfolio fell by 20% over a few months, what would you do?", ["Sell all holdings", "Reduce my exposure", "Hold my positions", "Invest more"], [1, 2, 3, 4]],
-  ["How much of this portfolio do you expect to withdraw within three years?", ["More than half", "Between a quarter and a half", "Less than a quarter", "None"], [1, 2, 3, 4]],
-  ["How would you describe your investment experience?", ["No prior experience", "Deposits and mutual funds", "Direct holdings of equities and bonds", "Active investing through several market cycles"], [1, 2, 3, 4]],
-  ["What is the largest one-year decline you could tolerate?", ["Up to 12%", "Up to 22%", "Up to 32%", "Up to 42%"], [1, 2, 3, 4]],
-  ["How much might you need from this portfolio within one year?", ["None, or under 10%", "10 to 25%", "More than 25%"], null],
-  ["Do you need this portfolio to pay you a regular income?", ["No", "Some", "Yes, regularly"], null],
+  { key: "r", q: "Where is your home market?", opts: ["United States", "Europe", "India"], vals: ["US", "EU", "IN"] },
+  { key: "h", q: "What is your investment horizon?", opts: ["Less than 3 years", "3 to 10 years", "More than 10 years"], vals: [0, 1, 2],
+    note: "Your horizon decides what you see: over 10 years we show only the long-term mix, not short-term tilts." },
+  { key: "d", q: "What is the largest one-year decline you could tolerate?", opts: ["15%", "20%", "25%", "30%", "More than 30%"], vals: [0, 1, 2, 3, 4] },
 ];
-let ANS = {};
+const DECLINE_CAP = [0, 0, 1, 1, 3];       // Conservative, Conservative, Balanced, Balanced, Aggressive (D89)
+const HORIZON_CAP = [0, 2, 3];             // Conservative, Growth, Aggressive
+const HORIZON_WORD = ["Less than 3 years", "3 to 10 years", "More than 10 years"];
+const DECLINE_WORD = ["up to 15% decline", "up to 20% decline", "up to 25% decline", "up to 30% decline", "more than 30% decline"];
+let PLAN = { r: null, h: null, d: null, edit: false };
 const PROFILE_LINE = {
   Conservative: "You put protecting capital first and accept slower growth for smaller falls.",
   Balanced: "You accept moderate falls in exchange for steadier long-run growth.",
   Growth: "You accept deeper falls in exchange for higher long-run growth.",
   Aggressive: "You accept large falls in pursuit of the highest long-run growth.",
 };
-function scorePlan(a) {
-  // Same scoring as the v3 questionnaire (DECISIONS D74): total of the five scores, then the tolerable-decline cap.
-  const total = [a[1], a[2], a[3], a[4], a[5]].reduce((x, y) => x + y, 0);
-  const byTotal = total <= 8 ? 0 : total <= 12 ? 1 : total <= 16 ? 2 : 3;
-  const cap = a[5] - 1;
-  let idx = Math.min(byTotal, cap);
-  const liq = a[6];
-  if (liq === 1) idx = Math.min(idx, 1);
-  if (liq === 2) idx = Math.min(idx, 0);
-  return { profile: PROFILES[idx], capped: idx < byTotal, liquidityCapped: liq > 0 };
+function planProfile() {
+  const dc = DECLINE_CAP[PLAN.d], hc = HORIZON_CAP[PLAN.h], idx = Math.min(dc, hc);
+  let cap = "";
+  if (dc < hc) cap = `Your tolerated decline caps the profile at ${PROFILES[idx]}.`;
+  else if (hc < dc) cap = `Your horizon caps the profile at ${PROFILES[idx]}.`;
+  return { profile: PROFILES[idx], cap };
 }
 async function pagePlan(el) {
   const I = await J("ips");
   const T = await J("today");
   const E = await J("engine");
-  const answered = Object.keys(ANS).length;
-  const q = QUESTIONS.map((qq, i) => {
-    const opts = qq[1].map((o, j) => `<button class="${ANS[i] === j ? "on" : ""}" data-q="${i}" data-a="${j}">${esc(o)}</button>`).join("");
-    return `<div class="card q"><p class="tname">${esc(qq[0])}</p><div class="chips">${opts}</div></div>`;
-  }).join("");
-  let result = `<p class="note">Answer every question to see your plan.</p>`;
-  if (answered === QUESTIONS.length) {
-    const scores = [...Array(QUESTIONS.length).keys()].map(i => ANS[i]);
-    const score = scorePlan([0, scores[1] + 1, scores[2] + 1, scores[3] + 1, scores[4] + 1, scores[5] + 1, scores[6]]);
-    const region = Object.keys(REG)[ANS[0]];
-    const p = score.profile;
-    const rd = I.regions[region];
-    const pdata = rd.profiles[p];
-    const today = T.regions[region];
-    const gate = rd.gate_open;
-    const agreeToday = E.agreement[region].slice(-1)[0].agreement;
-    const confW = today.confidence;
+  const done = PLAN.r != null && PLAN.h != null && PLAN.d != null;
+  const showQ = !done || PLAN.edit;
+  const cur = { r: PLAN.r == null ? null : Object.keys(REG).indexOf(PLAN.r), h: PLAN.h, d: PLAN.d };
+  const qHTML = QUESTIONS.map((qq, i) => `<div class="card q"><p class="tname">${esc(qq.q)}</p><div class="chips">${qq.opts.map((o, j) =>
+    `<button class="${cur[qq.key] === j ? "on" : ""}" data-q="${i}" data-a="${j}">${esc(o)}</button>`).join("")}</div>${qq.note ? `<p class="note">${esc(qq.note)}</p>` : ""}</div>`).join("");
+  let bar = "", result = "";
+  if (done) {
+    const region = PLAN.r, { profile: p, cap } = planProfile();
+    const long = PLAN.h === 2;
+    bar = `<div class="card profbar"><p><b>${REG[region]}</b> · ${HORIZON_WORD[PLAN.h].toLowerCase()} · ${DECLINE_WORD[PLAN.d]} → <b>${esc(p)}</b></p>
+      <button class="btn alt small" id="edit-profile">Edit profile</button></div>
+      <p class="note">${esc(PROFILE_LINE[p])}${cap ? " " + esc(cap) : ""}</p>`;
+    const rd = I.regions[region], pdata = rd.profiles[p], today = T.regions[region], gate = rd.gate_open, pr = I.profiles[p];
+    const agreeToday = E.agreement[region].slice(-1)[0].agreement, confW = today.confidence;
     const clockWord = confW >= 0.6 ? "full" : "reduced";
     const aiWord = !gate ? "none" : (agreeToday != null && agreeToday >= 0.5 ? "full" : "reduced");
-    const pr = I.profiles[p];
-    const horizon = scores[1] === 0 ? "3 years or less: the tactical view matters most" : scores[1] === 3 ? "10 years or more: the strategic mix matters most" : "3 to 10 years: both the strategic mix and the tilt matter";
     const hist = pdata.history["Buy-and-hold"] || {};
     const warn = pr.maxdd * 0.75;
-    const seg = a => `<tr><td class="l">${ASSET_LABEL[a]}</td><td>${F.weight(pdata.saa[a])}</td><td>${F.weight(pdata.clock[a])}</td><td>${F.weight(pdata.ai[a])}</td></tr>`;
-    const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${VERDICT_WORD[c.verdict]}${c.switched_off_today ? " (the tilt is switched off today)" : ""}</li>`).join("");
-    result = `<section class="sec"><div class="card"><h3>Growth of 1 over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3><div id="wealth-plot" class="plot" style="height:380px"></div>
-      <p class="note">Monthly, net of costs. Lines are the strategies on this site; the strategic mix is the starting point for every profile.</p></div></section>
-      <section class="sec"><div class="g2">
-      <div class="card"><h3>Your profile: ${esc(p)}</h3>
-        <p>${esc(PROFILE_LINE[p])}</p>
-        <p>Maximum loss limit: ${F.pct(pr.maxdd)}. Ideal range for equity: ${F.share(pr.eq[0])} to ${F.share(pr.eq[1])}. Tilt band: ±${F.share(pr.band)}.</p>
-        ${score.capped ? `<p class="note">Your answers would have placed you higher; the tolerable-decline answer caps the profile.</p>` : ""}
-        ${score.liquidityCapped ? `<p class="note">Your need for cash within one year caps the profile.</p>` : ""}
-        <p class="note">Horizon: ${esc(horizon)}.</p>
-      </div>
-      <div class="card"><h3>Drawdown monitor</h3>
+    const ASSETS6 = ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"];
+    const mixCard = (title, w, base) => `<div class="card mixcard"><h3>${title}</h3><table class="ind">${ASSETS6.map(a => `<tr><td class="l">${ASSET_LABEL[a]}</td><td>${F.weight(w[a])}</td>${base ? `<td class="chg">${F.pp((w[a] - base[a]) * 100)}</td>` : ""}</tr>`).join("")}</table>
+      ${base ? `<p class="note">The right-hand figure is the change against the strategic mix, in percentage points (pp).</p>` : `<p class="note">The starting point for every profile.</p>`}</div>`;
+    const phaseKey = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" }[today.phase];
+    const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${pill(c.verdict)} ${c.phase === today.phase ? `<span class="chip-now">today's phase</span> ` : ""}${c.switched_off_today ? " (the tilt is switched off today) " : ""}<a href="#research?fw=clock">See the study</a></li>`).join("");
+    result = `<section class="sec tight"><div class="card"><h3>Growth of ${F.start(region)} over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3>
+        <div class="chart-tools"><button class="btn alt small" id="reset-zoom">Reset zoom</button><span class="note">Drag to zoom, double-click to reset.</span></div>
+        <div id="wealth-plot" class="plot" style="height:400px"></div>
+        <p class="note">Monthly, net of costs, in ${region === "IN" ? "rupees" : region === "EU" ? "euros" : "dollars"}. Display arithmetic only: the start amount times the frozen growth of 1.</p></div></section>
+      <section class="sec tight"><div class="g3 mixgrid">${mixCard("Strategic mix", pdata.saa)}${long ? "" : mixCard("Today: Clock rules", pdata.clock, pdata.saa) + mixCard("Today: AI with safety gate", pdata.ai, pdata.saa)}</div>
+        ${long ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">For horizons over 10 years, short-term tilts add little; stick to the strategic mix and rebalance.</p>` : ""}</section>
+      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Why the tilt</h3><p class="note" style="margin:0 0 12px"><span class="chip-now">${esc(today.phase)} now: ${F.weight(today.probs[phaseKey])} probability</span></p>
+        <p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`}
+      <section class="sec tight"><div class="card"><h3>Drawdown monitor</h3>
         <table class="ind"><tr><th class="l">State</th><th class="l">Meaning</th></tr>
         <tr><td class="l">Normal</td><td class="l">Losses from the peak are smaller than ${F.pct(warn)}.</td></tr>
         <tr><td class="l">Warning</td><td class="l">Losses reach ${F.pct(warn)} (${F.share(75)} of the limit).</td></tr>
         <tr><td class="l">Breach</td><td class="l">Losses reach ${F.pct(pr.maxdd)} (the limit).</td></tr></table>
         <p class="note">This is a risk-monitoring threshold, not a guarantee. Your live state needs your holdings, which this site does not see.</p>
-        <p><b>History for this profile in this country:</b> the strategic mix's worst drawdown was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p>
-      </div></div></section>
-      <section class="sec"><h2>Your mix</h2><div class="scroll"><table class="ind">
-        <tr><th class="l">Asset</th><th>Strategic mix</th><th>Today, Clock rules</th><th>Today, AI with safety gate</th></tr>
-        ${["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"].map(seg).join("")}</table>
-        <p class="note">Conviction, from frozen states only: Clock tilt ${esc(clockWord)} (phase confidence ${confidenceWord(confW)}). AI tilt ${esc(aiWord)} (safety gate ${gate ? "open" : "closed"}; model agreement ${agreementWord(agreeToday)}).</p></div>
-        <div class="card"><h3>Why the tilt</h3><p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`;
+        <p><b>History for this profile in this country:</b> the strategic mix's worst drawdown was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p></div></section>
+      ${long ? "" : `<section class="sec tight"><div class="card"><h3>Conviction</h3><p>Clock tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI tilt: <b>${esc(aiWord)}</b> (safety gate ${gate ? "open" : "closed"}; model agreement ${agreementWord(agreeToday)}).</p>
+        <p class="note">Conviction comes from frozen states only: whether the gate is open, how confident the phase reading is, and whether the four models agree.</p></div></section>`}`;
   }
-  el.innerHTML = header("Your plan", "Answer the questions and see a strategic mix, today's tilt and the monitoring thresholds for your profile. Educational, not investment advice.") +
-    `<div class="g2">${q}</div><section class="sec">${result}</section>`;
-  if (answered === QUESTIONS.length) {
+  el.innerHTML = header("Your plan", "Answer three questions and see a strategic mix, today's tilt and the monitoring thresholds for your profile. Educational, not investment advice.") +
+    (showQ ? `<div class="qgrid">${qHTML}</div>` : bar) + result;
+  if (done && !showQ) {
     const C = await J("charts");
-    const reg = Object.keys(REG)[ANS[0]], p = PROFILES.includes(S.p) ? S.p : "Balanced";
+    const reg = PLAN.r, p = planProfile().profile;
     const sets = C.wealth[`${reg}|${p}`];
+    const keep = PLAN.h === 2 ? ["Strategic mix", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"] :
+      ["Strategic mix", "Clock rules", "AI with safety gate", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"];
     if (sets) {
-      const traces = Object.keys(sets).map(name => ({ type: "scatter", mode: "lines", name, x: sets[name].months, y: sets[name].wealth }));
-      setTimeout(() => plot("wealth-plot", traces, { yaxis: { title: "Growth of 1" }, xaxis: { type: "date" } }), 0);
+      const traces = keep.filter(n => sets[n]).map(name => ({ type: "scatter", mode: "lines", name, x: sets[name].months, y: sets[name].wealth,
+        text: sets[name].wealth.map(w => F.money(reg, w)), hovertemplate: "%{text}<extra>" + name + "</extra>" }));
+      const top = Math.max(...traces.map(tr => Math.max(...tr.y))), step = top > 6 ? 2 : 1;
+      const ticks = []; for (let t = step; t <= top + 0.01; t += step) ticks.push(t);
+      setTimeout(() => plot("wealth-plot", traces, { yaxis: { title: "Value of the portfolio", tickvals: ticks, ticktext: ticks.map(t => F.compact(reg, t)) },
+        xaxis: { type: "date" }, legend: { orientation: "h", y: -0.2 } }), 0);
+      const rz = document.getElementById("reset-zoom");
+      if (rz) rz.onclick = () => window.Plotly && Plotly.relayout("wealth-plot", { "xaxis.autorange": true, "yaxis.autorange": true });
     }
   }
-  el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { ANS[+b.dataset.q] = +b.dataset.a; pagePlan(el); });
+  const ed = document.getElementById("edit-profile");
+  if (ed) ed.onclick = () => { PLAN.edit = true; pagePlan(el); };
+  el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    const qq = QUESTIONS[+b.dataset.q], j = +b.dataset.a;
+    PLAN[qq.key] = qq.key === "r" ? qq.vals[j] : j;
+    if (qq.key === "r") S.r = PLAN.r;
+    if (PLAN.r != null && PLAN.h != null && PLAN.d != null) PLAN.edit = false;
+    pagePlan(el);
+  });
 }
 
 /* ============================================================================ METHODS */

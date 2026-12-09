@@ -106,3 +106,17 @@ table.ind td:nth-child(2),table.ind th:nth-child(2){text-align:right;white-space
 .defs dd{margin:0}
 @media (max-width:760px){.g3.fwgrid,.findgrid{grid-template-columns:1fr}.hero.compact h1{font-size:30px}.card{padding:22px 20px}}
 .brand-note{display:block;margin-top:2px}.fw .idea{min-height:42px}
+
+.qgrid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+@media (max-width:900px){.qgrid{grid-template-columns:1fr}.mixgrid{grid-template-columns:1fr}}
+.profbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;padding:16px 24px}
+.btn.small{padding:7px 16px;font-size:14px}
+.chart-tools{display:flex;align-items:center;gap:12px;margin:8px 0}
+.mixgrid{align-items:stretch;justify-content:center}
+.mixcard{display:flex;flex-direction:column}
+.mixcard table{flex:1}
+.mixcard td.chg{color:var(--ink3);font-size:13px}
+.chip-now{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);border:1px solid var(--edge)}
+.mixcard td.chg{white-space:nowrap;text-align:right}
+.mixcard td.l{width:55%}
+table.ind td.l:nth-child(2){text-align:left;white-space:normal}

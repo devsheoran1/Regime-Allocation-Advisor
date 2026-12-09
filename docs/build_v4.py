@@ -528,7 +528,7 @@ def build_charts(S, t70):
                 "AI with safety gate": res["AI ranking, with safety gate"],
                 "Output-gap cycle rules": v2[(r, p, "S1")],
                 "Permanent Portfolio (Browne)": v2[(r, "Benchmark", "Permanent")],
-                "All Weather (levered)": res["All Weather (Bridgewater-style)"],
+                "All Weather (Bridgewater-style)": res["All Weather (Bridgewater-style)"],
             }
             out = {}
             for name, bt in series.items():
