@@ -70,7 +70,7 @@ def main():
                 page.wait_for_selector("#page h1", timeout=15000)
                 page.wait_for_timeout(600)
                 text = page.evaluate("""() => { const c = document.getElementById('page').cloneNode(true);
-                    c.querySelectorAll('.plot, svg').forEach(n => n.remove());
+                    c.querySelectorAll('.plot, svg, .brief').forEach(n => n.remove());   // the AI brief has its own validator (make_brief.py)
                     c.querySelectorAll('td,th,li,p,h1,h2,h3,span,button,a,div,abbr').forEach(n => n.after(' '));
                     return c.innerText; }""")  # chart axes are drawn by the plotting library, not by the formatter
                 fmt = set(page.evaluate("Array.from(window.FMT_LOG || [])"))

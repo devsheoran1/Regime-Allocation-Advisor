@@ -186,3 +186,33 @@ tr.basel td{border-top:2px solid var(--edge);font-style:italic}
 .gi{border:0;background:none;color:var(--accent);font-size:.82em;line-height:1;padding:0 0 0 3px;cursor:pointer;vertical-align:baseline;font-weight:400}
 #gpop{position:absolute;z-index:30;background:#fff;color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;font-weight:400;text-transform:none;letter-spacing:0;box-shadow:0 8px 24px rgba(20,23,28,.16)}
 #gpop p{margin-top:4px}
+
+/* Economy today */
+.itiles.row8{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.row8 .itile{padding:12px 10px;gap:4px;position:static}
+.row8 .iname{font-size:12px;min-height:32px;overflow-wrap:anywhere}
+.row8 .ival{font-size:19px}
+.row8 .chgs{display:flex;flex-direction:column;min-height:36px;font-size:12px}
+.row8 .chg{font-size:12px}
+.row8 .spark{margin-top:auto}
+.row8 .asof{font-size:11px;line-height:1.35;min-height:30px}
+.row8 .itile{position:relative}
+.row8 .pop{left:0;right:auto;width:240px;top:40px}
+.row8 .itile:nth-child(n+6) .pop{left:auto;right:0}
+@media (max-width:1100px){.itiles.row8{grid-template-columns:repeat(4,minmax(0,1fr))}.row8 .itile:nth-child(n+6) .pop{left:0;right:auto}.row8 .itile:nth-child(4n) .pop,.row8 .itile:nth-child(4n+3) .pop{left:auto;right:0}}
+@media (max-width:760px){.itiles.row8{grid-template-columns:repeat(2,minmax(0,1fr))}.row8 .itile .pop{left:0;right:auto;width:200px}.row8 .itile:nth-child(2n) .pop{left:auto;right:0}}
+.mrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mrow label{font-size:17px;font-weight:600}
+.mrow select{font:inherit;font-weight:400;padding:6px 10px;border-radius:8px;border:1px solid var(--edge);background:var(--card)}
+.econ{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:20px;align-items:stretch}
+.econ .card{padding:20px 22px;display:flex;flex-direction:column}
+.econ #quad-plot{flex:1;min-height:380px;height:380px}
+.econ .bars{margin-top:auto;margin-bottom:auto}
+.econ .bar-row{grid-template-columns:84px 1fr 44px;gap:8px;margin:18px 0}
+@media (max-width:760px){.econ{grid-template-columns:1fr}}
+.brief .bh{margin-top:14px;font-weight:600}
+.brief .src{font-size:12px}
+.capnote{margin:8px 0 12px}
+.trace{margin-top:14px;font-size:13px}
+.trace summary{cursor:pointer;color:var(--accent);font-weight:600}
+.trace pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:10px;font-size:12px;max-height:320px;overflow:auto}

@@ -47,7 +47,9 @@ FEATURE_PUBLIC = {
     "slope_10y2y_z": "Yield curve 10y minus 2y", "slope_10y3m_z": "Yield curve 10y minus 3m",
     "sb_corr36_z": "36-month stock-bond correlation", "ogap_z": "Output gap", "cli_z": "Leading indicator level",
     "cli_chg3_z": "Leading indicator change", "taylor_gap_z": "Taylor-rule gap", "gap_x_rv_z": "Output gap times volatility",
-    "mom3": "3-month momentum", "mom12": "12-month momentum", "vol12": "12-month volatility", "carry_z": "Bond carry"}
+    "mom3": "3-month momentum", "mom12": "12-month momentum", "vol12": "12-month volatility", "carry_z": "Bond carry",
+    **{f"dummy {k}": f"{v} normal average return (baseline)" for k, v in
+       {"EQ": "Home equity's", "BD": "Government bonds'", "COMM": "Commodities'", "GOLD": "Gold's", "ALT": "Alternatives'"}.items()}}
 
 
 import re as _re
@@ -296,6 +298,43 @@ def hist_extras(S, EX, r, d):
     return out
 
 
+def ref_labels(S, EX, r, d):
+    """The period each reading describes (day, month or quarter), shown as the tile's "As of" line. Same sources and
+    as-of rules as the values; nothing later than d."""
+    B = S["B"]
+    dl = B["daily"]
+    mp = d.to_period("M")
+    ix = pd.DatetimeIndex([d])
+    month = lambda x: None if x is None or pd.isna(x) else str(pd.Period(x, freq="M"))
+    quarter = lambda q: None if q is None else f"{q.year}-Q{q.quarter}"
+    day = lambda s: (lambda c: str(c.index[-1].date()) if len(c) else None)(s.loc[:d].dropna())
+    ref = lambda pit: month(asof(pit, ix)[1].iloc[0])
+    pol = EX["policy"][r].loc[:mp - 1].dropna()
+    out = {"policy": month(pol.index[-1]) if len(pol) else None, "stock_bond_corr": str(mp - 1), "vix": day(dl["VIX"]),
+           "p_turb": str(d.date())}
+    if r == "US":
+        g = B["alfred"]["GDPC1"]
+        known = g[g["realtime_start"] <= d]["date"]
+        out.update(y2=day(dl["DGS2"]), y10=day(dl["DGS10"]), slope_2y=day(dl["T10Y2Y"]), slope_3m=day(dl["T10Y3M"]),
+                   cpi=str(mp - 1), core=ref(yoy(B["pit"]["US_COREPCE_IDX"])), cli=ref(FT._pit(EX["cli"]["USA"].dropna(), 1, "CLI")),
+                   gap=quarter(pd.Timestamp(known.max()).to_period("Q")) if len(known) else None)
+        out["taylor"] = out["core"]
+    elif r == "EU":
+        gdp = EX["eu_gdp"]
+        k = int(((gdp.index.to_timestamp(how="end").normalize() + pd.offsets.MonthEnd(2)) <= d).sum())
+        out.update(y2=day(dl["BUND2_Y"]), y10=day(dl["BUND_Y"]), slope_2y=day(dl["BUND_Y"]), slope_3m=day(dl["BUND_Y"]),
+                   cpi=ref(B["pit"]["EU_HICP_YOY"]), core=ref(B["pit"]["EU_CORE_YOY"]),
+                   cli=ref(FT._pit(EX["cli"]["G4E"].dropna(), 1, "CLI")), gap=quarter(gdp.index[k - 1]) if k else None)
+        out["taylor"] = out["core"]
+    else:
+        cs = EX["cli"]["IND"].dropna()
+        dev = cs - cs.shift(1).rolling(36, min_periods=36).mean()
+        out.update(y2=None, y10=str(mp - 1), slope_2y=None, slope_3m=str(mp - 1), cpi=ref(yoy(B["pit"]["IN_CPI_IMF"])), core=None,
+                   cli=ref(FT._pit(cs, 1, "CLI")), gap=ref(FT._pit(dev.dropna(), 1, "CLIDEV")))
+        out["taylor"] = out["cpi"]
+    return out
+
+
 def build_today_history(S, EX):
     """Monthly history Jan 2006 to Nov 2026 per country (display only; every value uses data available at its decision date)."""
     dates = [d for d in S["dd"] if d >= pd.Timestamp("2006-01-01")]
@@ -307,8 +346,10 @@ def build_today_history(S, EX):
         keys = ["pR", "pE", "pP", "pC", "growth", "inflation", "conf", "p_turb", "vix", "slope_3m", "slope_2y", "gap", "taylor",
                 "stock_bond_corr", "policy", "y2", "y10", "cpi", "core", "cli"]
         cols = {k: [] for k in keys}
-        labels, stale = [], []
+        labels, stale, refs = [], [], {}
         for d in dates:
+            for k, v in ref_labels(S, EX, r, d).items():
+                refs.setdefault(k, []).append(v)
             row = q.loc[d]
             ind = raw_indicators(S, EX, r, d)
             ex = hist_extras(S, EX, r, d)
@@ -324,7 +365,7 @@ def build_today_history(S, EX):
                 cols[k].append(None if v is None or not np.isfinite(float(v)) else round(float(v), 4))
             labels.append(str(row["label"]))
             stale.append(bool(row["growth_stale"]) or bool(row["inflation_stale"]))
-        out["regions"][r] = {"series": cols, "label": labels, "stale": stale}
+        out["regions"][r] = {"series": cols, "ref": refs, "label": labels, "stale": stale}
     return out
 
 
@@ -499,8 +540,8 @@ def methods():
 
 # ============================================================================ additions for the Part A pages
 FEATURE_MEANING = {
-    "growth_score": "Growth surprise: whether the economy is running above or below what forecasters expected (Cooper & Priestley 2009 for the output-gap idea; Greetham & Hartnell 2004 for the Clock).",
-    "infl_score": "Inflation surprise against expectations and trend (Bridgewater 2012, All Weather).",
+    "growth_score": "The average of this country's growth readings (activity, jobs or confidence surveys), each compared with its own past (Greetham & Hartnell 2004 for the Clock).",
+    "infl_score": "The average of this country's inflation readings, measured against forecasts or the recent trend (Bridgewater 2012, All Weather).",
     "p_Recovery": "Probability the economy is in Recovery (growth up, inflation down): the Clock's stocks phase.",
     "p_Overheat": "Probability of Expansion (growth up, inflation up): the Clock's commodities phase.",
     "p_Stagflation": "Probability of Peak (growth down, inflation up): the Clock's cash phase.",
@@ -522,8 +563,8 @@ FEATURE_MEANING = {
     "mom12": "Twelve-month price momentum (Moskowitz, Ooi & Pedersen 2012).",
     "vol12": "Twelve-month volatility of the asset.",
     "carry_z": "Yield earned by holding the bonds over cash (Koijen et al. 2018).",
-    "dummy EQ": "Fixed effect for home equity.", "dummy BD": "Fixed effect for government bonds.",
-    "dummy COMM": "Fixed effect for commodities.", "dummy GOLD": "Fixed effect for gold.", "dummy ALT": "Fixed effect for alternatives.",
+    **{f"dummy {k}": f"How {v} has done on average, whatever the economy is doing. It is the starting point the other drivers adjust."
+       for k, v in {"EQ": "home equity", "BD": "government bonds", "COMM": "commodities", "GOLD": "gold", "ALT": "global alternatives"}.items()},
 }
 
 
@@ -636,8 +677,8 @@ def conviction(gate_open, confidence, agreement_v, clock_on, stale):
 
 
 def monthly_tilts(S, MOD, kinds, od, profile="Balanced"):
-    """For each region and decision date: the Balanced profile's AI-with-gate weights (or the strategic mix when the gate is
-    closed), in public groups, plus the Clock tilt for that month. Read from the frozen engine's scores and gate rule."""
+    """For each region and decision date: the Balanced profile's base portfolio, what the AI ranking would change, and
+    whether the safety check allowed it. Read from the frozen engine's scores and gate rule."""
     dd, VU = S["dd"], S["VU"]
     out = {}
     for r in REGIONS:
@@ -650,11 +691,8 @@ def monthly_tilts(S, MOD, kinds, od, profile="Balanced"):
             base = EN.saa_at(S["saa"][(r, "a")][profile], d)
             row = ens[i]
             gate = ST.gate_open(GATE_IC[r], d, dd) if GATE_IC.get(r) is not None else False
-            if gate and np.isfinite(row).any():
-                ai = ST.apply_tilts(base, ST.ai_score(row, np.isfinite(row)), profile, bonds)
-            else:
-                ai = dict(base)
-            seq.append({"date": str(d.date()), "ai": grouped(ai, bonds, r), "gate": bool(gate)})
+            ai = ST.apply_tilts(base, ST.ai_score(row, np.isfinite(row)), profile, bonds) if np.isfinite(row).any() else dict(base)
+            seq.append({"date": str(d.date()), "base": grouped(base, bonds, r), "ai": grouped(ai, bonds, r), "gate": bool(gate)})
         out[r] = seq
     return out
 

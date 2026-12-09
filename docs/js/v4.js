@@ -324,102 +324,136 @@ function wireInfo(root) {
     pop.hidden = !open; b.setAttribute("aria-expanded", String(open));
   });
 }
-const PP = `<abbr title="percentage points">pp</abbr>`;
-// key, name, how a reading is shown, how a change is shown (value units), explanation, source study
+// key, name, how a reading is shown, how a change is shown, explanation, source study. The page shows the first eight with data.
 const IND_TILES = [
   ["policy", "Policy rate", x => F.rate(x), d => F.ppc(d), "The rate the central bank sets for overnight borrowing. Rising rates tighten conditions for shares and bonds; falling rates ease them.", "Taylor (1993)"],
-  ["y2", "2-year government yield", x => F.rate(x), d => F.ppc(d), "What the government pays to borrow for two years. It tracks where investors expect the policy rate to go.", "Harvey (1989)"],
-  ["y10", "10-year government yield", x => F.rate(x), d => F.ppc(d), "What the government pays to borrow for ten years. It reflects expected growth, inflation and the compensation investors want for holding long bonds.", "Harvey (1989)"],
-  ["slope_2y", "Yield curve, 10-year minus 2-year", x => F.ppu(x), d => F.ppc(d), "The gap between the ten-year and two-year yields. A flat or inverted curve has often come before slowdowns.", "Harvey (1989)"],
-  ["slope_3m", "Yield curve, 10-year minus 3-month", x => F.ppu(x), d => F.ppc(d), "The gap between the ten-year yield and the three-month rate. It is the version of the curve most often linked to later recessions.", "Harvey (1989)"],
-  ["cpi", "Consumer price inflation, year on year", x => F.pct(x), d => F.ppc(d), "How much consumer prices are up on a year earlier. Rising inflation is one half of what the Investment Clock uses to name the phase.", "Greetham and Hartnell (2004)"],
-  ["core", "Core inflation, year on year", x => F.pct(x), d => F.ppc(d), "Inflation without the most volatile items, so it is the steadier guide to the underlying trend. Central banks watch it closely.", "Greetham and Hartnell (2004)"],
+  ["cpi", "Inflation, year on year", x => F.pct(x), d => F.ppc(d), "How much consumer prices are up on a year earlier. Rising inflation is one half of what the Investment Clock uses to name the phase.", "Greetham and Hartnell (2004)"],
+  ["core", "Core inflation", x => F.pct(x), d => F.ppc(d), "Inflation without the most volatile items, so it is the steadier guide to the underlying trend. Central banks watch it closely.", "Greetham and Hartnell (2004)"],
   ["gap", "Output gap", x => F.pct(x), d => F.ppc(d), "How far the economy runs above (positive) or below (negative) its normal capacity, measured with data known at the time. A positive gap tends to come with rising price pressure.", "Hamilton (2018)"],
   ["cli", "Leading indicator", x => F.level(x), d => F.diff(d), "An index built from surveys and financial data that tends to turn before growth does. Above 100 means growth above trend; below 100 means below.", "OECD composite leading indicator"],
   ["taylor", "Taylor-rule gap", x => F.ppu(x), d => F.ppc(d), "The policy rate minus the rate a simple rule based on inflation and the output gap would suggest. A negative number means policy is looser than the rule says.", "Taylor (1993)"],
-  ["stock_bond_corr", "Stock-bond correlation, 36 months", x => F.ratio(x), d => F.diff(d), "How closely stocks and government bonds have moved together over three years. A low or negative value means bonds still cushion falls in shares.", "Ilmanen (2003)"],
+  ["stock_bond_corr", "Stock-bond link", x => F.ratio(x), d => F.diff(d), "How closely shares and government bonds have moved together over three years (a correlation). A low or negative value means bonds still cushion falls in shares.", "Ilmanen (2003)"],
+  ["p_turb", "Turbulence chance", x => F.weight(x), d => F.ppc(d * 100), "The chance that next month is turbulent, from a model fitted to each country's own market data. It is a probability, not a forecast of what will happen.", "the turbulence model on this site"],
+  ["slope_3m", "Curve, 10y minus 3m", x => F.ppu(x), d => F.ppc(d), "The gap between the ten-year yield and the three-month rate. It is the version of the yield curve most often linked to later recessions.", "Harvey (1989)"],
+  ["slope_2y", "Curve, 10y minus 2y", x => F.ppu(x), d => F.ppc(d), "The gap between the ten-year and two-year yields. A flat or inverted curve has often come before slowdowns.", "Harvey (1989)"],
+  ["y10", "10-year yield", x => F.rate(x), d => F.ppc(d), "What the government pays to borrow for ten years. It reflects expected growth, inflation and the extra return investors want for holding long bonds.", "Harvey (1989)"],
   ["vix", "VIX (fear gauge)", x => F.level(x), d => F.diff(d), "The market's expected swing in US shares over the next month, from option prices. Readings above about 25 usually mean stressed markets.", "the VIX test on this site"],
-  ["p_turb", "Turbulence probability", x => F.weight(x), d => F.ppc(d * 100), "The chance that next month is turbulent, from a model fitted to each country's own market data. It is a probability, not a forecast of what will happen.", "the turbulence model on this site"],
 ];
+const TILES_PER_ROW = 8;
+function refDate(x) {
+  if (!x) return "";
+  const p = x.split("-");
+  if (p.length === 3) return longDate(x, "day");
+  return p[1][0] === "Q" ? `${p[1]} ${p[0]}` : monthLabel(x);
+}
+function tileHTML(name, info, src, value, changes, spark, asOf, note) {
+  return `<div class="itile"><div class="ihead"><span class="iname nogl">${esc(name)}</span>${infoHTML(info, src)}</div>
+    <div class="ival">${value}</div>${note ? `<span class="chg muted">${esc(note)}</span>` : ""}<div class="chgs">${changes}</div>${sparkSVG(spark)}
+    <p class="asof">As of ${asOf}</p></div>`;
+}
 function indTiles(H, idx) {
   const ser = H.series;
-  return IND_TILES.filter(t => ser[t[0]] && ser[t[0]][idx] != null).map(([k, name, fmt, cfmt, info, src]) => {
+  return IND_TILES.filter(t => ser[t[0]] && ser[t[0]][idx] != null).slice(0, TILES_PER_ROW).map(([k, name, fmt, cfmt, info, src]) => {
     const v = ser[k][idx], prev = idx > 0 ? ser[k][idx - 1] : null;
-    const d = prev == null ? null : v - prev;
     const spark = ser[k].slice(Math.max(0, idx - 11), idx + 1).filter(x => x != null);
-    return `<div class="itile"><div class="ihead"><span class="iname">${esc(name)}</span>${infoHTML(info, src)}</div>
-      <div class="ival">${fmt(v)}</div>${chgHTML("vs last month", d, cfmt)}${sparkSVG(spark)}</div>`;
+    return tileHTML(name, info, src, fmt(v), chgHTML("1 month", prev == null ? null : v - prev, cfmt), spark, refDate(H.ref[k] && H.ref[k][idx]));
   }).join("");
 }
-function marketTile(t) {
-  if (!t.available) return `<div class="itile na"><div class="ihead"><span class="iname">${esc(t.name)}</span>${infoHTML(t.info + " Not available in this build: " + t.reason, t.source)}</div>
-      <div class="ival muted">Not available in this build</div></div>`;
-  const val = t.kind === "rate" ? (t.unit === "pp" ? F.ppu(t.value) : F.rate(t.value)) : t.kind === "ratio" ? F.level(t.value)
-    : t.kind === "fx" ? F.fx(t.value, t.value > 20 ? 2 : 4) : F.price(t.value);
-  const cf = t.change_kind === "pct" ? F.chg : F.ppc;
-  return `<div class="itile"><div class="ihead"><span class="iname">${esc(t.name)}</span>${infoHTML(t.info, t.source)}</div>
-    <div class="ival">${val}</div>${chgHTML("1 month", t.change_1m, cf)}${chgHTML("12 months", t.change_12m, cf)}${sparkSVG(t.spark)}
-    <p class="asof">As of ${longDate(t.as_of, t.grain)} · ${esc(t.source)}</p></div>`;
+function mktValue(t, x) {
+  return t.kind === "rate" ? (t.unit === "pp" ? F.ppu(x) : F.rate(x)) : t.kind === "ratio" || t.kind === "level" && t.change_kind === "pp" ? F.level(x)
+    : t.kind === "fx" ? F.fx(x, x > 20 ? 2 : 4) : F.price(x);
+}
+function marketTiles(tiles, idx, last) {
+  const cf = t => (t.change_kind === "pct" ? F.chg : F.ppc);
+  return tiles.map(t => {
+    const now = idx === last ? t.now : null;
+    const changes = (a, b) => chgHTML("1 month", a, cf(t)) + chgHTML("12 months", b, cf(t));
+    if (now) return tileHTML(t.name, t.info, t.source, mktValue(t, now.value), changes(now.c1, now.c12), t.index ? t.v.slice(idx - 11, idx + 1).filter(x => x != null) : [], refDate(now.as_of));
+    const v = t.v[idx];
+    if (v == null) return "";
+    const spark = t.v.slice(Math.max(0, idx - 11), idx + 1).filter(x => x != null);
+    if (t.index) return tileHTML(t.name, t.info, t.source, F.chg(v), "", spark, refDate(t.d[idx]), "change over 12 months");
+    return tileHTML(t.name, t.info, t.source, mktValue(t, v), changes(t.c1[idx], t.c12[idx]), spark, refDate(t.d[idx]));
+  }).filter(Boolean).slice(0, TILES_PER_ROW).join("");
+}
+/* month slider and drop-down, kept in step; shared by Economy today and Inside the AI */
+function monthPicker(months, idx) {
+  return `<div class="card slider"><div class="mrow"><label>Month <select id="msel">${months.map((m, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
+    <span class="muted" id="mdate"></span></div><input id="mslider" type="range" min="0" max="${months.length - 1}" step="1" value="${idx}" aria-label="Month"></div>`;
+}
+function wirePicker(el, onChange) {
+  const slider = el.querySelector("#mslider"), sel = el.querySelector("#msel");
+  slider.oninput = () => { sel.value = slider.value; onChange(+slider.value); };
+  sel.onchange = () => { slider.value = sel.value; onChange(+sel.value); };
+}
+let BRIEF = null;
+function loadBrief() {
+  if (!BRIEF) BRIEF = J("brief").catch(() => ({ status: "missing" }));
+  return BRIEF;
+}
+function briefHTML(B, region, extra) {
+  const R = B && B.status === "ok" && B.regions && B.regions[region];
+  if (!R || !R.show) return "";
+  const cite = ids => (ids || []).map(i => `<a href="${esc(R.sources[i].url)}" target="_blank" rel="noopener">${esc(R.sources[i].title)}</a>`).join(", ");
+  const items = (title, rows) => rows.length ? `<p class="bh">${title}</p><ul class="plain">${rows.map(x => `<li>${esc(x.text)} <span class="src">${cite(x.sources)}</span></li>`).join("")}</ul>` : "";
+  return `<section class="sec tight brief nogl"><div class="card"><h3>AI market brief: ${REG[region]}</h3>
+    <p class="capnote">AI-generated market brief (Gemini with web search), ${longDate(B.date, "day")}. Not part of the tested results.</p>
+    <p>${R.show.summary.map(x => esc(x.text)).join(" ")}</p>
+    ${items("What our model may be missing", R.show.missing)}${items("Where professional outlooks differ from our tilts", R.show.differ)}
+    ${extra ? `<p><b>${esc(extra)}</b></p>` : ""}
+    <details class="trace"><summary>Show trace</summary><p>Model: ${esc(B.model)}. Search queries: ${esc((R.queries || []).join("; "))}.</p>
+      <p>Checks: ${esc(R.check_summary)}</p><p><b>Prompt sent</b></p><pre>${esc(R.prompt)}</pre><p><b>Model answer, before the checks</b></p><pre>${esc(R.response)}</pre></details></div></section>`;
 }
 async function pageToday(el) {
   const H = await J("today_history");
   const MK = await J("market");
+  const BR = await loadBrief();
   const n = H.months.length;
   if (TODAY_IDX == null || TODAY_IDX >= n) TODAY_IDX = n - 1;
   const mk = MK.tiles.filter(t => t.region === S.r);
-  el.innerHTML = header("Today", "Pick any month from January 2006 to November 2026. The readings below use only data known at that month's decision date.") +
-    regionTabs("today") +
-    `<div class="card slider"><label for="mslider"><b id="mlabel"></b> <span class="muted" id="mdate"></span></label>
-       <input id="mslider" type="range" min="0" max="${n - 1}" step="1" value="${TODAY_IDX}" aria-label="Month"></div>
-     <div id="today-body"></div>
-     <section class="sec"><h2>Market snapshot</h2><p class="sub">The latest available value for each series. This section does not follow the month slider. Display only: nothing here feeds any model or result.</p>
-       <div class="itiles" id="mkt">${mk.map(marketTile).join("")}</div></section>`;
-  const body = el.querySelector("#today-body");
+  const R = H.regions[S.r], ser = R.series;
+  el.innerHTML = header("Economy today", "Pick any month from January 2006 to November 2026. Each reading uses only data known at that month's decision date.") +
+    regionTabs("today") + monthPicker(H.months, TODAY_IDX) +
+    `<section class="sec tight"><h2>Indicators</h2><div class="itiles row8" id="ind"></div></section>
+     <section class="sec tight"><h2>Market snapshot</h2><p class="sub">Market prices at the chosen month's decision date. Price-to-earnings figures exist only as a current reading, so they appear in the latest month alone. Display only: nothing here feeds a model or a result.</p><div class="itiles row8" id="mkt"></div></section>
+     <section class="sec tight econ"><div class="card" id="phase"></div>
+       <div class="card"><h3>How the economy is moving</h3><p class="note">The big dot is the chosen month; the faded ones are the months before. Right means growth is picking up, up means inflation is picking up.</p><div id="quad-plot" class="plot"></div></div></section>
+     <section class="sec tight"><div class="card"><h3>Turbulence: chance of a turbulent month next</h3><div id="turb-plot" class="plot" style="height:260px"></div><p class="note" id="turb-note"></p></div></section>
+     <section class="sec tight"><div class="card"><h3>Phase probabilities over time</h3><div id="area-plot" class="plot" style="height:300px"></div></div></section>
+     ${briefHTML(BR, S.r)}`;
+  const xm = H.months.map(m => m + "-01");
   const draw = () => {
-    const i = TODAY_IDX, R = H.regions[S.r], ser = R.series;
-    const label = R.label[i];
-    el.querySelector("#mlabel").textContent = monthLabel(H.months[i]);
+    const i = TODAY_IDX, label = R.label[i], conf = ser.conf[i];
     el.querySelector("#mdate").textContent = `Signals as of ${longDate(H.dates[i], "day")}`;
+    el.querySelector("#ind").innerHTML = indTiles(R, i);
+    el.querySelector("#mkt").innerHTML = marketTiles(mk, i, n - 1);
     const probs = PH.map(([name, key]) => `<div class="bar-row"><span class="bl">${name}</span><div class="bar"><i style="width:${(ser[key][i] * 100).toFixed(1)}%"></i></div><span class="bv">${F.weight(ser[key][i])}</span></div>`).join("");
-    const conf = ser.conf[i];
-    const vixLine = `Over 2006–2026, a rule that flags turbulence when the VIX is above ${F.count(25)} had the lowest forecast error for next-month turbulence in all three markets. In the United States that gap is clear against the human phase reading; in Europe and India it is clear against the regime model. A measure of each country's own recent volatility does about as well.`;
-    body.innerHTML = `<section class="sec tight"><div class="g2">
-        <div class="card"><h3>Economic phase</h3>
-          <p class="light">${esc(LABEL_PUBLIC[label] || label)}${LABEL_CLOCK[label] ? ` <span class="note">(${esc(LABEL_CLOCK[label])} in the Investment Clock)</span>` : ""}</p>
-          ${R.stale[i] ? `<p class="capnote">The growth or inflation reading for ${REG[S.r]} was more than six months old this month, so the phase reading is neutral. Probabilities are shown for completeness.</p>` : ""}
-          <p class="note">Confidence: ${confidenceWord(conf)} (${F.weight(conf)} for the most likely phase; "high" means at least ${F.share(60)}).</p>
-          <div class="bars">${probs}</div></div>
-        <div class="card"><h3>Turbulence</h3>
-          <p class="light">${F.weight(ser.p_turb[i])} chance of a turbulent month next</p>
-          <p class="note">The turbulence probability comes from a regime model fitted to each country's own data. VIX that month: ${ser.vix[i] == null ? "not available" : F.level(ser.vix[i])}.</p>
-          <p class="note">${esc(vixLine)}</p></div></div></section>
-      <section class="sec tight"><h2>How the economy is moving</h2>
-        <div class="card"><p class="sub">Each dot is one month. The big dot is the chosen month; older dots fade. Right means growth is picking up, up means inflation is picking up.</p>
-          <div id="quad-plot" class="plot" style="height:420px"></div></div>
-        <div class="card" style="margin-top:24px"><p class="sub">Probability of each phase over time. The vertical line marks the chosen month.</p><div id="area-plot" class="plot" style="height:300px"></div></div></section>
-      <section class="sec tight"><h2>Indicators</h2><div class="itiles">${indTiles(R, i)}</div>
-        <p class="note">Shown only where data exists for that country and month. Changes are against the previous month.</p></section>`;
-    wireInfo(body);
-    const xs = ser.growth.slice(Math.max(0, i - 11), i + 1), ys = ser.inflation.slice(Math.max(0, i - 11), i + 1), m = xs.length;
+    el.querySelector("#phase").innerHTML = `<h3>Economic phase</h3><p class="light">${esc(LABEL_PUBLIC[label] || label)}</p>
+      <p class="note">Confidence: ${confidenceWord(conf)} (${F.weight(conf)} for the most likely phase; "high" means at least ${F.share(60)}).</p>
+      <div class="bars">${probs}</div>
+      ${R.stale[i] ? `<p class="capnote">The growth or inflation reading for ${REG[S.r]} was more than six months old this month, so the phase is neutral.</p>` : ""}`;
+    el.querySelector("#turb-note").textContent = `In ${monthLabel(H.months[i])} the chance was ${F.weight(ser.p_turb[i])}. VIX, the US fear gauge, was ${ser.vix[i] == null ? "not available" : F.level(ser.vix[i])}.`;
+    wireInfo(el.querySelector("#page-tiles") || el);
+    const from = Math.max(0, i - 11), xs = ser.growth.slice(from, i + 1), ys = ser.inflation.slice(from, i + 1), m = xs.length;
     const ext = Math.max(0.6, ...xs.map(Math.abs), ...ys.map(Math.abs)) * 1.5;
+    const mark = { type: "line", x0: xm[i], x1: xm[i], y0: 0, y1: 1, yref: "paper", line: { color: "#14171C", width: 2 } };
     setTimeout(() => {
       plot("quad-plot", [
         { type: "scatter", mode: "lines", x: xs, y: ys, line: { color: "#B9C4D2", width: 1.5 }, hoverinfo: "skip", showlegend: false },
-        { type: "scatter", mode: "markers", x: xs, y: ys, showlegend: false, text: H.months.slice(Math.max(0, i - 11), i + 1).map(monthLabel),
+        { type: "scatter", mode: "markers", x: xs, y: ys, showlegend: false, text: H.months.slice(from, i + 1).map(monthLabel),
           marker: { color: "#1F3A5F", size: xs.map((_, k) => (k === m - 1 ? 18 : 8)), opacity: xs.map((_, k) => 0.15 + 0.85 * (k + 1) / m) },
           hovertemplate: "%{text}<extra></extra>" }],
         { xaxis: { title: "Growth score", range: [-ext, ext], zeroline: true }, yaxis: { title: "Inflation score", range: [-ext, ext], zeroline: true },
-          margin: { l: 56, r: 16, t: 16, b: 48 },
-          annotations: [["Recession", -0.9, -0.92], ["Peak", -0.9, 0.92], ["Recovery", 0.9, -0.92], ["Expansion", 0.9, 0.92]].map(([t, x, y]) => ({ text: `<b>${t}</b>`, x: x * ext, y: y * ext, showarrow: false, font: { size: 14, color: "#5B6270" } })) });
-      const xm = H.months.map(mm => mm + "-01");
+          margin: { l: 48, r: 8, t: 8, b: 40 },
+          annotations: [["Recession", -0.7, -0.9], ["Peak", -0.7, 0.9], ["Recovery", 0.7, -0.9], ["Expansion", 0.7, 0.9]].map(([t, x, y]) => ({ text: `<b>${t}</b>`, x: x * ext, y: y * ext, showarrow: false, font: { size: 13, color: "#5B6270" } })) });
+      plot("turb-plot", [{ type: "scatter", mode: "lines", x: xm, y: ser.p_turb, line: { color: "#2f6b9a", width: 1.5 }, hovertemplate: "%{x|%B %Y}: %{y:.0%}<extra></extra>" },
+        { type: "scatter", mode: "markers", x: [xm[i]], y: [ser.p_turb[i]], marker: { color: "#14171C", size: 10 }, hoverinfo: "skip" }],
+        { shapes: [mark], yaxis: { range: [0, 1.02], tickformat: ".0%" }, showlegend: false, margin: { l: 48, r: 8, t: 8, b: 32 } });
       plot("area-plot", PH.map(([name, key, col]) => ({ type: "scatter", mode: "lines", stackgroup: "one", name, x: xm, y: ser[key], line: { width: 0.5, color: col }, fillcolor: col + "cc" })),
-        { shapes: [{ type: "line", x0: xm[i], x1: xm[i], y0: 0, y1: 1, yref: "paper", line: { color: "#14171C", width: 2 } }],
-          yaxis: { range: [0, 1], tickformat: ".0%" }, margin: { l: 56, r: 16, t: 8, b: 56 } });
+        { shapes: [mark], yaxis: { range: [0, 1], tickformat: ".0%" }, margin: { l: 48, r: 8, t: 8, b: 56 } });
     }, 0);
   };
-  const slider = el.querySelector("#mslider");
-  slider.oninput = () => { TODAY_IDX = +slider.value; draw(); };
-  wireInfo(el.querySelector("#mkt").parentElement);
+  wirePicker(el, i => { TODAY_IDX = i; draw(); });
   draw();
 }
 

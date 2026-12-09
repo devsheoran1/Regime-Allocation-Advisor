@@ -18,3 +18,7 @@ data/stoxx/h_*.txt
 data/nifty_sectors/*.json
 outputs/v3/cache/
 data/manual/market/
+
+# Valuation spreadsheets Dev may add by hand (licensed): never commit
+data/manual/sp500_eps.xlsx
+data/manual/nifty50_pe.csv
