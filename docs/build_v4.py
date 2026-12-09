@@ -95,6 +95,23 @@ def public_text(s):
 PHASE_CLAIMS = {"Recovery": "EQ", "Expansion": "COMM", "Peak": "CASHRISK", "Recession": "BOND"}
 
 
+# hand-written topic map (D91, display only): the phases a study's SUBJECT is about. It is not a test and gives no verdict.
+_ALL = ["Recovery", "Expansion", "Peak", "Recession"]
+_INFLATION, _GAP, _DOWNSIDE = ["Expansion", "Peak"], ["Recovery", "Recession"], ["Peak", "Recession"]
+PHASE_TOPICS = {
+    "greetham2004": _ALL, "bridgewater2012": _ALL, "fidelity": _ALL, "imr2014": _ALL,
+    "ilmanen2003": _ALL,            # inflation sets the stock-bond link both when it is high and when it is low
+    "kritzman2012": _ALL, "lumholdt_s7": _ALL, "sheikh2012": _ALL,
+    "taylor1993": _ALL,             # policy rates follow both inflation and the output gap
+    "neville2021": _INFLATION, "gold_commodities": _INFLATION,   # commodities: Expansion; gold: Peak
+    "cooper2009": _GAP, "biswas2014": _GAP,
+    "harvey1989": ["Recession"],    # yield curve
+    "page2018": _DOWNSIDE, "chua2009": _DOWNSIDE,   # losses cluster when growth is falling
+    # not about the growth and inflation cycle: shown only when no phase is picked
+    "asness2012": [], "campbell1998": [], "demiguel2009": [], "momentum_carry": [], "dacunto2019": [],
+}
+
+
 def research_public():
     cards = json.loads((DOCS / "data" / "research_cards.json").read_text())
     for c in cards["cards"]:
@@ -111,6 +128,7 @@ def research_public():
                 r["row"] = ""
                 r["table"] = ""
         c["phases"] = [p for p in PHASE_CLAIMS if any(t.get("phase") == p for t in c.get("tests", []))]
+        c["related"] = [p for p in PHASE_TOPICS[c["id"]] if p not in c["phases"]]
     cards["label"] = ""
     cards["note"] = ""
     return cards

@@ -313,3 +313,13 @@ table.mix th,table.mix td{overflow-wrap:anywhere}
 .gstate.closed{color:#57606a;background:#eef0f2;border-color:#d0d7de}
 .greason{margin-top:10px}
 @media (max-width:640px){table.mix col:first-child{width:31%}}
+
+/* why a study is listed under the chosen phase */
+.ptag{align-self:flex-start;display:inline-block;font-style:normal;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid var(--edge);color:var(--ink2);background:var(--card)}
+.ptag.tested{background:var(--accent);border-color:var(--accent);color:#fff}
+.srow .ptag{-webkit-line-clamp:unset;display:inline-block;color:var(--ink2)}
+.srow .ptag.tested{color:#fff}
+.srow:has(.ptag){gap:3px}
+.srow:has(.ptag) span{-webkit-line-clamp:1}
+.study>.ptag{margin:-8px 0 4px}
+.srow:has(.ptag)>*{flex-shrink:0}.srow:has(.ptag){padding-top:6px;padding-bottom:6px;gap:2px}

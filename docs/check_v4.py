@@ -180,6 +180,9 @@ def main():
             fails.append(f"research evidence: internal label on screen: {t[:80]!r}")
         if len(page.query_selector_all(".strip .card")) != 3 or not page.query_selector_all("td.ph-on"):
             fails.append("research: choosing a phase did not fill the strip and mark its column")
+        rows, tags = page.query_selector_all(".srow"), page.eval_on_selector_all(".srow .ptag", "n => n.map(x => x.textContent)")
+        if len(rows) < 2 or len(tags) != len(rows) or set(tags) != {"Claim tested for this phase", "Related to this phase"}:
+            fails.append(f"research: phase list should hold tested and related studies, each labelled: {len(rows)} rows, {set(tags)}")
         for w, h in SIZES:
             page.set_viewport_size({"width": w, "height": h})
             page.wait_for_timeout(300)

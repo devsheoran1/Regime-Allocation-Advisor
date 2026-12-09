@@ -245,7 +245,7 @@ const REGION_CODE = { US: "US", Europe: "EU", India: "IN" };
 const NO_RESULT = ["not tested", "not built", "context only", "pending"];
 // a study counts for a country if its authors studied it or we have a result of our own there
 const inCountry = (c, k) => REGION_TEST[k].test(c.markets || "") || (!!REGION_CODE[k] && c.tests.some(t => t.regions.some(r => r.region === REGION_CODE[k] && !NO_RESULT.includes(r.verdict))));
-const matchCard = (c, f) => (!f.phase || c.phases.includes(f.phase)) && (!f.role || c.use.includes(f.role)) && (!f.region || inCountry(c, f.region)) &&
+const matchCard = (c, f) => (!f.phase || c.phases.includes(f.phase) || c.related.includes(f.phase)) && (!f.role || c.use.includes(f.role)) && (!f.region || inCountry(c, f.region)) &&
   (!f.asset || ASSET_TEST[f.asset].test(c.asset_classes || ""));
 async function pageResearch(el) {
   const R = await J("research");
@@ -254,6 +254,7 @@ async function pageResearch(el) {
   const fwSel = FWL.find(f => f.id === S.fw);
   const base = R.cards.filter(c => !fwSel || fwSel.cards.includes(c.id));
   const cards = base.filter(c => matchCard(c, FILTER));
+  if (FILTER.phase) cards.sort((a, b) => b.phases.includes(FILTER.phase) - a.phases.includes(FILTER.phase));   // tested claims first
   const assetOff = FILTER.region && !base.some(c => matchCard(c, { role: "", region: FILTER.region, asset: "", phase: "" }) && Object.values(ASSET_TEST).some(t => t.test(c.asset_classes || "")));
   const chips = (key, items, labels) => `<span class="seg">${items.map(v => {
     const would = base.some(c => matchCard(c, Object.assign({}, FILTER, { [key]: v })));
@@ -277,7 +278,7 @@ async function pageResearch(el) {
            <p><b>Phase</b></p>${phasePicker(base)}
          </div>
          <h2 class="count">Studies (${F.count(cards.length)})</h2>
-         <div class="slist">${cards.map(c => `<button type="button" class="srow ${c.id === STUDY_SEL ? "on" : ""}" data-s="${esc(c.id)}"><b>${esc(c.authors.split(",")[0])} ${c.year || ""}</b><span>${esc(c.title)}</span></button>`).join("")}</div>
+         <div class="slist">${cards.map(c => `<button type="button" class="srow ${c.id === STUDY_SEL ? "on" : ""}" data-s="${esc(c.id)}"><b>${esc(c.authors.split(",")[0])} ${c.year || ""}</b><span>${esc(c.title)}</span>${phaseTag(c)}</button>`).join("")}</div>
        </div>
        <div class="pane-r" id="study"></div>
      </div>
@@ -347,12 +348,18 @@ function timelineHTML(cards) {
 }
 const USE_LINE = { F: "Its measure is one of the inputs to the AI model.", G: "It sets a safety rule that limits what the strategies may do.",
   S: "It is run as a strategy or used as a benchmark.", T: "Its claim is tested on our data.", C: "Background reading: it does not change any portfolio." };
+function phaseTag(c) {
+  const p = FILTER.phase;
+  if (!p) return "";
+  const tested = c.phases.includes(p);
+  return `<em class="ptag ${tested ? "tested" : ""}">${tested ? "Claim tested for this phase" : "Related to this phase"}</em>`;
+}
 function cardHTML(c) {
   const verdict = v => (PILL[v] ? pill(v) : `<span class="${verdictClass(v)}">${VERDICT_WORD[v] || v}</span>`);
   const tests = c.tests.map(t => `<div class="test">${t.claim ? `<p class="tname">${esc(t.claim)}</p>` : ""}
       <ul class="verdicts">${t.regions.map(r => `<li><b>${REG[r.region] || r.region}</b> ${verdict(r.verdict)}${r.estimate != null ? ` <span>${F.diff(r.estimate)} (90% range ${F.diff(r.lo90)} to ${F.diff(r.hi90)})</span>` : ""}${r.note ? ` <span class="note">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
   const step = (n, title, body) => `<h4><i>${n}</i>${title}</h4>${body}`;
-  return `<article class="card study"><h3>${esc(c.authors)} ${c.year || ""}</h3><p class="sub">${esc(c.title)}</p>
+  return `<article class="card study"><h3>${esc(c.authors)} ${c.year || ""}</h3><p class="sub">${esc(c.title)}</p>${phaseTag(c)}
     ${step("①", "What it claims", `<p>${esc(c.claim)}</p>`)}
     ${step("②", "Where and when they tested it", `<p>${esc(c.markets || "Not stated")}${c.asset_classes ? `; ${esc(c.asset_classes.toLowerCase())}` : ""}. ${c.sample_period ? `Data: ${esc(c.sample_period)}.` : "Sample period not stated."}</p>`)}
     ${step("③", "How we re-tested it", `<p>${esc(c.our_test)}</p>`)}

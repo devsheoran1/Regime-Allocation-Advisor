@@ -227,7 +227,8 @@
     "Expansion",
     "Peak",
     "Recession"
-   ]
+   ],
+   "related": []
   },
   {
    "id": "bridgewater2012",
@@ -574,7 +575,13 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "fidelity",
@@ -1151,7 +1158,13 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "imr2014",
@@ -1338,7 +1351,13 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "cooper2009",
@@ -1408,7 +1427,11 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Recession"
+   ]
   },
   {
    "id": "harvey1989",
@@ -1479,7 +1502,10 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recession"
+   ]
   },
   {
    "id": "ilmanen2003",
@@ -1551,7 +1577,13 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "page2018",
@@ -1806,7 +1838,11 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "kritzman2012",
@@ -1876,7 +1912,13 @@
    "stars": 5,
    "tier": "A",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "lumholdt_s7",
@@ -1947,7 +1989,13 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "sheikh2012",
@@ -2017,7 +2065,13 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "biswas2014",
@@ -2087,7 +2141,11 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Recession"
+   ]
   },
   {
    "id": "taylor1993",
@@ -2157,7 +2215,13 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Recovery",
+    "Expansion",
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "chua2009",
@@ -2412,7 +2476,11 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Peak",
+    "Recession"
+   ]
   },
   {
    "id": "asness2012",
@@ -2483,7 +2551,8 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": []
   },
   {
    "id": "campbell1998",
@@ -2553,7 +2622,8 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": []
   },
   {
    "id": "demiguel2009",
@@ -2623,7 +2693,8 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": []
   },
   {
    "id": "neville2021",
@@ -2668,7 +2739,11 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Expansion",
+    "Peak"
+   ]
   },
   {
    "id": "gold_commodities",
@@ -2877,7 +2952,11 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": [
+    "Expansion",
+    "Peak"
+   ]
   },
   {
    "id": "momentum_carry",
@@ -2947,7 +3026,8 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": []
   },
   {
    "id": "dacunto2019",
@@ -3017,7 +3097,8 @@
    "stars": 4,
    "tier": "B",
    "summary": null,
-   "phases": []
+   "phases": [],
+   "related": []
   }
  ]
 }
