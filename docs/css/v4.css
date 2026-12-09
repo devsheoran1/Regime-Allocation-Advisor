@@ -108,17 +108,16 @@ table.ind td:nth-child(2),table.ind th:nth-child(2){text-align:right;white-space
 .brand-note{display:block;margin-top:2px}.fw .idea{min-height:42px}
 
 .qgrid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
-@media (max-width:900px){.qgrid{grid-template-columns:1fr}.mixgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.qgrid{grid-template-columns:1fr}}
 .profbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;padding:16px 24px}
 .btn.small{padding:7px 16px;font-size:14px}
 .chart-tools{display:flex;align-items:center;gap:12px;margin:8px 0}
-.mixgrid{align-items:stretch;justify-content:center}
-.mixcard{display:flex;flex-direction:column}
-.mixcard table{flex:1}
-.mixcard td.chg{color:var(--ink3);font-size:13px}
+table.mix{table-layout:fixed;width:100%;font-size:14px}
+table.mix th,table.mix td{width:25%;text-align:right;padding:10px 8px;vertical-align:middle;white-space:normal}
+table.mix th.l,table.mix td.l{text-align:left}
+table.mix .chg{display:inline-block;min-width:76px;color:var(--ink3);font-size:13px}
+@media (max-width:640px){table.mix{font-size:13px}table.mix th,table.mix td{padding:8px 3px;font-size:12px}table.mix .chg{display:block;min-width:0}}
 .chip-now{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);border:1px solid var(--edge)}
-.mixcard td.chg{white-space:nowrap;text-align:right}
-.mixcard td.l{width:55%}
 table.ind td.l:nth-child(2){text-align:left;white-space:normal}
 
 table.names{table-layout:fixed;width:100%}

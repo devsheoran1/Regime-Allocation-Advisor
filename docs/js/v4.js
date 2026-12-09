@@ -611,27 +611,33 @@ async function pagePlan(el) {
     const hist = pdata.history["Buy-and-hold"] || {};
     const warn = pr.maxdd * 0.75;
     const ASSETS6 = ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"];
-    const mixCard = (title, w, base) => `<div class="card mixcard"><h3>${title}</h3><table class="ind">${ASSETS6.map(a => `<tr><td class="l">${ASSET_LABEL[a]}</td><td>${F.weight(w[a])}</td>${base ? `<td class="chg">${F.pp((w[a] - base[a]) * 100)}</td>` : ""}</tr>`).join("")}</table>
-      ${base ? `<p class="note">The right-hand figure is the change against your base portfolio, in percentage points (pp).</p>` : `<p class="note">The starting point for every profile.</p>`}</div>`;
+    const tiltCell = (w, a) => `<td><b>${F.weight(w[a])}</b> <span class="chg">${F.pp((w[a] - pdata.saa[a]) * 100)}</span></td>`;
+    const mixTable = `<table class="mix"><thead><tr><th class="l">Asset</th><th>Your base portfolio</th>${long ? "" : "<th>Cycle-based tilt</th><th>AI-guided tilt (record-checked)</th>"}</tr></thead><tbody>${ASSETS6.map(a =>
+      `<tr><td class="l">${ASSET_LABEL[a]}</td><td><b>${F.weight(pdata.saa[a])}</b></td>${long ? "" : tiltCell(pdata.clock, a) + tiltCell(pdata.ai, a)}</tr>`).join("")}</tbody></table>`;
+    const BR = await loadBrief();
+    const briefLine = `For your ${p} profile: a tilt can move equities or government bonds at most ${F.count(pr.band)} percentage points away from your base portfolio, and this brief changes no weight.`;
     const phaseKey = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" }[today.phase];
     const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${pill(c.verdict)} ${c.phase === today.phase ? `<span class="chip-now">today's phase</span> ` : ""}${c.switched_off_today ? " (the tilt is switched off today) " : ""}<a href="#research?fw=clock">See the study</a></li>`).join("");
     result = `<section class="sec tight"><div class="card"><h3>Growth of ${F.start(region)} over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3>
         <div class="chart-tools"><button class="btn alt small" id="reset-zoom">Reset zoom</button><span class="note">Drag to zoom, double-click to reset.</span></div>
         <div id="wealth-plot" class="plot" style="height:400px"></div>
+        <p class="note chart-key">Lines: ${(long ? ["Your base portfolio", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"] : ["Your base portfolio", "Cycle-based tilt", "AI-guided tilt (record-checked)", "Permanent Portfolio (Browne)", "All Weather (Bridgewater-style)"]).map(n => `<span>${n}</span>`).join(" · ")}</p>
         <p class="note">Monthly, net of costs, in ${region === "IN" ? "rupees" : region === "EU" ? "euros" : "dollars"}. Display arithmetic only: the start amount times the frozen growth of 1.</p></div></section>
-      <section class="sec tight"><div class="g3 mixgrid">${mixCard("Your base portfolio", pdata.saa)}${long ? "" : mixCard("Cycle-based tilt", pdata.clock, pdata.saa) + mixCard("AI-guided tilt (record-checked)", pdata.ai, pdata.saa)}</div>
-        ${long ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">For horizons over 10 years, short-term tilts add little; stick to your base portfolio and rebalance.</p>` : ""}</section>
+      <section class="sec tight"><div class="card"><h3>Your portfolio</h3>
+        ${long ? "" : `<p class="note" style="margin:0 0 12px">Your base portfolio is the long-term mix; the two tilts are short-term adjustments within your limits.</p>`}${mixTable}
+        ${long ? `<p class="capnote">For horizons over 10 years, short-term tilts add little; stick to your base portfolio and rebalance.</p>` : `<p class="note">The small figure is the change against your base portfolio, in percentage points (pp).</p>`}</div></section>
       ${long ? "" : `<section class="sec tight"><div class="card"><h3>Why the tilt</h3><p class="note" style="margin:0 0 12px"><span class="chip-now">${esc(today.phase)} now: ${F.weight(today.probs[phaseKey])} probability</span></p>
         <p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`}
       <section class="sec tight"><div class="card"><h3>Drawdown monitor</h3>
-        <table class="ind"><tr><th class="l">State</th><th class="l">Meaning</th></tr>
+        <table class="ind lefty"><tr><th class="l">State</th><th class="l">Meaning</th></tr>
         <tr><td class="l">Normal</td><td class="l">Losses from the peak are smaller than ${F.pct(warn)}.</td></tr>
         <tr><td class="l">Warning</td><td class="l">Losses reach ${F.pct(warn)} (${F.share(75)} of the limit).</td></tr>
         <tr><td class="l">Breach</td><td class="l">Losses reach ${F.pct(pr.maxdd)} (the limit).</td></tr></table>
         <p class="note">This is a risk-monitoring threshold, not a guarantee. Your live state needs your holdings, which this site does not see.</p>
         <p><b>History for this profile in this country:</b> the worst drawdown of your base portfolio was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p></div></section>
       ${long ? "" : `<section class="sec tight"><div class="card"><h3>Conviction</h3><p>Cycle-based tilt: <b>${esc(clockWord)}</b> (phase confidence ${confidenceWord(confW)}). AI-guided tilt: <b>${esc(aiWord)}</b> (safety check ${gate ? "passed" : "not passed"}; model agreement ${agreementWord(agreeToday)}).</p>
-        <p class="note">Conviction comes from frozen states only: whether the safety check passed, how confident the phase reading is, and whether the four models agree.</p></div></section>`}`;
+        <p class="note">Conviction comes from frozen states only: whether the safety check passed, how confident the phase reading is, and whether the four models agree.</p></div></section>`}
+      ${briefHTML(BR, region, briefLine)}`;
   }
   el.innerHTML = header("Your plan", "Answer three questions and see your base portfolio, today's tilts and the monitoring thresholds for your profile. Educational, not investment advice.") +
     (showQ ? `<div class="qgrid">${qHTML}</div>` : bar) + result;
