@@ -1,14 +1,15 @@
-# 60-second demo (defense)
+# 60-second demo (defense), dashboard v4
 
 Start the site before the slot: `cd docs && python3 -m http.server 8765`, open http://localhost:8765.
-If anything fails, show the screenshots in `outputs/v2/figures/dashboard_v3_*.png` (same order).
+If anything fails, show the screenshots in `outputs/v3/figures/dashboard_v4_*.png` (same order).
 
 | # | Click | Say (one sentence) | Fallback screenshot |
 |---|---|---|---|
-| 1 | **Landing** | "I gave a human macro framework and AI models the same money, limits and data, and asked which reads the market better." | `dashboard_v3_landing.png` |
-| 2 | **Find your mix**, answer quickly (United States, then the third option each time, then "Up to 22%") | "Six questions put you in one of four risk profiles, and your largest tolerated decline caps it." | `dashboard_v3_quiz_result.png` |
-| 3 | **See your options**, click **Human analyst** | "The human rules had a smaller drawdown than buy-and-hold, but ended with less money, and the risk-adjusted gaps are within chance." | `dashboard_v3_options_top.png`, `dashboard_v3_options_chart.png` |
-| 4 | Scroll to **Market mood today** and the macro table | "Today the economy reads one way and markets another, and these are the public numbers behind it." | `dashboard_v3_options_mood.png`, `dashboard_v3_options_macro.png` |
-| 5 | **The verdict**, open the second question | "The AI was never clearly better, and in Europe it was worse even at 99% confidence." | `dashboard_v3_verdict.png` |
+| 1 | **Home**: the three framework cards | "Three classic frameworks, tested country by country: most claims hold only in part." | `dashboard_v4_home_1280.png` |
+| 2 | One finding card ("Weak growth + rising prices: cash wins") | "This one holds in the US and Europe with a clear range, and not in India." | `dashboard_v4_home_1280.png` |
+| 3 | **Your plan**: United States, 3 to 10 years, 25% | "Three questions give a Balanced profile; the tolerated decline sets the cap." | `dashboard_v4_plan_done_1280.png` |
+| 4 | Scroll the growth chart and the three cards | "The strategic mix, and what the Clock rules and the AI would tilt today." | `dashboard_v4_plan_done_1280.png` |
+| 5 | **How the AI decides**: shuffle test box | "Against 100 shuffled runs the AI's skill stands out only in the US, and only just." | `dashboard_v4_ai_1280.png` |
 
 Time check: about 12 seconds per stop.
+Side stops if there is time: **Today** (month slider, market snapshot tiles) and **Research** (phase explorer).

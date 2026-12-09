@@ -113,6 +113,23 @@ def main():
         page.screenshot(path=str(FIG / "dashboard_v4_plan_done_1280.png"), full_page=True)
         if page.query_selector_all("#wealth-plot .main-svg") == []:
             fails.append("plan: the growth chart did not draw")
+        # explorer click, Today slider and phase-explorer text must also be free of internal labels
+        page.goto(f"{base}#research", wait_until="load")
+        page.wait_for_selector(".quad", timeout=15000)
+        page.click('[data-ph="Peak"]')
+        page.wait_for_timeout(300)
+        t = page.inner_text(".explorer")
+        if FORBIDDEN.search(t) or re.search(r"\b[A-Z]{2,}_[A-Z]\b", t):
+            fails.append(f"research explorer: internal label on screen: {t[:80]!r}")
+        page.goto(f"{base}#today?r=IN", wait_until="load")
+        page.wait_for_selector("#mslider", timeout=15000)
+        page.evaluate("const s=document.getElementById('mslider'); s.value=0; s.dispatchEvent(new Event('input'))")
+        page.wait_for_timeout(400)
+        t = page.inner_text("#page")
+        if "January 2006" not in t:
+            fails.append("today: the month slider did not move to January 2006")
+        if FORBIDDEN.search(t):
+            fails.append("today (January 2006): internal label on screen")
         page.goto(f"{base}#home", wait_until="load")
         page.wait_for_selector("#scatter-plot .main-svg", timeout=15000)
         if errs:
