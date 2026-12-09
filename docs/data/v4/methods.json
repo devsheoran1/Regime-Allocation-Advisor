@@ -1,5 +1,9 @@
 {
  "footnote": "India stale-month fix: a corrected run zeroes the Clock tilt in months where India's growth or inflation reading is stale. It changes India's Balanced Clock Sharpe only in the fourth decimal (0.33975 to 0.33976). The frozen numbers are the ones shown; the corrected outputs are kept separately.",
+ "europe_placebo": {
+  "table": 30,
+  "full_precision": 31
+ },
  "strategies": [
   {
    "name": "Strategic mix (rebalanced monthly)",

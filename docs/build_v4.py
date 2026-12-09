@@ -419,6 +419,7 @@ PUBLIC_STRATEGY = [
 def methods():
     return {
         "footnote": FOOTNOTE_INDIA,
+        "europe_placebo": {"table": 30, "full_precision": 31},   # D86: one shuffled run moved by rounding; frozen table kept
         "strategies": [{"name": a, "what": b} for a, b in PUBLIC_STRATEGY],
         "assets": [{"name": ASSET_PUBLIC[k]} for k in ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"]],
         "phases": [{"name": DISPLAY[q], "clock": CLOCK_TERM[q]} for q in QUADS],

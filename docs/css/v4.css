@@ -120,3 +120,17 @@ table.ind td:nth-child(2),table.ind th:nth-child(2){text-align:right;white-space
 .mixcard td.chg{white-space:nowrap;text-align:right}
 .mixcard td.l{width:55%}
 table.ind td.l:nth-child(2){text-align:left;white-space:normal}
+
+table.names{table-layout:fixed;width:100%}
+table.names th,table.names td{text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+table.names td:first-child,table.names th:first-child{width:32%;font-weight:600}
+@media (max-width:640px){table.names thead{display:none}table.names,table.names tbody,table.names tr,table.names td{display:block;width:100%}
+ table.names tr{padding:10px 0;border-bottom:1px solid var(--line2)}table.names td{border:0;padding:2px 0}table.names td:first-child{width:100%}}
+
+.tline{display:flex;align-items:stretch;gap:0}
+.tbox{flex:1 1 0;min-width:0;background:#E3EAF4;border-radius:10px;padding:14px 12px;text-align:center;font-size:14px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tbox b{font-size:15px}
+.tbox span{color:#2B3340}
+.tarrow{flex:0 0 28px;align-self:center;height:2px;background:#2F6B9A;position:relative}
+@media (max-width:760px){.tline{flex-direction:column}.tarrow{width:2px;height:20px;flex:0 0 20px;align-self:center}}
+table.lefty th,table.lefty td{text-align:left!important;white-space:normal!important}

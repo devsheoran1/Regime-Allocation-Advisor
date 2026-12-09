@@ -477,41 +477,37 @@ async function pagePlan(el) {
 /* ============================================================================ METHODS */
 async function pageMethods(el) {
   const M = await J("methods");
-  const timeline = `<svg viewBox="0 0 960 150" class="timeline-svg" role="img" aria-label="Timeline from data cut-off to holding month">
-    <g font-family="Inter, sans-serif" font-size="13">
-      <rect x="10" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="95" y="56" text-anchor="middle">Data cut-off</text><text x="95" y="76" text-anchor="middle">each series as known that day</text>
-      <rect x="205" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="290" y="56" text-anchor="middle">Decision date</text><text x="290" y="76" text-anchor="middle">second-to-last trading day</text>
-      <rect x="400" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="485" y="56" text-anchor="middle">Trade at close</text><text x="485" y="76" text-anchor="middle">last trading day of the month</text>
-      <rect x="595" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="680" y="56" text-anchor="middle">Holding month</text><text x="680" y="76" text-anchor="middle">the next calendar month</text>
-      <rect x="790" y="30" width="160" height="60" rx="10" fill="#E3EAF4"/><text x="870" y="56" text-anchor="middle">Next decision</text><text x="870" y="76" text-anchor="middle">the holding month is known</text>
-      <line x1="180" y1="60" x2="205" y2="60" stroke="#2F6B9A" stroke-width="2"/><line x1="375" y1="60" x2="400" y2="60" stroke="#2F6B9A" stroke-width="2"/>
-      <line x1="570" y1="60" x2="595" y2="60" stroke="#2F6B9A" stroke-width="2"/><line x1="765" y1="60" x2="790" y2="60" stroke="#2F6B9A" stroke-width="2"/>
-      <text x="10" y="120" font-size="12">Publication lags: monthly releases one month, quarterly releases two months, surveys on their release date. A figure is used only once its release date has passed.</text>
-    </g></svg>`;
-  const vint = `<div class="scroll"><table class="ind"><tr><th class="l">Country</th><th class="l">Series type</th><th class="l">Examples</th></tr>
+  const boxes = [["Data cut-off", "each series as known that day"], ["Decision date", "second-to-last trading day"], ["Trade at close", "last trading day of the month"],
+    ["Holding month", "the next calendar month"], ["Next decision", "the holding month is known"]];
+  const timeline = `<div class="tline" role="img" aria-label="Timeline from data cut-off to holding month">${boxes.map(([t, d], i) =>
+    `<div class="tbox"><b>${t}</b><span>${d}</span></div>${i < boxes.length - 1 ? `<i class="tarrow" aria-hidden="true"></i>` : ""}`).join("")}</div>
+    <p class="note" style="font-size:14px">Publication lags: monthly releases one month, quarterly releases two months, surveys on their release date. A figure is used only once its release date has passed.</p>`;
+  const vint = `<div class="scroll"><table class="ind lefty"><tr><th class="l">Country</th><th class="l">Series type</th><th class="l">Examples</th></tr>
     <tr><td class="l">United States</td><td class="l">First release, from the St. Louis Fed vintage archive</td><td class="l">GDP, prices, payrolls, unemployment, industrial output, the Chicago activity index</td></tr>
-    <tr><td class="l">Euro area</td><td class="l">Latest vintage, with publication lags applied</td><td class="l">Economic sentiment, industry confidence, inflation, GDP (Eurostat)</td></tr>
+    <tr><td class="l">Europe</td><td class="l">Latest vintage, with publication lags applied</td><td class="l">Economic sentiment, industry confidence, inflation, GDP (Eurostat)</td></tr>
     <tr><td class="l">India</td><td class="l">Latest vintage, with publication lags applied</td><td class="l">Industrial production and prices (IMF), leading indicator (OECD)</td></tr></table></div>
-    <p class="note">For the euro area and India, a figure revised later is used in its revised form. That is a real look-ahead risk, stated plainly.</p>`;
-  const strat = `<div class="scroll"><table class="ind"><tr><th class="l">Name on this site</th><th class="l">What it is</th></tr>${M.strategies.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</table></div>`;
-  const phases = `<div class="scroll"><table class="ind"><tr><th class="l">Phase on this site</th><th class="l">Investment Clock term</th></tr>${M.phases.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.clock)}</td></tr>`).join("")}</table></div>`;
+    <p class="note">For Europe and India, a figure revised later is used in its revised form. That is a real look-ahead risk, stated plainly.</p>`;
+  const names = `<table class="names"><thead><tr><th class="l">Name</th><th class="l">Meaning</th></tr></thead><tbody>${M.strategies.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</tbody></table>`;
   el.innerHTML = header("Methods and limits", "How the numbers were made, what is a proxy, and what the site cannot tell you.") +
-    `<p class="note">${esc(M.footnote)}</p>` +
-    `<section class="sec"><h2>Information and trading timeline</h2><div class="card">${timeline}</div></section>
+    `<section class="sec tight"><h2>Information and trading timeline</h2><div class="card">${timeline}</div></section>
      <section class="sec"><h2>Where each macro series comes from</h2><div class="card">${vint}</div></section>
      <section class="sec"><h2>Proxies</h2><div class="card"><ul class="plain">
        <li>India's output gap is the leading-indicator deviation from its 36-month average, a proxy.</li>
        <li>India's Taylor-rule gap uses that proxy and the inflation series, which is stale in recent months.</li>
        <li>India has one cash line, the 3-month interbank rate; the 10-year G-Sec index is the bond line.</li>
-       <li>Euro-area output gap is measured in real time from quarterly GDP; the leading indicator covers four large economies.</li>
+       <li>Europe's output gap is measured in real time from quarterly GDP; the leading indicator covers four large economies.</li>
        <li>Government bond returns for Germany are built from yields (2y, 5y, 10y).</li>
      </ul></div></section>
-     <section class="sec"><h2>Names on this site</h2><div class="g2"><div>${strat}</div><div>${phases}</div></div></section>
+     <section class="sec"><h2>Names on this site</h2><div class="card">${names}</div></section>
      <section class="sec"><div class="card"><h3>Limits</h3><ul class="plain">
        <li>All results are over one 20-year period and three countries. A null result is a valid result.</li>
        <li>The safety gate, the Clock tilts and the AI ranking are switched on by rules fixed before the results; they are not tuned.</li>
        <li>Deflated Sharpe ratios correct for the number of variants tried; none of the new strategies clears the threshold.</li>
        <li>Educational, not investment advice. Past performance does not predict future results.</li>
+     </ul></div></section>
+     <section class="sec"><div class="card"><h3>Notes for reviewers</h3><ul class="plain">
+       <li>${esc(M.footnote)}</li>
+       <li>Shuffle test, Europe: the frozen table puts the real ranking at the ${F.count(M.europe_placebo.table)}th percentile of the shuffled runs; recomputed at full precision it is the ${F.count(M.europe_placebo.full_precision)}st. One run moved by rounding. The frozen table is shown.</li>
      </ul></div></section>`;
 }
 
