@@ -34,6 +34,11 @@ window.F = (() => {
     month: x => ok(x) ? out(out(num(x, 2, true) + "%") + " a month") : NA,
     range: (a, b) => (ok(a) && ok(b)) ? out(out(num(a, 2, false) + "%") + " to " + out(num(b, 2, false) + "%")) : NA,
     pp: x => ok(x) ? out(out(num(x, 1, true)) + " pp") : NA,                   // percentage points
+    ppc: x => ok(x) ? out(out(num(x, 2, true)) + " pp") : NA,                 // change in percentage points, 2 decimals
+    ppu: x => ok(x) ? out(out(num(x, 2, false)) + " pp") : NA,                // a reading in percentage points
+    rate: x => ok(x) ? out(num(x, 2, false) + "%") : NA,                      // yields and policy rates, 2 decimals
+    price: x => ok(x) ? out(Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("en-US") : num(x, 2, false)) : NA,
+    fx: (x, d) => ok(x) ? out(num(x, d, false)) : NA,
     ratio: x => ok(x) ? out(num(x, 2, false)) : NA,          // Sharpe, correlations, skew
     diff: x => ok(x) ? out(num(x, 2, true)) : NA,            // Sharpe differences
     brier: x => ok(x) ? out(num(x, 3, true)) : NA,           // Brier differences are small

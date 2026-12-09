@@ -27,7 +27,8 @@ WIDTHS = [(1280, 800), (375, 812)]
 WHITELIST = {"90", "95", "99", "36", "12", "60", "75", "3", "10", "25", "50", "20", "1", "2", "4", "5",
              "22", "32", "42",  # the questionnaire's own answer wording (Up to 12/22/32/42%), as in the earlier questionnaire
              "0.33975", "0.33976",  # the fourth-decimal footnote on the methods page (D85 / D86)
-             "40", "15", "30"}  # the 60/40 portfolio definition (a fixed benchmark weight, not a result)
+             "40", "15", "30",
+             "500", "100"}  # index and product names (S&P 500) and the leading indicator's own baseline (100)  # the 60/40 portfolio definition (a fixed benchmark weight, not a result)
 DATE_RE = re.compile(r"(19|20)\d{2}|\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}")
 NUM_RE = re.compile(r"[+\-−]?\d[\d,]*(?:\.\d+)?%?")
 FORBIDDEN = re.compile(r"\b(D\d{2,3}|t\d{2}[a-z]?|S[0-3]|v[123]|CP\d+|HANDOFF|lab_[A-Z]{2}|N = \d+|checkpoint|prompt)\b|_[a-z]")
@@ -70,7 +71,7 @@ def main():
                 page.wait_for_timeout(600)
                 text = page.evaluate("""() => { const c = document.getElementById('page').cloneNode(true);
                     c.querySelectorAll('.plot, svg').forEach(n => n.remove());
-                    c.querySelectorAll('td,th,li,p,h1,h2,h3,span,button,a').forEach(n => n.after(' '));
+                    c.querySelectorAll('td,th,li,p,h1,h2,h3,span,button,a,div,abbr').forEach(n => n.after(' '));
                     return c.innerText; }""")  # chart axes are drawn by the plotting library, not by the formatter
                 fmt = set(page.evaluate("Array.from(window.FMT_LOG || [])"))
                 sw = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")

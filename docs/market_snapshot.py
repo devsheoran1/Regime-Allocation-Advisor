@@ -1,0 +1,198 @@
+"""Market snapshot tiles (display only): downloads public series and writes derived display values to docs/data/v4/market.json.
+
+    .venv/bin/python docs/market_snapshot.py
+
+Nothing here is used by any model, table or result. Each tile has its own try/except and a 20-second timeout; a tile whose source
+fails is written as unavailable with the reason. A number is never invented, approximated or back-filled, and the as-of date is the
+date of the data point itself (not the download date). Raw files go to data/manual/market/ (not committed: see .gitignore).
+"""
+import io
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+import pandas as pd
+
+CODE = Path(__file__).resolve().parents[1]
+RAW = CODE / "data" / "manual" / "market"
+OUT = CODE / "docs" / "data" / "v4" / "market.json"
+TIMEOUT = 20
+UA = {"User-Agent": "Mozilla/5.0 (research dashboard, display only)"}
+RAW.mkdir(parents=True, exist_ok=True)
+
+
+# ---------------------------------------------------------------- fetchers (each returns a float Series indexed by date)
+def fred(code):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}"
+    txt = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=TIMEOUT).read().decode()
+    (RAW / f"fred_{code}.csv").write_text(txt)
+    df = pd.read_csv(io.StringIO(txt))
+    s = pd.to_numeric(df.iloc[:, 1], errors="coerce")
+    s.index = pd.to_datetime(df.iloc[:, 0])
+    return s.dropna()
+
+
+def yahoo(ticker):
+    import yfinance as yf
+    d = yf.Ticker(ticker).history(period="3y", timeout=TIMEOUT)
+    if d is None or len(d) == 0:
+        raise RuntimeError("no data returned")
+    s = d["Close"].copy()
+    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+    s.to_csv(RAW / f"yahoo_{re.sub('[^A-Za-z0-9]', '_', ticker)}.csv")
+    return s.dropna()
+
+
+def yahoo_pe(ticker):
+    import yfinance as yf
+    info = yf.Ticker(ticker).info
+    pe, t = info.get("trailingPE"), info.get("regularMarketTime")
+    if pe is None or t is None:
+        raise RuntimeError("the fund page reports no trailing P/E")
+    (RAW / f"yahoo_pe_{ticker}.json").write_text(json.dumps({"trailingPE": pe, "regularMarketTime": t}))
+    return pd.Series([float(pe)], index=[pd.to_datetime(t, unit="s").normalize()])
+
+
+def bundesbank(name):
+    rows = []
+    for line in (CODE / "data" / "bundesbank" / name).read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"(\d{4}-\d{2}-\d{2}),(\d+(?:\.\d+)?),", line)
+        if m:
+            rows.append((pd.to_datetime(m.group(1)), float(m.group(2))))
+    return pd.Series(dict(rows)).sort_index()
+
+
+def bis(area):
+    df = pd.read_csv(CODE / "data" / "macro_snapshot" / "bis_cbpol_monthly_US_XM_IN.csv")
+    x = df[df.REF_AREA == area]
+    return pd.Series(x.OBS_VALUE.values, index=pd.to_datetime(x.TIME_PERIOD)).dropna().sort_index()
+
+
+def imf(name):
+    d = json.loads((CODE / "data" / "india" / name).read_text())["series"]["docs"][0]
+    return pd.Series(d["value"], index=pd.to_datetime(d["period"]), dtype=float).dropna().sort_index()
+
+
+# ---------------------------------------------------------------- helpers
+def asof(s, when):
+    s = s[s.index <= when]
+    return None if s.empty else (s.index[-1], float(s.iloc[-1]))
+
+
+def align(a, b, op):
+    """Combine two series on the dates of the first one, using the latest earlier value of the second (no future values)."""
+    j = pd.concat([a.rename("a"), b.rename("b")], axis=1).sort_index()
+    j["b"] = j["b"].ffill()
+    j = j[j["a"].notna()].dropna()
+    return op(j["a"], j["b"])
+
+
+def tile(tid, region, name, series, kind, source, info, changes="pct", unit="", grain=None):
+    s = series.dropna()
+    last_d, last_v = s.index[-1], float(s.iloc[-1])
+    grain = grain or ("month" if (len(s) > 1 and (s.index[-1] - s.index[-2]).days >= 25) else "day")
+    c1 = c12 = None
+    if changes and len(s) > 1:
+        for months in (1, 12):
+            ref = asof(s, last_d - pd.DateOffset(months=months))
+            if ref is None or (last_d - ref[0]).days > (45 if months == 1 else 400):
+                continue
+            v = ((last_v / ref[1] - 1) * 100) if changes == "pct" else (last_v - ref[1])
+            if months == 1:
+                c1 = v
+            else:
+                c12 = v
+    sp = s[s.index > last_d - pd.DateOffset(months=13)]
+    pts = sp.resample("ME").last().dropna().iloc[-12:] if grain == "day" else sp.iloc[-12:]
+    spark = [float(v) for v in pts]
+    return {"id": tid, "region": region, "name": name, "available": True, "value": last_v, "kind": kind, "unit": unit,
+            "change_kind": changes, "change_1m": c1, "change_12m": c12, "spark": spark if len(spark) >= 3 else [],
+            "as_of": last_d.strftime("%Y-%m-%d"), "grain": grain, "source": source, "info": info}
+
+
+def missing(tid, region, name, source, info, reason):
+    return {"id": tid, "region": region, "name": name, "available": False, "source": source, "info": info,
+            "reason": reason, "spark": []}
+
+
+def build(tid, region, name, source, info, getter, **kw):
+    try:
+        return tile(tid, region, name, getter(), source=source, info=info, **kw)
+    except Exception as e:                                           # each tile fails on its own
+        return missing(tid, region, name, source, info, f"{type(e).__name__}: {str(e)[:120]}")
+
+
+def main():
+    tiles = []
+    cache = {}
+
+    def add(*a, **k):
+        tiles.append(build(*a, **k))
+
+    def memo(key, fn):
+        def g():
+            if key not in cache:
+                cache[key] = fn()
+            return cache[key]
+        return g
+    EURUSD = memo("EURUSD", lambda: yahoo("EURUSD=X"))
+    USDINR = memo("DEXINUS", lambda: fred("DEXINUS"))
+    GOLD = memo("GC=F", lambda: yahoo("GC=F"))
+    BRENT = memo("BZ=F", lambda: yahoo("BZ=F"))
+    DGS2, DGS10 = memo("DGS2", lambda: fred("DGS2")), memo("DGS10", lambda: fred("DGS10"))
+    BUND2 = memo("b2", lambda: bundesbank("bund2y_yield_daily.csv"))
+    BUND10 = memo("b10", lambda: bundesbank("bund10y_yield_daily.csv"))
+    F = "FRED, Federal Reserve Bank of St. Louis"
+    Y = "Yahoo Finance"
+
+    # ----- United States
+    add("us_sp500", "US", "S&P 500", Y, "The main gauge of large US company shares. Rising prices over a year usually mean investors expect profits to grow; the level alone says little about whether shares are cheap.", lambda: yahoo("^GSPC"), kind="level")
+    add("us_pe", "US", "S&P 500 trailing P/E (via ETF)", "Yahoo Finance, SPY fund page", "How many dollars investors pay for one dollar of the last twelve months of company profits, as reported for the SPY fund. A high figure means shares are expensive against profits and have less room for disappointment.", lambda: yahoo_pe("SPY"), kind="ratio", changes=None, grain="day")
+    tiles.append(missing("us_eps", "US", "S&P 500 earnings growth", "S&P Dow Jones Indices, S&P 500 Earnings and Estimates",
+                         "How fast company profits are growing against last quarter and last year. Shares tend to follow profits over long periods.",
+                         "The spreadsheet could not be downloaded automatically (the site refused the request)."))
+    add("us_2y", "US", "2-year Treasury yield", F, "What the US government pays to borrow for two years. It moves with what investors expect the Federal Reserve to do with its policy rate.", DGS2, kind="rate", changes="pp")
+    add("us_10y", "US", "10-year Treasury yield", F, "What the US government pays to borrow for ten years. Higher yields make bonds cheaper and compete with shares for investors' money.", DGS10, kind="rate", changes="pp")
+    add("us_slope", "US", "Yield curve, 10-year minus 2-year", F, "The gap between long and short government yields, in percentage points. A gap below zero (an inverted curve) has often come before slowdowns.", lambda: align(DGS10(), DGS2(), lambda a, b: a - b), kind="rate", changes="pp", unit="pp")
+    add("us_credit", "US", "Corporate credit spread", F, "The extra yield that medium-quality US companies pay over the 10-year government yield. A widening spread signals that lenders are getting nervous about defaults.", lambda: fred("BAA10Y"), kind="rate", changes="pp", unit="pp")
+    add("us_wti", "US", "WTI oil (USD a barrel)", F, "The US benchmark oil price. Higher oil lifts inflation and the cost of doing business, and tends to help energy companies.", lambda: fred("DCOILWTICO"), kind="level")
+    add("us_gold", "US", "Gold (USD an ounce)", Y, "The price of gold in dollars. Gold often rises when investors worry about inflation, falling real yields or financial stress.", GOLD, kind="level")
+    add("us_dollar", "US", "US dollar index (broad)", F, "The dollar against a broad basket of trading partners' currencies. A stronger dollar lowers the profits US companies earn abroad and tightens conditions for emerging markets.", lambda: fred("DTWEXBGS"), kind="level")
+    add("us_vix", "US", "VIX (fear gauge)", Y, "The market's expected swing in US shares over the next month, from option prices. Readings above about 25 usually mean stressed markets.", lambda: yahoo("^VIX"), kind="level", changes="pp")
+
+    # ----- Europe
+    add("eu_stoxx", "EU", "Euro Stoxx 50", Y, "The index of the 50 largest euro-area listed companies. It shows how euro-area shares have done, in euros, over the last month and year.", lambda: yahoo("^STOXX50E"), kind="level")
+    add("eu_pe", "EU", "Euro Stoxx 50 trailing P/E (via ETF)", "Yahoo Finance, FEZ fund page", "How much investors pay for one euro of the last twelve months of profits, as reported for the FEZ fund that tracks the index. It is a fund figure, so it can differ a little from the index provider's own.", lambda: yahoo_pe("FEZ"), kind="ratio", changes=None, grain="day")
+    add("eu_2y", "EU", "2-year German Bund yield", "Deutsche Bundesbank", "What Germany pays to borrow for two years. It is the euro area's closest guide to expected European Central Bank policy.", BUND2, kind="rate", changes="pp")
+    add("eu_10y", "EU", "10-year German Bund yield", "Deutsche Bundesbank", "What Germany pays to borrow for ten years, the euro area's safe long-term rate. Other euro borrowing costs are measured against it.", BUND10, kind="rate", changes="pp")
+    add("eu_slope", "EU", "Bund yield curve, 10-year minus 2-year", "Deutsche Bundesbank", "The gap between long and short German yields, in percentage points. A flat or negative gap has often come before weaker growth.", lambda: align(BUND10(), BUND2(), lambda a, b: a - b), kind="rate", changes="pp", unit="pp")
+    add("eu_itde", "EU", "Italy minus Germany, 10-year yield", F, "How much more Italy pays than Germany to borrow for ten years, in percentage points. A rising gap means investors see more risk inside the euro area.", lambda: align(fred("IRLTLT01ITM156N"), fred("IRLTLT01DEM156N"), lambda a, b: a - b), kind="rate", changes="pp", unit="pp")
+    add("eu_hicp", "EU", "Euro-area inflation (HICP, year on year)", F, "How much consumer prices in the euro area are up on a year ago. The European Central Bank aims for about two percent; higher readings push it to keep rates up.", lambda: (fred("CP0000EZ19M086NEST").pct_change(12) * 100).dropna(), kind="rate", changes="pp", unit="%")
+    add("eu_ecb", "EU", "ECB deposit rate", F, "The European Central Bank's main policy rate. It sets the floor for short-term euro borrowing costs and ripples into bond yields and mortgage rates.", lambda: fred("ECBDFR"), kind="rate", changes="pp")
+    add("eu_eurusd", "EU", "EUR/USD", Y, "How many dollars one euro buys. A stronger euro makes imports cheaper but squeezes euro-area exporters' profits.", EURUSD, kind="fx")
+    add("eu_brent", "EU", "Brent oil (EUR a barrel)", Y, "The global oil benchmark priced in euros, which is what Europe's buyers actually pay. Higher oil in euros adds to inflation.", lambda: align(BRENT(), EURUSD(), lambda a, b: a / b), kind="level")
+    add("eu_gold", "EU", "Gold (EUR an ounce)", Y, "The gold price in euros. It can rise either because gold is rising or because the euro is weakening.", lambda: align(GOLD(), EURUSD(), lambda a, b: a / b), kind="level")
+
+    # ----- India
+    add("in_nifty", "IN", "Nifty 50", Y, "The index of the 50 largest listed Indian companies. It shows how Indian shares have done, in rupees, over the last month and year.", lambda: yahoo("^NSEI"), kind="level")
+    add("in_pe", "IN", "Nifty 50 trailing P/E (via ETF)", "Yahoo Finance, INDA fund page", "How much investors pay for one rupee-equivalent of the last twelve months of profits, as reported for the INDA fund that holds Indian shares. NSE's own figure could not be fetched automatically.", lambda: yahoo_pe("INDA"), kind="ratio", changes=None, grain="day")
+    add("in_10y", "IN", "India 10-year government bond yield", F, "What the Indian government pays to borrow for ten years. It shapes borrowing costs across the Indian economy.", lambda: fred("INDIRLTLT01STM"), kind="rate", changes="pp")
+    add("in_repo", "IN", "RBI policy rate", "Bank for International Settlements, central bank policy rates", "The Reserve Bank of India's repo rate. Cuts tend to support shares and bonds; hikes work the other way.", lambda: bis("IN"), kind="rate", changes="pp")
+    add("in_cpi", "IN", "India consumer inflation (year on year)", "IMF International Financial Statistics", "How much Indian consumer prices are up on a year ago. High inflation limits how far the central bank can cut rates. This is the latest month in our data, which is older than the other tiles.", lambda: (imf("imf_ifs_cpi_index.json").pct_change(12) * 100).dropna(), kind="rate", changes="pp", unit="%")
+    add("in_usdinr", "IN", "USD/INR", F, "How many rupees one dollar buys. A rising number means a weaker rupee, which raises import costs and hurts foreign investors' returns.", USDINR, kind="fx")
+    add("in_vix", "IN", "India VIX", Y, "The market's expected swing in Indian shares over the next month, from option prices. Higher readings mean more nervous markets.", lambda: yahoo("^INDIAVIX"), kind="level", changes="pp")
+    add("in_brent", "IN", "Brent oil (INR a barrel)", Y, "The global oil benchmark priced in rupees, which is India's import bill per barrel. India buys most of its oil abroad, so this feeds straight into inflation.", lambda: align(BRENT(), USDINR(), lambda a, b: a * b), kind="level")
+    add("in_gold", "IN", "Gold (INR an ounce)", Y, "The gold price in rupees. Indian households hold a lot of gold, and a weaker rupee lifts its local price.", lambda: align(GOLD(), USDINR(), lambda a, b: a * b), kind="level")
+
+    n_ok = {r: sum(1 for t in tiles if t["region"] == r and t["available"]) for r in ("US", "EU", "IN")}
+    OUT.write_text(json.dumps({"tiles": tiles, "note": "Display only. Never used by any model or result."}, indent=1))
+    print("tiles available per country:", n_ok)
+    for t in tiles:
+        print("  not available:", t["id"], "-", t["reason"]) if not t["available"] else print(f"  {t['id']:10s} {t['value']:.3f} as of {t['as_of']}  1m={t['change_1m']} 12m={t['change_12m']} spark={len(t['spark'])}")
+    return 0 if all(v >= 8 for v in n_ok.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

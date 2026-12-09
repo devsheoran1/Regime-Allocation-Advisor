@@ -257,6 +257,70 @@ def build_today(S, FE, EX):
     return out
 
 
+# ============================================================================ today history (month slider on the Today page)
+def hist_extras(S, EX, r, d):
+    """Policy rate, yields, inflation and leading indicator at decision date d. Same as-of rules as raw_indicators (nothing later than d)."""
+    B = S["B"]
+    dl = B["daily"]
+    mp = d.to_period("M")
+    ix = pd.DatetimeIndex([d])
+    pol = EX["policy"][r].loc[:mp - 1].dropna()
+    out = {"policy": float(pol.iloc[-1]) if len(pol) else np.nan}   # latest published value, never later than d
+    if r == "US":
+        out["y2"], out["y10"] = last_value(dl["DGS2"], d), last_value(dl["DGS10"], d)
+        cpi = B["monthly"]["US_CPI_LATEST"]
+        out["cpi"] = float((cpi / cpi.shift(12) - 1).get(mp - 1, np.nan) * 100)
+        out["core"] = float(asof(yoy(B["pit"]["US_COREPCE_IDX"]), ix)[0].iloc[0])
+        cs = EX["cli"]["USA"].dropna()
+    elif r == "EU":
+        out["y2"], out["y10"] = last_value(dl["BUND2_Y"], d), last_value(dl["BUND_Y"], d)
+        out["cpi"] = float(asof(B["pit"]["EU_HICP_YOY"], ix)[0].iloc[0])
+        out["core"] = float(asof(B["pit"]["EU_CORE_YOY"], ix)[0].iloc[0])
+        cs = EX["cli"]["G4E"].dropna()
+    else:
+        out["y2"] = None
+        in10 = B["monthly"]["IN_Y10_OECD"].combine_first(B["monthly"]["IN_Y10_IMF"])
+        out["y10"] = float(in10.get(mp - 1, np.nan))
+        v, ref = asof(yoy(B["pit"]["IN_CPI_IMF"]), ix)
+        out["cpi"] = None if FT._stale_mask(ref, ix).iloc[0] else float(v.iloc[0])
+        out["core"] = None
+        cs = EX["cli"]["IND"].dropna()
+    out["cli"] = float(asof(FT._pit(cs, 1, "CLI"), ix)[0].iloc[0])
+    return out
+
+
+def build_today_history(S, EX):
+    """Monthly history Jan 2006 to Nov 2026 per country (display only; every value uses data available at its decision date)."""
+    dates = [d for d in S["dd"] if d >= pd.Timestamp("2006-01-01")]
+    VU = S["VU"]
+    out = {"months": [d.strftime("%Y-%m") for d in dates], "dates": [str(d.date()) for d in dates], "regions": {}}
+    for r in REGIONS:
+        q = S["mac"]["quadrants"][r]
+        bd = "BD_L" if r == "IN" else "BD_M"
+        keys = ["pR", "pE", "pP", "pC", "growth", "inflation", "conf", "p_turb", "vix", "slope_3m", "slope_2y", "gap", "taylor",
+                "stock_bond_corr", "policy", "y2", "y10", "cpi", "core", "cli"]
+        cols = {k: [] for k in keys}
+        labels, stale = [], []
+        for d in dates:
+            row = q.loc[d]
+            ind = raw_indicators(S, EX, r, d)
+            ex = hist_extras(S, EX, r, d)
+            done = VU.R[r].loc[:d.to_period("M") - 1].tail(36)
+            sb = float(done["EQ"].corr(done[bd])) if len(done.dropna()) >= 24 else None
+            vals = {"pR": row["p_Recovery"], "pE": row["p_Overheat"], "pP": row["p_Stagflation"], "pC": row["p_Reflation"],
+                    "growth": row["growth_score"], "inflation": row["inflation_score"], "conf": row["p_max"],
+                    "p_turb": last_value(S["preg"][r]["p_turb"], d), "vix": last_value(S["B"]["daily"]["VIX"], d),
+                    "slope_3m": ind["slope_3m"], "slope_2y": ind["slope_2y"], "gap": ind["gap"], "taylor": ind["taylor"],
+                    "stock_bond_corr": sb, **{k: ex[k] for k in ("policy", "y2", "y10", "cpi", "core", "cli")}}
+            for k in keys:
+                v = vals[k]
+                cols[k].append(None if v is None or not np.isfinite(float(v)) else round(float(v), 4))
+            labels.append(str(row["label"]))
+            stale.append(bool(row["growth_stale"]) or bool(row["inflation_stale"]))
+        out["regions"][r] = {"series": cols, "label": labels, "stale": stale}
+    return out
+
+
 # ============================================================================ engine
 def ai_today(S, FE, MOD, r, last, kinds, od):
     """Today's AI ranking: each model's December refit in force, predicting the last decision date."""
@@ -607,6 +671,7 @@ def main():
     (OUT / "landing.json").write_text(json.dumps(build_landing(V, t64a, t71, t72), indent=1, default=str))
     (OUT / "research.json").write_text(json.dumps(research_public(), indent=1, ensure_ascii=False, default=str))
     (OUT / "today.json").write_text(json.dumps(build_today(S, FE, EX), indent=1, default=str))
+    (OUT / "today_history.json").write_text(json.dumps(build_today_history(S, EX), separators=(",", ":"), default=str))
     (OUT / "engine.json").write_text(json.dumps(build_engine(t64a, t64b, t65, t70, t71, t72, t73, S), indent=1, default=str))
     ips = {"profiles": PROFILE_TBL, "profile_order": PROFILES, "asset_names": ASSET_PUBLIC,
            "regions": ips_block(S, FE, MOD, EX, kinds, od, t70, V),

@@ -17,3 +17,4 @@ data/stoxx/h_*.txt
 # NSE sector index data (licensed): re-download with 06_download_v2.py nifty_sectors
 data/nifty_sectors/*.json
 outputs/v3/cache/
+data/manual/market/
