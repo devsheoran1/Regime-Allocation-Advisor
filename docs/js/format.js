@@ -30,6 +30,9 @@ window.F = (() => {
     // shares and limits already in percent units that are weights or probabilities: whole percent
     share: x => ok(x) ? out(num(x, 0, false) + "%") : NA,
     shareRange: (a, b) => out(a === b ? `${a}%` : `${a}–${b}%`),
+    // monthly framework numbers (percent per month): "+1.02% a month", range "0.47% to 1.99%"
+    month: x => ok(x) ? out(out(num(x, 2, true) + "%") + " a month") : NA,
+    range: (a, b) => (ok(a) && ok(b)) ? out(out(num(a, 2, false) + "%") + " to " + out(num(b, 2, false) + "%")) : NA,
     ratio: x => ok(x) ? out(num(x, 2, false)) : NA,          // Sharpe, correlations, skew
     diff: x => ok(x) ? out(num(x, 2, true)) : NA,            // Sharpe differences
     brier: x => ok(x) ? out(num(x, 3, true)) : NA,           // Brier differences are small

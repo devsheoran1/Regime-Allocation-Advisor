@@ -63,7 +63,8 @@ SMALL_OK = {str(i) for i in range(0, 13)}          # counts and ordinals written
 def known_values():
     vals = [e["value"] for e in json.loads((CODE / "outputs" / "v2" / "paper_numbers_v2.json").read_text())
             if isinstance(e.get("value"), (int, float))]
-    for f in glob.glob(str(CODE / "outputs" / "v2" / "tables" / "*.csv")) + glob.glob(str(CODE / "outputs" / "tables" / "*.csv")):
+    for f in (glob.glob(str(CODE / "outputs" / "v2" / "tables" / "*.csv")) + glob.glob(str(CODE / "outputs" / "tables" / "*.csv"))
+              + glob.glob(str(CODE / "outputs" / "v3" / "tables" / "*.csv"))):   # v3 frozen tables accepted too
         df = pd.read_csv(f)
         for c in df.columns:
             vals += pd.to_numeric(df[c], errors="coerce").dropna().tolist()

@@ -2,8 +2,10 @@
  "frameworks": [
   {
    "id": "clock",
-   "name": "Investment Clock",
+   "name": "The Investment Clock",
+   "brand": "Merrill Lynch",
    "subtitle": "Greetham & Hartnell 2004 (Merrill Lynch)",
+   "idea": "Each mix of growth and inflation favours one asset class.",
    "question": "Does each phase of the growth and inflation cycle favour one asset class?",
    "tests": [
     "C1",
@@ -33,6 +35,8 @@
   {
    "id": "allweather",
    "name": "All Weather",
+   "brand": "Bridgewater",
+   "idea": "Don't predict; balance risk across all four economic environments.",
    "subtitle": "Bridgewater 2012, Bridgewater-style construction",
    "question": "Do assets respond to growth and inflation in the way the framework expects?",
    "tests": [
@@ -68,7 +72,9 @@
   },
   {
    "id": "ogcycle",
-   "name": "Output-gap cycle rules",
+   "name": "Output-Gap Cycle Rules",
+   "brand": "Fidelity-style business cycle",
+   "idea": "Tilt by where the economy sits in its cycle.",
    "subtitle": "Fidelity-style business cycle, the earlier human-rules strategy",
    "question": "Do the four phases of the output-gap cycle favour the asset classes the rules say?",
    "tests": [
@@ -111,7 +117,7 @@
  "findings": [
   {
    "id": "clock_peak",
-   "title": "When the economy is weak and prices are rising, cash beats the risky assets",
+   "title": "Weak growth + rising prices: cash wins",
    "rows": [
     {
      "id": "C3",
@@ -154,7 +160,7 @@
   },
   {
    "id": "inflation_down",
-   "title": "Equities do better when inflation is falling than when it is rising",
+   "title": "Falling inflation is good for equities",
    "rows": [
     {
      "id": "B6",
@@ -197,7 +203,7 @@
   },
   {
    "id": "recession_bonds",
-   "title": "Bonds lead in a recession, as the Investment Clock says, but the evidence is weak",
+   "title": "Recession: bonds lead, but the evidence is weak",
    "rows": [
     {
      "id": "C4",
@@ -240,7 +246,7 @@
   },
   {
    "id": "ai_ranking",
-   "title": "The AI ranking of assets predicts next-quarter returns only weakly",
+   "title": "The AI's asset ranking is only weakly informative",
    "ic": [
     {
      "region": "US",
@@ -265,7 +271,7 @@
   },
   {
    "id": "strategies",
-   "title": "AI strategies do not beat buy-and-hold with statistical confidence",
+   "title": "AI strategies do not clearly beat the strategic mix",
    "diffs": [
     {
      "region": "US",
@@ -290,7 +296,7 @@
   },
   {
    "id": "placebo",
-   "title": "Against shuffled data, the AI ranking is only a little better than chance",
+   "title": "Against shuffled data, the AI is barely better",
    "placebo": [
     {
      "region": "US",

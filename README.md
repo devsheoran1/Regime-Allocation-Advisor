@@ -134,7 +134,33 @@ python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuse
 | `t49_fix_impact.md` | Internal: before/after of the D52 holiday fix (not a paper table) |
 | `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
 
-## Dashboard (GitHub Pages)
+## v3: AI engine, quadrant evidence, research cards (DECISIONS D67-D88)
+
+```bash
+python run_all.py --v2 --quick          # first: v3 reads the v2 cache (outputs/v2/cache, not in git)
+python run_all.py --v3 --quick          # quadrant evidence, features, card tests (t60-t62, t66-t69); --quick: 200 draws
+python run_all.py --v3-engine --quick   # AI engine, strategies, decision power, placebo (t63-t65, t70-t73); --quick: 10 placebo runs
+python -m src.v3_baselines              # exploratory (t82); also src.v3_permanent (t83) and src.v3_vix (t85, t86)
+python -m tests.test_no_lookahead --v3  # look-ahead test for the v3 features, models and weights
+```
+
+| Path | What it does |
+| --- | --- |
+| `src/v3_quadrants.py` | Phase x asset evidence per country (t60, t61) |
+| `src/v3_features.py` | 23 real-time features (t62) |
+| `src/v3_tests.py`, `src/v3_cards.py` | Research-card tests (t66-t69) and `docs/data/research_cards.json` |
+| `src/v3_engine.py`, `src/v3_strategies.py`, `src/v3_study.py` | Models, safety gate, strategies, tables t63-t73 |
+| `src/v3_names.py` | Public names used on the site |
+| `src/v3_baselines.py`, `v3_permanent.py`, `v3_vix.py` | Extra checks added after the freeze (t81-t86); exploratory |
+| `outputs/v3/tables/` | All v3 tables (frozen at commit bddf61a; t80-t86 added later) |
+
+## Dashboard v4 (GitHub Pages)
+
+Static site in `docs/` over the frozen v3 outputs. `python docs/build_v4.py` writes `docs/data/v4/*.json`;
+`python3 docs/check_v4.py` runs the headless check and writes screenshots to `outputs/v3/figures/dashboard_v4_*.png`;
+`docs/DEMO.md` is the 60-second click path. Display only: it never recomputes a result.
+
+## Dashboard v3 (older, GitHub Pages)
 
 Static site in `docs/` over the frozen v2.1 outputs (no build step, no model runs). See `docs/README.md`.
 

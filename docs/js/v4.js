@@ -3,7 +3,7 @@
    Text is plain English; the page wording lives here, the numbers live in the data. */
 "use strict";
 
-const REG = { US: "United States", EU: "Euro area", IN: "India" };
+const REG = { US: "United States", EU: "Europe", IN: "India" };
 const PROFILES = ["Conservative", "Balanced", "Growth", "Aggressive"];
 const PAGE_NAMES = { home: "Home", research: "Research", today: "Today", ai: "How the AI decides", plan: "Your plan", methods: "Methods" };
 const CLOCK_WORD = { Recovery: "Recovery", Expansion: "Expansion", Peak: "Peak", Recession: "Recession" };
@@ -29,6 +29,7 @@ function readQuery(q) {
 function setState(query) {
   if (query.r && REG[query.r]) S.r = query.r;
   if (query.p && PROFILES.includes(query.p)) S.p = query.p;
+  S.fw = query.fw || "";
 }
 function currentPage() {
   const [page, q] = (location.hash || "#home").slice(1).split("?");
@@ -84,73 +85,121 @@ function agreementWord(v) {
 }
 
 /* ============================================================================ HOME */
+const PILL = { holds: ["p-holds", "Holds"], partly: ["p-partly", "Partly holds"], "not supported": ["p-no", "Not supported"],
+  fails: ["p-fail", "Fails"], insufficient: ["p-few", "Too little data"], clear: ["p-holds", "Clear"], unclear: ["p-no", "Not clear"] };
+const pill = v => `<span class="pill ${PILL[v][0]}">${PILL[v][1]}</span>`;
+const VERDICT_ORDER = ["holds", "partly", "not supported", "fails", "insufficient"];
+function listWords(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+const SHORT = { US: "the United States", EU: "Europe", IN: "India" };
+function findingLine(f) {
+  const where = (pred) => REGIONSEQ().filter(r => pred(f.rows.find(x => x.region === r)));
+  const names = rs => listWords(rs.map(r => SHORT[r]));
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (f.kind === "claim") {
+    const hold = where(x => x.verdict === "holds"), rest = where(x => x.verdict !== "holds");
+    const what = { clock_peak: ["holding more cash in this phase paid", "it did not"],
+      inflation_down: ["equities did better when inflation was falling", "they did not"],
+      recession_bonds: ["bonds led in recessions", "they did not"] }[f.id];
+    if (hold.length && rest.length) return `In ${names(hold)}, ${what[0]}; in ${names(rest)} ${what[1]}.`;
+    if (hold.length) return `In every country, ${what[0]}.`;
+    return `In no country is this clear enough to rely on: ${what[0]} only in part.`;
+  }
+  if (f.kind === "ic") return "Treat the AI's ranking as a weak hint about which assets may do better, not as a forecast.";
+  if (f.kind === "diff") return "An investor gains no clear edge from the AI strategies over simply holding the strategic mix.";
+  const stand = f.placebo.filter(x => x.pct >= 95).map(x => x.region);
+  return stand.length ? `Only in ${names2(stand)} does the AI's skill stand out from shuffled data.` : "In no country does the AI's skill stand out clearly from shuffled data.";
+  function names2(rs) { return listWords(rs.map(r => SHORT[r])); }
+}
+function findingRows(f) {
+  const lab = r => `<span class="cn">${REG[r]}</span>`;
+  if (f.kind === "claim") return f.rows.map(x => `<div class="frow">${lab(x.region)}${pill(x.verdict)}<span>${F.month(x.estimate)} vs usual</span><span class="muted">range ${F.range(x.lo, x.hi)}</span>${x.robust ? `<span class="tick">✓ also without the 2008 and 2020 crises</span>` : ""}</div>`).join("");
+  if (f.kind === "ic") return f.ic.map(x => `<div class="frow">${lab(x.region)}${pill(Math.abs(x.t) >= 1.645 ? "clear" : "unclear")}<span>rank skill ${F.ratio(x.ic)}</span><span class="muted">over ${F.count(x.months)} months</span></div>`).join("");
+  if (f.kind === "diff") return f.diffs.map(x => `<div class="frow">${lab(x.region)}${pill(x.lo > 0 || x.hi < 0 ? "clear" : "unclear")}<span>Sharpe ${F.diff(x.diff)} vs strategic mix</span><span class="muted">range ${F.diff(x.lo)} to ${F.diff(x.hi)}</span></div>`).join("");
+  return f.placebo.map(x => `<div class="frow">${lab(x.region)}${pill(x.pct >= 95 ? "clear" : "unclear")}<span>beats ${F.share(x.pct)} of shuffled runs</span></div>`).join("");
+}
+const HOME_TAG = { clock_peak: "Investment Clock", inflation_down: "All Weather", recession_bonds: "Investment Clock",
+  ai_ranking: "How the AI decides", strategies: "AI strategies", placebo: "Shuffle test" };
+function stackBar(counts) {
+  const tot = VERDICT_ORDER.reduce((a, k) => a + (counts[k] || 0), 0);
+  return `<span class="stack" role="img" aria-label="Claims by verdict">${VERDICT_ORDER.filter(k => counts[k]).map(k =>
+    `<i class="s-${k.replace(" ", "-")}" style="width:${(100 * counts[k] / tot).toFixed(2)}%" title="${PILL[k][1]}: ${F.count(counts[k])}"></i>`).join("")}</span>`;
+}
 async function pageHome(el) {
   const L = await J("landing");
   const engine = await J("engine");
   const charts = await J("charts");
+  const I = await J("ips");
   const hl = engine.headline;
   const bal = (r, s) => hl.find(x => x.region === r && x.profile === "Balanced" && x.strategy === s);
   const foresight = REGIONSEQ().map(r => {
     const a = bal(r, "Perfect foresight (upper bound)"), b = bal(r, "Buy-and-hold");
     return a && b ? a["CE at profile gamma %"] - b["CE at profile gamma %"] : null;
   }).filter(x => x != null);
-  const lo = Math.min(...foresight), hi = Math.max(...foresight);
-  const counts = L.frameworks.map(fw => {
-    const tot = { holds: 0, partly: 0, "not supported": 0, fails: 0, insufficient: 0 };
-    REGIONSEQ().forEach(r => Object.keys(tot).forEach(k => { tot[k] += (fw.counts[r][k] || 0); }));
-    return { fw, tot };
-  });
-  const perm = (r) => bal(r, "Benchmark Permanent");
-  const og = (r) => ({ og: bal(r, "Output-gap cycle rules (frozen v2 S1)"), bh: bal(r, "Buy-and-hold") });
-  const frameworks = counts.map(({ fw, tot }) => {
-    const n = Object.values(tot).reduce((a, b) => a + b, 0);
-    const label = `${F.count(tot.holds)} holds, ${F.count(tot.partly)} partly, ${F.count(tot["not supported"])} not supported, ${F.count(tot.fails)} fail, ${F.count(tot.insufficient)} too little data`;
-    return `<div class="tile"><p class="k">${esc(fw.name)} (${esc(fw.subtitle)})</p><p class="v">${label}</p><p class="note">${esc(fw.question)} Out of ${F.count(n)} tests across the three countries.</p></div>`;
+  const hi = Math.max(...foresight);
+  const nClaims = Object.values(L.counts_total).reduce((a, b) => a + b, 0);
+  const nHold = L.counts_total.holds;
+  const fwCards = L.frameworks.map(fw => {
+    const rows = REGIONSEQ().map(r => {
+      const c = fw.counts[r], n = VERDICT_ORDER.reduce((a, k) => a + (c[k] || 0), 0);
+      return `<div class="fwrow"><span class="cn">${REG[r]}</span>${stackBar(c)}<span class="muted">${F.count((c.holds || 0) + (c.partly || 0))} of ${F.count(n)} claims hold or partly hold</span></div>`;
+    }).join("");
+    return `<article class="card fw"><h3>${esc(fw.name)} <span class="brand-note">(${esc(fw.brand)})</span></h3><p class="idea">${esc(fw.idea)}</p>${rows}
+      <a class="linkbtn" href="#research?fw=${fw.id}">See the evidence →</a></article>`;
   }).join("");
-  const findings = L.findings.map(f => renderFinding(f, bal)).join("");
+  const legend = VERDICT_ORDER.map(k => `<span class="lg"><i class="s-${k.replace(" ", "-")}"></i>${PILL[k][1]}</span>`).join("");
+  const findings = L.findings.map(f => `<article class="card finding"><p class="tag">${esc(HOME_TAG[f.id])}</p><h3>${esc(f.title)}</h3>
+      <div class="frows">${findingRows(f)}</div><p class="line">${esc(findingLine(f))}</p></article>`).join("");
+  const B = I.profiles.Balanced;
   const sc = charts.scatter;
-  const byRegion = r => sc.filter(x => x.region === r);
-  setTimeout(() => plot("scatter-plot", REGIONSEQ().map(r => ({ type: "scatter", mode: "markers", name: REG[r],
-      x: byRegion(r).map(x => x["Max DD %"]), y: byRegion(r).map(x => x["CE at profile gamma %"]),
-      text: byRegion(r).map(x => x.strategy), hovertemplate: "%{text}<extra>" + REG[r] + "</extra>" })),
-    { xaxis: { title: "Worst fall from the peak (%)" }, yaxis: { title: "Certainty-equivalent return (% a year)" } }), 0);
+  const SERIES = [["Buy-and-hold", "Strategic mix", "#1F3A5F"], ["Benchmark Permanent", "Permanent Portfolio (Browne)", "#9a6700"],
+    ["All Weather (Bridgewater-style)", "All Weather (Bridgewater-style)", "#1a7f37"], ["Clock rules", "Clock rules", "#8250df"],
+    ["AI ranking, with safety gate", "AI with safety gate", "#cf222e"], ["Output-gap cycle rules (frozen v2 S1)", "Output-gap cycle rules", "#57606a"]];
+  const SYM = { US: "circle", EU: "square", IN: "diamond" };
+  setTimeout(() => plot("scatter-plot", SERIES.map(([key, name, col]) => {
+    const pts = sc.filter(x => x.strategy === key);
+    return { type: "scatter", mode: "markers", name, x: pts.map(x => x["Max DD %"]), y: pts.map(x => x["CE at profile gamma %"]),
+      marker: { color: col, size: 12, symbol: pts.map(x => SYM[x.region]), line: { color: "#fff", width: 1 } },
+      text: pts.map(x => REG[x.region]), hovertemplate: "%{text}: worst loss %{x:.1f}%, return %{y:.1f}%<extra>" + name + "</extra>" };
+  }), { xaxis: { title: "Worst fall from the peak (%): further right is a smaller loss" }, yaxis: { title: "Risk-adjusted return (% a year)" },
+    legend: { orientation: "h", y: -0.28 }, margin: { l: 56, r: 16, t: 16, b: 96 } }), 0);
+  const defs = [
+    ["Balanced investor", `a middle-risk investor, about ${F.share(B.eq[0])}–${F.share(B.eq[1])} in equities, aiming for about ${F.share(B.sigma)} yearly volatility, with losses beyond ${F.share(-B.maxdd)} flagged.`],
+    ["Strategic mix", "the long-term mix for each profile, rebalanced back to target every month and reviewed each December."],
+    ["Permanent Portfolio (Browne)", `a fixed mix of ${F.share(25)} each in equities, long government bonds, gold and cash.`],
+    ["All Weather (Bridgewater-style)", "weights set so each of the four growth and inflation environments carries equal risk, with borrowing allowed."],
+    ["Clock rules", "tilts the strategic mix toward the asset the Investment Clock favours in the current phase."],
+    ["AI with safety gate", "tilts by the AI's ranking only in years when its recent ranking skill passed a test."],
+    ["Output-gap cycle rules", "the earlier rule-based strategy that tilts by the stage of the output-gap cycle."]];
   el.innerHTML = `
-    <section class="hero">
-      <p class="eyebrow">2006–2026 · United States, euro area and India</p>
-      <h1>What 20 years of data says about the classic allocation frameworks, and what it means for you</h1>
-      <p class="lead">We tested the frameworks investors use most, one country at a time, in the investor's own currency. Most claims hold only in part. An AI model adds little so far, and the strongest result is about protection in falling markets, not extra return.</p>
+    <section class="hero compact">
+      <p class="eyebrow">2006–2026 · United States, Europe and India</p>
+      <h1>What 20 years of data says</h1>
+      <p class="lead">Most claims about the classic allocation frameworks hold only in part, and an AI model adds little so far. The strongest result is protection in falling markets, not extra return.</p>
+      <div class="chips-row"><span class="stat"><b>${F.count(nClaims)}</b> claims tested</span><span class="stat"><b>${F.count(nHold)}</b> hold</span>
+        <span class="stat">Perfect foresight adds at most <b>${F.pct(hi)}</b> a year</span></div>
       <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn alt" href="#research">Explore the research</a></div>
     </section>
-    <section class="sec"><h2>Three frameworks, and how they fared</h2><div class="g3 tiles">${frameworks}</div>
-      <p class="note">Counts are over every test and country. Each verdict is a 90% interval over 20 years of monthly returns, and "too little data" means fewer than 36 months or 3 separate spells.</p></section>
-    <section class="sec"><h2>Six findings</h2><div class="g2">${findings}</div></section>
-    <section class="sec"><h2>Risk and return, Balanced profile</h2><div class="card"><div id="scatter-plot" class="plot" style="height:420px"></div>
-      <p class="note">Each point is one strategy in one country. Left is a bigger worst fall; up is a higher certainty-equivalent return (the return an investor would accept instead of the risky mix, after a penalty for variance).</p></div></section>
-    <section class="sec"><div class="card finding"><p class="k">Upper bound</p><h3>Even knowing next month's phase in advance adds little</h3>
-      <p class="b">For a Balanced investor inside the normal bands, perfect knowledge of the next month's phase would have added between ${F.pct(lo)} and ${F.pct(hi)} a year of certainty-equivalent return across the three countries. This is the most a phase model can earn with this mapping; it is not something an investor can buy.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="k">Permanent Portfolio</p><h3>The best Sharpe ratio of the strategies tested, with a gold caveat</h3>
-      <p class="b">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(perm("US")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for the strategic mix, with a worst drawdown of ${F.pct(perm("US")["Max DD %"])}. Its gold holding is ${F.share(25)} of the mix. Whether the result depends on gold, on the crisis months or on the cost assumption is tested in a separate breakdown that is still to come.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="k">Output-gap rules</p><h3>They buy protection in falls, not extra return</h3>
-      <p class="b">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(og("US").og["Max DD %"])} against ${F.pct(og("US").bh["Max DD %"])} for the strategic mix, while their yearly growth was ${F.pct(og("US").og["CAGR %"])} against ${F.pct(og("US").bh["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
-    <section class="sec"><div class="card finding"><p class="k">Limits</p><h3>What this site does not show</h3>
-      <p class="b">The AI results are small and not statistically clear in every country. Several tests have too little data. The site uses the data as it was in the period covered; it does not claim the findings will hold in future.</p></div></section>`;
+    <section class="sec tight"><h2>Three frameworks, and how they fared</h2><div class="g3 fwgrid">${fwCards}</div>
+      <p class="legend">${legend}</p>
+      <p class="note">Each bar counts the claims tested for that framework in that country. Each verdict is a 90% interval over 20 years of monthly returns, and "too little data" means fewer than ${F.count(36)} months or ${F.count(3)} separate spells.</p></section>
+    <section class="sec"><h2>Six findings</h2><div class="g2 findgrid">${findings}</div>
+      <div class="card howto"><p><b>How to read these numbers.</b></p>
+        <p><b>Monthly difference</b>: how much more (or less) the asset earned per month in that phase than it usually does. <b>90% range</b>: if history were replayed many times, 9 times out of 10 the true difference would fall in this range. If the whole range is above zero (or below, for a "less" claim), the effect is clear; if it crosses zero, it could be luck.</p>
+        <p class="note">For the three AI rows, "Clear" means the 90% range excludes zero (or, for the ranking, the test value is at least ${F.ratio(1.645)}); "Not clear" means it could be luck.</p></div></section>
+    <section class="sec"><h2>Risk and return, Balanced profile</h2><div class="card"><p class="chart-fact">Each dot is one strategy in one country for a Balanced investor, January 2006 to November 2026. Up is better (more risk-adjusted return); right is better (smaller worst loss).</p>
+      <div id="scatter-plot" class="plot" style="height:460px"></div>
+      <p class="note">Circle: United States. Square: Europe. Diamond: India. Risk-adjusted return is the certainty-equivalent return: the steady return an investor would accept instead of the risky mix, after a penalty for variance.</p>
+      <dl class="defs">${defs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div></section>
+    <section class="sec"><div class="card finding"><p class="tag">Upper bound</p><h3>Even knowing next month's phase in advance adds little</h3>
+      <p class="line">For a Balanced investor inside the normal bands, perfect knowledge of the next month's phase would have added at most ${F.pct(hi)} a year of certainty-equivalent return across the three countries. This is the most a phase model can earn with this mapping; it is not something an investor can buy.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="tag">Permanent Portfolio</p><h3>The best Sharpe ratio of the strategies tested, with a gold caveat</h3>
+      <p class="line">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(bal("US", "Benchmark Permanent")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for the strategic mix, with a worst drawdown of ${F.pct(bal("US", "Benchmark Permanent")["Max DD %"])}. Its gold holding is ${F.share(25)} of the mix, so the result may lean on gold; the Methods page lists the checks.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="tag">Output-gap rules</p><h3>They buy protection in falls, not extra return</h3>
+      <p class="line">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["Max DD %"])} against ${F.pct(bal("US", "Buy-and-hold")["Max DD %"])} for the strategic mix, while their yearly growth was ${F.pct(bal("US", "Output-gap cycle rules (frozen v2 S1)")["CAGR %"])} against ${F.pct(bal("US", "Buy-and-hold")["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="tag">Limits</p><h3>What this site does not show</h3>
+      <p class="line">The AI results are small and not statistically clear in every country. Several tests have too little data. The site uses the data as it was in the period covered; it does not claim the findings will hold in future.</p></div></section>`;
 }
 function REGIONSEQ() { return ["US", "EU", "IN"]; }
-function renderFinding(f, bal) {
-  let body = "";
-  if (f.kind === "claim") {
-    body = f.rows.map(x => `<li><b>${REG[x.region]}:</b> ${VERDICT_WORD[x.verdict]}, a monthly difference of ${F.diff(x.estimate)} points (90% interval ${F.diff(x.lo)} to ${F.diff(x.hi)})${x.robust ? ", and it holds without the 2008 and 2020 crises" : ""}.</li>`).join("");
-  } else if (f.kind === "ic") {
-    body = f.ic.map(x => `<li><b>${REG[x.region]}:</b> average rank correlation ${F.ratio(x.ic)} over ${F.count(x.months)} months, ${tStatWord(x.t)}.</li>`).join("");
-  } else if (f.kind === "diff") {
-    body = f.diffs.map(x => `<li><b>${REG[x.region]}:</b> Sharpe difference ${F.diff(x.diff)} against buy-and-hold (90% interval ${F.diff(x.lo)} to ${F.diff(x.hi)}), ${clearWord(x.lo, x.hi)}.</li>`).join("");
-  } else if (f.kind === "placebo") {
-    body = f.placebo.map(x => `<li><b>${REG[x.region]}:</b> the real ranking sits at the ${F.count(x.pct)} percentile of the shuffled runs.</li>`).join("");
-  }
-  const KICK = { clock_peak: "Investment Clock", inflation_down: "All Weather", recession_bonds: "Investment Clock",
-    ai_ranking: "How the AI decides", strategies: "Strategies", placebo: "Against shuffled data" };
-  return `<div class="card finding"><p class="k">${esc(KICK[f.id] || "Finding")}</p><h3>${esc(f.title)}</h3><ul class="plain">${body}</ul></div>`;
-}
 
 /* ============================================================================ RESEARCH */
 const ROLE_CODE = { F: "F", G: "G", S: "S", T: "T", C: "C" };
@@ -158,7 +207,9 @@ let FILTER = { role: "", chapter: "", region: "", asset: "" };
 async function pageResearch(el) {
   const R = await J("research");
   const H = await J("charts");
-  const cards = R.cards.filter(c => (!FILTER.role || c.use.includes(FILTER.role)) &&
+  const FWL = (await J("landing")).frameworks;
+  const fwSel = FWL.find(f => f.id === S.fw);
+  const cards = R.cards.filter(c => (!fwSel || fwSel.cards.includes(c.id)) && (!FILTER.role || c.use.includes(FILTER.role)) &&
     (!FILTER.chapter || c.chapter === FILTER.chapter) &&
     (!FILTER.region || (c.markets || "").toLowerCase().includes(FILTER.region.toLowerCase())) &&
     (!FILTER.asset || (c.asset_classes || "").toLowerCase().includes(FILTER.asset.toLowerCase())));
@@ -168,6 +219,7 @@ async function pageResearch(el) {
   const timeline = timelineHTML(R.cards);
   const cardsHTML = cards.map(c => cardHTML(c)).join("");
   el.innerHTML = header("Research", "Each study, what we tested, and the verdict in each country. Click a filter to narrow the list.") +
+    (fwSel ? `<p class="capnote" style="background:var(--tint);color:var(--ink)">Showing the studies for ${esc(fwSel.name)}. <a href="#research">Show all studies</a></p>` : "") +
     `<div class="filters">
        <p><b>Role</b></p>${chips("role", ["F", "G", "S", "T", "C"], ROLE)}
        <p><b>Chapter</b></p>${chips("chapter", chapters, null)}

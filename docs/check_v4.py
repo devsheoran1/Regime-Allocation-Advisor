@@ -99,8 +99,8 @@ def main():
         page.on("pageerror", lambda e: errs.append(str(e)))
         page.goto(f"{base}#today?r=EU", wait_until="load")
         page.wait_for_selector("#page h1", timeout=15000)
-        if "Euro area" not in page.inner_text("#page"):
-            fails.append("today: region switch to euro area did not show")
+        if "Europe" not in page.inner_text("#page"):
+            fails.append("today: region switch to Europe did not show")
         page.goto(f"{base}#plan", wait_until="load")
         page.wait_for_selector("#page h1", timeout=15000)
         for i in range(8):
