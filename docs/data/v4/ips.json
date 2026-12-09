@@ -1,0 +1,1175 @@
+{
+ "profiles": {
+  "Conservative": {
+   "sigma": 7.000000000000001,
+   "eq": [
+    10.0,
+    40.0
+   ],
+   "band": 10.0,
+   "cash": 10.0,
+   "gamma": 10,
+   "maxdd": -12.0
+  },
+  "Balanced": {
+   "sigma": 10.0,
+   "eq": [
+    30.0,
+    60.0
+   ],
+   "band": 15.0,
+   "cash": 5.0,
+   "gamma": 6,
+   "maxdd": -22.0
+  },
+  "Growth": {
+   "sigma": 13.0,
+   "eq": [
+    50.0,
+    80.0
+   ],
+   "band": 15.0,
+   "cash": 5.0,
+   "gamma": 4,
+   "maxdd": -32.0
+  },
+  "Aggressive": {
+   "sigma": 16.0,
+   "eq": [
+    65.0,
+    85.0
+   ],
+   "band": 20.0,
+   "cash": 0.0,
+   "gamma": 2,
+   "maxdd": -42.0
+  }
+ },
+ "profile_order": [
+  "Conservative",
+  "Balanced",
+  "Growth",
+  "Aggressive"
+ ],
+ "asset_names": {
+  "EQ": "Home equity",
+  "BD": "Government bonds",
+  "COMM": "Commodities",
+  "GOLD": "Gold",
+  "ALT": "Alternatives",
+  "CASH": "Cash"
+ },
+ "regions": {
+  "US": {
+   "name": "United States",
+   "gate_open": true,
+   "claims": [
+    {
+     "id": "C1",
+     "phase": "Recovery",
+     "verdict": "partly",
+     "estimate": 0.30865,
+     "lo": -0.339471,
+     "hi": 0.903838,
+     "n": 51,
+     "switched_off_today": false
+    },
+    {
+     "id": "C2",
+     "phase": "Expansion",
+     "verdict": "partly",
+     "estimate": 0.133919,
+     "lo": -0.879793,
+     "hi": 1.08041,
+     "n": 60,
+     "switched_off_today": false
+    },
+    {
+     "id": "C3",
+     "phase": "Peak",
+     "verdict": "holds",
+     "estimate": 1.023684,
+     "lo": 0.472235,
+     "hi": 1.988183,
+     "n": 60,
+     "switched_off_today": false
+    },
+    {
+     "id": "C4",
+     "phase": "Recession",
+     "verdict": "partly",
+     "estimate": 0.079695,
+     "lo": -0.069286,
+     "hi": 0.271104,
+     "n": 80,
+     "switched_off_today": false
+    }
+   ],
+   "profiles": {
+    "Conservative": {
+     "saa": {
+      "EQ": 0.4,
+      "BD": 0.35,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.1
+     },
+     "clock": {
+      "EQ": 0.392612,
+      "BD": 0.362705,
+      "COMM": 0.070518,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.074165
+     },
+     "ai": {
+      "EQ": 0.429312,
+      "BD": 0.25,
+      "COMM": 0.085422,
+      "GOLD": 0.087191,
+      "ALT": 0.012731,
+      "CASH": 0.135344
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 6.342029,
+       "vol": 7.143126,
+       "sharpe": 0.659112,
+       "maxdd": -22.444836,
+       "ce": 2.156798,
+       "breach": 5.179283
+      },
+      "Clock rules": {
+       "cagr": 6.52329,
+       "vol": 7.198969,
+       "sharpe": 0.677998,
+       "maxdd": -21.355306,
+       "ce": 2.289421,
+       "breach": 4.38247
+      },
+      "AI ranking, always on": {
+       "cagr": 6.59104,
+       "vol": 7.477519,
+       "sharpe": 0.664985,
+       "maxdd": -23.031397,
+       "ce": 2.177162,
+       "breach": 5.577689
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 6.528841,
+       "vol": 7.289221,
+       "sharpe": 0.672214,
+       "maxdd": -22.444836,
+       "ce": 2.243581,
+       "breach": 5.179283
+      },
+      "60/40": {
+       "cagr": 7.62227,
+       "vol": 9.236466,
+       "sharpe": 0.658125,
+       "maxdd": -30.538954,
+       "ce": 1.810927,
+       "breach": 7.968127
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 6.597988,
+       "vol": 7.249035,
+       "sharpe": 0.686164,
+       "maxdd": -16.063109,
+       "ce": 2.347514,
+       "breach": 1.593625
+      }
+     }
+    },
+    "Balanced": {
+     "saa": {
+      "EQ": 0.6,
+      "BD": 0.2,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.05
+     },
+     "clock": {
+      "EQ": 0.588918,
+      "BD": 0.219057,
+      "COMM": 0.070518,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.021507
+     },
+     "ai": {
+      "EQ": 0.643968,
+      "BD": 0.05,
+      "COMM": 0.085422,
+      "GOLD": 0.087191,
+      "ALT": 0.012731,
+      "CASH": 0.120688
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 7.879741,
+       "vol": 9.874709,
+       "sharpe": 0.646581,
+       "maxdd": -34.016068,
+       "ce": 3.459711,
+       "breach": 3.585657
+      },
+      "Clock rules": {
+       "cagr": 8.009401,
+       "vol": 9.740068,
+       "sharpe": 0.66632,
+       "maxdd": -32.435525,
+       "ce": 3.644417,
+       "breach": 2.788845
+      },
+      "AI ranking, always on": {
+       "cagr": 8.119884,
+       "vol": 10.224048,
+       "sharpe": 0.650301,
+       "maxdd": -33.701197,
+       "ce": 3.512646,
+       "breach": 3.585657
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 8.133424,
+       "vol": 10.073556,
+       "sharpe": 0.659661,
+       "maxdd": -34.016068,
+       "ce": 3.600666,
+       "breach": 3.585657
+      },
+      "60/40": {
+       "cagr": 7.62227,
+       "vol": 9.236466,
+       "sharpe": 0.658125,
+       "maxdd": -30.538954,
+       "ce": 3.520235,
+       "breach": 1.992032
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 6.597988,
+       "vol": 7.249035,
+       "sharpe": 0.686164,
+       "maxdd": -16.063109,
+       "ce": 3.391457,
+       "breach": 0.0
+      }
+     }
+    },
+    "Growth": {
+     "saa": {
+      "EQ": 0.8,
+      "BD": -0.0,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.05
+     },
+     "clock": {
+      "EQ": 0.788918,
+      "BD": 0.019057,
+      "COMM": 0.070518,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.021507
+     },
+     "ai": {
+      "EQ": 0.832913,
+      "BD": -0.0,
+      "COMM": 0.076516,
+      "GOLD": 0.07784,
+      "ALT": 0.012731,
+      "CASH": 0.0
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 9.186322,
+       "vol": 12.75759,
+       "sharpe": 0.621324,
+       "maxdd": -44.514397,
+       "ce": 4.67194,
+       "breach": 3.585657
+      },
+      "Clock rules": {
+       "cagr": 9.319539,
+       "vol": 12.604911,
+       "sharpe": 0.636855,
+       "maxdd": -43.151132,
+       "ce": 4.850592,
+       "breach": 2.390438
+      },
+      "AI ranking, always on": {
+       "cagr": 9.29134,
+       "vol": 12.930054,
+       "sharpe": 0.62254,
+       "maxdd": -43.601742,
+       "ce": 4.70567,
+       "breach": 3.585657
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 9.28029,
+       "vol": 12.913441,
+       "sharpe": 0.622252,
+       "maxdd": -44.514397,
+       "ce": 4.700269,
+       "breach": 3.585657
+      },
+      "60/40": {
+       "cagr": 7.62227,
+       "vol": 9.236466,
+       "sharpe": 0.658125,
+       "maxdd": -30.538954,
+       "ce": 4.374888,
+       "breach": 0.0
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 6.597988,
+       "vol": 7.249035,
+       "sharpe": 0.686164,
+       "maxdd": -16.063109,
+       "ce": 3.913429,
+       "breach": 0.0
+      }
+     }
+    },
+    "Aggressive": {
+     "saa": {
+      "EQ": 0.85,
+      "BD": 0.0,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.0
+     },
+     "clock": {
+      "EQ": 0.835224,
+      "BD": 0.008175,
+      "COMM": 0.056601,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.0
+     },
+     "ai": {
+      "EQ": 0.866648,
+      "BD": 0.0,
+      "COMM": 0.060059,
+      "GOLD": 0.060562,
+      "ALT": 0.012731,
+      "CASH": 0.0
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 9.689982,
+       "vol": 13.661905,
+       "sharpe": 0.622908,
+       "maxdd": -46.613251,
+       "ce": 6.645555,
+       "breach": 0.796813
+      },
+      "Clock rules": {
+       "cagr": 9.673182,
+       "vol": 13.24049,
+       "sharpe": 0.637105,
+       "maxdd": -44.997222,
+       "ce": 6.684783,
+       "breach": 0.398406
+      },
+      "AI ranking, always on": {
+       "cagr": 9.472451,
+       "vol": 13.411959,
+       "sharpe": 0.617231,
+       "maxdd": -44.903739,
+       "ce": 6.480185,
+       "breach": 0.398406
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 9.613049,
+       "vol": 13.68998,
+       "sharpe": 0.616794,
+       "maxdd": -46.613251,
+       "ce": 6.571108,
+       "breach": 0.796813
+      },
+      "60/40": {
+       "cagr": 7.62227,
+       "vol": 9.236466,
+       "sharpe": 0.658125,
+       "maxdd": -30.538954,
+       "ce": 5.229542,
+       "breach": 0.0
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 6.597988,
+       "vol": 7.249035,
+       "sharpe": 0.686164,
+       "maxdd": -16.063109,
+       "ce": 4.435401,
+       "breach": 0.0
+      }
+     }
+    }
+   },
+   "ai_scores_today": {
+    "EQ": 0.293121,
+    "BD": -1.0,
+    "COMM": 0.708447,
+    "GOLD": 0.743817,
+    "ALT": -0.745385
+   },
+   "clock_scores_today": {
+    "EQ": -0.073879,
+    "BD": 0.127046,
+    "COMM": 0.410357,
+    "GOLD": 0.0,
+    "ALT": 0.0
+   }
+  },
+  "EU": {
+   "name": "Euro area",
+   "gate_open": true,
+   "claims": [
+    {
+     "id": "C1",
+     "phase": "Recovery",
+     "verdict": "partly",
+     "estimate": 0.033039,
+     "lo": -0.541658,
+     "hi": 0.549141,
+     "n": 54,
+     "switched_off_today": false
+    },
+    {
+     "id": "C2",
+     "phase": "Expansion",
+     "verdict": "partly",
+     "estimate": 0.34033,
+     "lo": -0.584862,
+     "hi": 1.211255,
+     "n": 75,
+     "switched_off_today": false
+    },
+    {
+     "id": "C3",
+     "phase": "Peak",
+     "verdict": "holds",
+     "estimate": 1.238057,
+     "lo": 0.513218,
+     "hi": 2.475151,
+     "n": 43,
+     "switched_off_today": false
+    },
+    {
+     "id": "C4",
+     "phase": "Recession",
+     "verdict": "partly",
+     "estimate": 0.000244,
+     "lo": -0.14943,
+     "hi": 0.128006,
+     "n": 79,
+     "switched_off_today": false
+    }
+   ],
+   "profiles": {
+    "Conservative": {
+     "saa": {
+      "EQ": 0.4,
+      "BD": 0.35,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.1
+     },
+     "clock": {
+      "EQ": 0.380788,
+      "BD": 0.371463,
+      "COMM": 0.063418,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.084331
+     },
+     "ai": {
+      "EQ": 0.359449,
+      "BD": 0.287353,
+      "COMM": 0.072766,
+      "GOLD": 0.1,
+      "ALT": 0.028833,
+      "CASH": 0.151599
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 4.21807,
+       "vol": 6.096493,
+       "sharpe": 0.502322,
+       "maxdd": -22.286387,
+       "ce": 1.197958,
+       "breach": 3.984064
+      },
+      "Clock rules": {
+       "cagr": 4.532357,
+       "vol": 6.125571,
+       "sharpe": 0.54936,
+       "maxdd": -19.660327,
+       "ce": 1.48556,
+       "breach": 3.585657
+      },
+      "AI ranking, always on": {
+       "cagr": 4.379909,
+       "vol": 5.868575,
+       "sharpe": 0.545788,
+       "maxdd": -20.519306,
+       "ce": 1.478689,
+       "breach": 3.984064
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 4.224627,
+       "vol": 6.149386,
+       "sharpe": 0.499638,
+       "maxdd": -22.286387,
+       "ce": 1.175282,
+       "breach": 3.984064
+      },
+      "60/40": {
+       "cagr": 4.469089,
+       "vol": 8.41101,
+       "sharpe": 0.413234,
+       "maxdd": -32.746871,
+       "ce": -0.086444,
+       "breach": 10.358566
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 5.148749,
+       "vol": 5.565045,
+       "sharpe": 0.709546,
+       "maxdd": -8.540534,
+       "ce": 2.400615,
+       "breach": 0.0
+      }
+     }
+    },
+    "Balanced": {
+     "saa": {
+      "EQ": 0.6,
+      "BD": 0.2,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.05
+     },
+     "clock": {
+      "EQ": 0.571182,
+      "BD": 0.232194,
+      "COMM": 0.063418,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.033206
+     },
+     "ai": {
+      "EQ": 0.539173,
+      "BD": 0.106029,
+      "COMM": 0.072766,
+      "GOLD": 0.1,
+      "ALT": 0.028833,
+      "CASH": 0.153199
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 5.160356,
+       "vol": 8.746598,
+       "sharpe": 0.475718,
+       "maxdd": -34.619545,
+       "ce": 1.862569,
+       "breach": 3.984064
+      },
+      "Clock rules": {
+       "cagr": 5.481191,
+       "vol": 8.579044,
+       "sharpe": 0.518822,
+       "maxdd": -30.658793,
+       "ce": 2.243131,
+       "breach": 3.585657
+      },
+      "AI ranking, always on": {
+       "cagr": 5.463908,
+       "vol": 8.280698,
+       "sharpe": 0.532259,
+       "maxdd": -31.490331,
+       "ce": 2.352394,
+       "breach": 3.585657
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 5.170976,
+       "vol": 8.799585,
+       "sharpe": 0.474577,
+       "maxdd": -34.619545,
+       "ce": 1.849605,
+       "breach": 3.984064
+      },
+      "60/40": {
+       "cagr": 4.469089,
+       "vol": 8.41101,
+       "sharpe": 0.413234,
+       "maxdd": -32.746871,
+       "ce": 1.347976,
+       "breach": 3.585657
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 5.148749,
+       "vol": 5.565045,
+       "sharpe": 0.709546,
+       "maxdd": -8.540534,
+       "ce": 3.020659,
+       "breach": 0.0
+      }
+     }
+    },
+    "Growth": {
+     "saa": {
+      "EQ": 0.8,
+      "BD": -0.0,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.05
+     },
+     "clock": {
+      "EQ": 0.771182,
+      "BD": 0.032194,
+      "COMM": 0.063418,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.033206
+     },
+     "ai": {
+      "EQ": 0.739173,
+      "BD": 0.0,
+      "COMM": 0.072766,
+      "GOLD": 0.1,
+      "ALT": 0.028833,
+      "CASH": 0.059228
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 5.964303,
+       "vol": 11.421636,
+       "sharpe": 0.455093,
+       "maxdd": -45.268204,
+       "ce": 2.588623,
+       "breach": 3.585657
+      },
+      "Clock rules": {
+       "cagr": 6.292605,
+       "vol": 11.234552,
+       "sharpe": 0.488245,
+       "maxdd": -41.951095,
+       "ce": 2.963357,
+       "breach": 3.585657
+      },
+      "AI ranking, always on": {
+       "cagr": 6.26577,
+       "vol": 10.886896,
+       "sharpe": 0.497733,
+       "maxdd": -42.594921,
+       "ce": 3.052285,
+       "breach": 3.585657
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 5.944775,
+       "vol": 11.470484,
+       "sharpe": 0.452061,
+       "maxdd": -45.268204,
+       "ce": 2.553372,
+       "breach": 3.585657
+      },
+      "60/40": {
+       "cagr": 4.469089,
+       "vol": 8.41101,
+       "sharpe": 0.413234,
+       "maxdd": -32.746871,
+       "ce": 2.065186,
+       "breach": 0.398406
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 5.148749,
+       "vol": 5.565045,
+       "sharpe": 0.709546,
+       "maxdd": -8.540534,
+       "ce": 3.33068,
+       "breach": 0.0
+      }
+     }
+    },
+    "Aggressive": {
+     "saa": {
+      "EQ": 0.85,
+      "BD": 0.0,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.0
+     },
+     "clock": {
+      "EQ": 0.811576,
+      "BD": 0.029274,
+      "COMM": 0.059151,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.0
+     },
+     "ai": {
+      "EQ": 0.768897,
+      "BD": 0.0,
+      "COMM": 0.072766,
+      "GOLD": 0.1,
+      "ALT": 0.028833,
+      "CASH": 0.029503
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 6.310727,
+       "vol": 12.315092,
+       "sharpe": 0.457385,
+       "maxdd": -47.989235,
+       "ce": 4.130352,
+       "breach": 1.593625
+      },
+      "Clock rules": {
+       "cagr": 6.574851,
+       "vol": 11.855585,
+       "sharpe": 0.491271,
+       "maxdd": -43.2286,
+       "ce": 4.434557,
+       "breach": 0.796813
+      },
+      "AI ranking, always on": {
+       "cagr": 6.545867,
+       "vol": 11.337515,
+       "sharpe": 0.505655,
+       "maxdd": -43.211718,
+       "ce": 4.465511,
+       "breach": 0.796813
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 6.232408,
+       "vol": 12.327873,
+       "sharpe": 0.451054,
+       "maxdd": -47.989235,
+       "ce": 4.05463,
+       "breach": 1.593625
+      },
+      "60/40": {
+       "cagr": 4.469089,
+       "vol": 8.41101,
+       "sharpe": 0.413234,
+       "maxdd": -32.746871,
+       "ce": 2.782396,
+       "breach": 0.0
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 5.148749,
+       "vol": 5.565045,
+       "sharpe": 0.709546,
+       "maxdd": -8.540534,
+       "ce": 3.640702,
+       "breach": 0.0
+      }
+     }
+    }
+   },
+   "ai_scores_today": {
+    "EQ": -0.405513,
+    "BD": -0.626473,
+    "COMM": 0.455321,
+    "GOLD": 1.0,
+    "ALT": -0.423334
+   },
+   "clock_scores_today": {
+    "EQ": -0.192121,
+    "BD": 0.214629,
+    "COMM": 0.26836,
+    "GOLD": 0.0,
+    "ALT": 0.0
+   }
+  },
+  "IN": {
+   "name": "India",
+   "gate_open": true,
+   "claims": [
+    {
+     "id": "C1",
+     "phase": "Recovery",
+     "verdict": "not supported",
+     "estimate": -0.297853,
+     "lo": -1.383515,
+     "hi": 1.067867,
+     "n": 39,
+     "switched_off_today": false
+    },
+    {
+     "id": "C2",
+     "phase": "Expansion",
+     "verdict": "holds",
+     "estimate": 1.070004,
+     "lo": 0.010457,
+     "hi": 2.1259,
+     "n": 52,
+     "switched_off_today": false
+    },
+    {
+     "id": "C3",
+     "phase": "Peak",
+     "verdict": "not supported",
+     "estimate": -0.058183,
+     "lo": -0.499879,
+     "hi": 0.522099,
+     "n": 66,
+     "switched_off_today": false
+    },
+    {
+     "id": "C4",
+     "phase": "Recession",
+     "verdict": "partly",
+     "estimate": 0.044402,
+     "lo": -0.199155,
+     "hi": 0.22108,
+     "n": 76,
+     "switched_off_today": false
+    }
+   ],
+   "profiles": {
+    "Conservative": {
+     "saa": {
+      "EQ": 0.31,
+      "BD": 0.22,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.32
+     },
+     "clock": {
+      "EQ": 0.31,
+      "BD": 0.2325,
+      "COMM": 0.0625,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.295
+     },
+     "ai": {
+      "EQ": 0.357897,
+      "BD": 0.191077,
+      "COMM": 0.056394,
+      "GOLD": 0.098581,
+      "ALT": 0.0,
+      "CASH": 0.296052
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 8.745597,
+       "vol": 5.722956,
+       "sharpe": 0.400161,
+       "maxdd": -13.530422,
+       "ce": 0.649168,
+       "breach": 0.796813
+      },
+      "Clock rules": {
+       "cagr": 8.388683,
+       "vol": 5.431546,
+       "sharpe": 0.357806,
+       "maxdd": -12.300288,
+       "ce": 0.464576,
+       "breach": 0.398406
+      },
+      "AI ranking, always on": {
+       "cagr": 9.043815,
+       "vol": 6.505863,
+       "sharpe": 0.402055,
+       "maxdd": -13.530422,
+       "ce": 0.495974,
+       "breach": 0.796813
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 8.648732,
+       "vol": 5.908349,
+       "sharpe": 0.374434,
+       "maxdd": -13.530422,
+       "ce": 0.462994,
+       "breach": 0.796813
+      },
+      "60/40": {
+       "cagr": 10.162369,
+       "vol": 12.721944,
+       "sharpe": 0.333346,
+       "maxdd": -36.335834,
+       "ce": -3.854175,
+       "breach": 6.374502
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 10.172618,
+       "vol": 6.65154,
+       "sharpe": 0.549549,
+       "maxdd": -12.203996,
+       "ce": 1.440611,
+       "breach": 0.398406
+      }
+     }
+    },
+    "Balanced": {
+     "saa": {
+      "EQ": 0.46,
+      "BD": 0.17,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.22
+     },
+     "clock": {
+      "EQ": 0.46,
+      "BD": 0.18875,
+      "COMM": 0.0625,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.18875
+     },
+     "ai": {
+      "EQ": 0.531845,
+      "BD": 0.126615,
+      "COMM": 0.056394,
+      "GOLD": 0.098581,
+      "ALT": 0.0,
+      "CASH": 0.186565
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 9.464231,
+       "vol": 8.387435,
+       "sharpe": 0.374645,
+       "maxdd": -24.811892,
+       "ce": 1.029487,
+       "breach": 1.195219
+      },
+      "Clock rules": {
+       "cagr": 8.977398,
+       "vol": 7.786684,
+       "sharpe": 0.339754,
+       "maxdd": -22.990825,
+       "ce": 0.824269,
+       "breach": 0.398406
+      },
+      "AI ranking, always on": {
+       "cagr": 9.827467,
+       "vol": 9.431556,
+       "sharpe": 0.378574,
+       "maxdd": -24.811892,
+       "ce": 0.899451,
+       "breach": 1.195219
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 9.360731,
+       "vol": 8.622192,
+       "sharpe": 0.355837,
+       "maxdd": -24.811892,
+       "ce": 0.835103,
+       "breach": 1.195219
+      },
+      "60/40": {
+       "cagr": 10.162369,
+       "vol": 12.721944,
+       "sharpe": 0.333346,
+       "maxdd": -36.335834,
+       "ce": -0.615814,
+       "breach": 3.585657
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 10.172618,
+       "vol": 6.65154,
+       "sharpe": 0.549549,
+       "maxdd": -12.203996,
+       "ce": 2.331376,
+       "breach": 0.0
+      }
+     }
+    },
+    "Growth": {
+     "saa": {
+      "EQ": 0.6,
+      "BD": 0.1,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.15
+     },
+     "clock": {
+      "EQ": 0.6,
+      "BD": 0.11875,
+      "COMM": 0.0625,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.11875
+     },
+     "ai": {
+      "EQ": 0.671845,
+      "BD": 0.056615,
+      "COMM": 0.056394,
+      "GOLD": 0.098581,
+      "ALT": 0.0,
+      "CASH": 0.116565
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 10.287328,
+       "vol": 11.162229,
+       "sharpe": 0.373487,
+       "maxdd": -33.793565,
+       "ce": 1.675789,
+       "breach": 0.796813
+      },
+      "Clock rules": {
+       "cagr": 9.819727,
+       "vol": 10.521053,
+       "sharpe": 0.349013,
+       "maxdd": -32.124697,
+       "ce": 1.456917,
+       "breach": 0.398406
+      },
+      "AI ranking, always on": {
+       "cagr": 10.626981,
+       "vol": 12.164697,
+       "sharpe": 0.377858,
+       "maxdd": -33.793565,
+       "ce": 1.63549,
+       "breach": 0.796813
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 10.177312,
+       "vol": 11.384854,
+       "sharpe": 0.359647,
+       "maxdd": -33.793565,
+       "ce": 1.500688,
+       "breach": 0.796813
+      },
+      "60/40": {
+       "cagr": 10.162369,
+       "vol": 12.721944,
+       "sharpe": 0.333346,
+       "maxdd": -36.335834,
+       "ce": 1.003367,
+       "breach": 1.992032
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 10.172618,
+       "vol": 6.65154,
+       "sharpe": 0.549549,
+       "maxdd": -12.203996,
+       "ce": 2.776759,
+       "breach": 0.0
+      }
+     }
+    },
+    "Aggressive": {
+     "saa": {
+      "EQ": 0.74,
+      "BD": 0.055,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.055
+     },
+     "clock": {
+      "EQ": 0.74,
+      "BD": 0.055,
+      "COMM": 0.05,
+      "GOLD": 0.05,
+      "ALT": 0.05,
+      "CASH": 0.055
+     },
+     "ai": {
+      "EQ": 0.835793,
+      "BD": 0.0,
+      "COMM": 0.056394,
+      "GOLD": 0.098581,
+      "ALT": 0.0,
+      "CASH": 0.009232
+     },
+     "ai_applied": true,
+     "history": {
+      "Buy-and-hold": {
+       "cagr": 10.950815,
+       "vol": 14.046845,
+       "sharpe": 0.365887,
+       "maxdd": -42.405868,
+       "ce": 3.167768,
+       "breach": 0.398406
+      },
+      "Clock rules": {
+       "cagr": 10.331767,
+       "vol": 13.006361,
+       "sharpe": 0.341048,
+       "maxdd": -40.130419,
+       "ce": 2.745329,
+       "breach": 0.0
+      },
+      "AI ranking, always on": {
+       "cagr": 11.157628,
+       "vol": 14.888026,
+       "sharpe": 0.365956,
+       "maxdd": -42.405868,
+       "ce": 3.232661,
+       "breach": 0.398406
+      },
+      "AI ranking, with safety gate": {
+       "cagr": 10.858032,
+       "vol": 14.251648,
+       "sharpe": 0.356818,
+       "maxdd": -42.405868,
+       "ce": 3.055233,
+       "breach": 0.398406
+      },
+      "60/40": {
+       "cagr": 10.162369,
+       "vol": 12.721944,
+       "sharpe": 0.333346,
+       "maxdd": -36.335834,
+       "ce": 2.622547,
+       "breach": 0.0
+      },
+      "Permanent Portfolio (Browne)": {
+       "cagr": 10.172618,
+       "vol": 6.65154,
+       "sharpe": 0.549549,
+       "maxdd": -12.203996,
+       "ce": 3.222142,
+       "breach": 0.0
+      }
+     }
+    }
+   },
+   "ai_scores_today": {
+    "EQ": 0.478966,
+    "BD": -0.578466,
+    "COMM": 0.127874,
+    "GOLD": 0.971625,
+    "ALT": -1.0
+   },
+   "clock_scores_today": {
+    "EQ": 0.0,
+    "BD": 0.25,
+    "COMM": 0.25,
+    "GOLD": 0.0,
+    "ALT": 0.0
+   }
+  }
+ },
+ "saa_review": "2025-12-30"
+}

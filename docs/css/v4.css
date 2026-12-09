@@ -1,0 +1,58 @@
+/* Dashboard v4 additions (on top of site.css, the v3 design system). */
+.chip{display:inline-block;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--ink2);text-decoration:none}
+.chip.on{background:var(--tint);border-color:var(--accent);color:var(--ink);font-weight:600}
+.filters{display:grid;gap:6px;margin-top:20px}
+.filters p{font-size:13px;color:var(--ink3);margin-top:8px}
+.filters .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tiles{margin-top:24px}
+.tile .v{font-size:17px;line-height:1.4;font-weight:600;margin-top:8px}
+.tile .note{margin-top:10px}
+.finding ul.plain{margin:12px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.finding ul.plain li{margin-bottom:8px}
+ul.plain{padding-left:18px}
+ul.plain li{margin-bottom:8px}
+.finding .b{font-size:15px;color:var(--ink2);margin-top:12px}
+.g2 .card,.g3 .card{height:auto}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.study .k{font-size:12px;color:var(--ink3);margin:0 0 6px}
+.study .tname{font-weight:600;margin-top:12px;font-size:15px}
+.verdicts{margin:6px 0 0;padding-left:18px;font-size:14px}
+.verdicts li{margin-bottom:4px}
+.test{border-top:1px solid var(--line2);margin-top:12px;padding-top:6px}
+.v-holds{color:#2E7D4F;font-weight:600}
+.v-partly{color:#7A5A00;font-weight:600}
+.v-no{color:#9A3B1E;font-weight:600}
+.v-fail{color:#7A1F12;font-weight:700}
+.v-few{color:#6B7280;font-weight:600}
+.timeline{padding:20px 24px}
+.tl-row{display:grid;grid-template-columns:minmax(120px,200px) 1fr;align-items:center;gap:12px;margin:6px 0;font-size:13px}
+.tl-name{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-track{position:relative;height:14px;background:var(--line2);border-radius:99px}
+.bar-s{position:absolute;top:3px;height:8px;background:var(--accent);opacity:.35;border-radius:99px}
+.dot-y{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:99px;background:var(--accent)}
+.tl-axis{position:relative;height:22px;margin-left:212px;font-size:12px;color:var(--ink3)}
+.tl-axis span{position:absolute;transform:translateX(-50%)}
+table.heat{font-size:13px;min-width:820px}
+table.heat th,table.heat td{padding:8px 10px;text-align:center}
+table.heat th.l,table.heat td.l{text-align:left}
+td.h-pos{background:#CFE8D9;color:#1E5B38;font-weight:600}
+td.h-neg{background:#F3CFC4;color:#7A2A14;font-weight:600}
+td.h-grey{background:#EEF0F3;color:#5B6270}
+td.na{color:var(--ink3)}
+.bars{margin-top:14px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 60px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.bar-row .bar{height:10px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;background:var(--accent)}
+.bar-row .bv{text-align:right;color:var(--ink2)}
+table.ind{font-size:14px}
+table.ind th,table.ind td{text-align:left}
+table.ind td:nth-child(2),table.ind th:nth-child(2){text-align:right;white-space:nowrap}
+.plot{height:340px;width:100%}
+.timeline-svg{width:100%;height:auto}
+.q .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q .chips button{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--card)}
+.q .chips button.on{border-color:var(--accent);background:var(--tint);font-weight:600}
+.q .tname{font-weight:600;font-size:15px}
+.sec label{font-size:14px}
+.sec select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--edge)}

@@ -1,0 +1,97 @@
+region,profile,strategy,Sharpe (monthly),trial count N,Deflated Sharpe probability,|DSR| < 0.95 flag
+US,Conservative,Clock rules,0.19572114369020907,553,0.8923886794508571,True
+US,Conservative,"AI ranking, always on",0.19196459409760527,553,0.8786065551752871,True
+US,Conservative,"AI ranking, with safety gate",0.194051335013814,553,0.8863851121761477,True
+US,Conservative,Perfect foresight (upper bound),0.1978713867322147,553,0.8969840994931795,True
+US,Conservative,Half foresight (upper bound),0.1959567323330038,553,0.8923765455968806,True
+US,Conservative,All Weather (Bridgewater-style),0.1336229892135858,553,0.6281721564739888,True
+US,Conservative,"All Weather (Bridgewater-style), unlevered",0.14780242612103814,553,0.7053908558574444,True
+US,Conservative,Buy-and-hold (frozen v2 S0),0.19026936809660253,553,0.8747024768648405,True
+US,Balanced,Clock rules,0.19234988755176724,553,0.8843516292021564,True
+US,Balanced,"AI ranking, always on",0.18772567141401444,553,0.8688784045563713,True
+US,Balanced,"AI ranking, with safety gate",0.19042774253097478,553,0.8780990872164094,True
+US,Balanced,Perfect foresight (upper bound),0.19575878313431355,553,0.8918735369460502,True
+US,Balanced,Half foresight (upper bound),0.1933042831984453,553,0.8859790431265694,True
+US,Balanced,All Weather (Bridgewater-style),0.13960244458892235,553,0.6627088364008478,True
+US,Balanced,"All Weather (Bridgewater-style), unlevered",0.157535450250011,553,0.754002931916256,True
+US,Balanced,Buy-and-hold (frozen v2 S0),0.18665192159277919,553,0.8658289791493072,True
+US,Growth,Clock rules,0.183844151748207,553,0.8590804996396495,True
+US,Growth,"AI ranking, always on",0.17971195115377778,553,0.8436094021298537,True
+US,Growth,"AI ranking, with safety gate",0.17962856904333174,553,0.8445770388070677,True
+US,Growth,Perfect foresight (upper bound),0.18640365331130151,553,0.8658398733163355,True
+US,Growth,Half foresight (upper bound),0.1844698969035328,553,0.860312460719783,True
+US,Growth,All Weather (Bridgewater-style),0.14845905466792078,553,0.7097656684038294,True
+US,Growth,"All Weather (Bridgewater-style), unlevered",0.157535450250011,553,0.754002931916256,True
+US,Growth,Buy-and-hold (frozen v2 S0),0.17936091639388255,553,0.8430150309352251,True
+US,Aggressive,Clock rules,0.18391646144767784,553,0.8595802734969946,True
+US,Aggressive,"AI ranking, always on",0.1781791830921027,553,0.839026744075458,True
+US,Aggressive,"AI ranking, with safety gate",0.1780530333142314,553,0.8393100751074036,True
+US,Aggressive,Perfect foresight (upper bound),0.18741393934980913,553,0.8692442487958789,True
+US,Aggressive,Half foresight (upper bound),0.1849405876795837,553,0.8620879067345946,True
+US,Aggressive,All Weather (Bridgewater-style),0.15034171656379844,553,0.7197837952303519,True
+US,Aggressive,"All Weather (Bridgewater-style), unlevered",0.157535450250011,553,0.754002931916256,True
+US,Aggressive,Buy-and-hold (frozen v2 S0),0.17981805046395397,553,0.8451141296303568,True
+EU,Conservative,Clock rules,0.1585865863575066,553,0.762589775791097,True
+EU,Conservative,"AI ranking, always on",0.15755539188871504,553,0.7604174462675843,True
+EU,Conservative,"AI ranking, with safety gate",0.14423311614151366,553,0.6906189112813232,True
+EU,Conservative,Perfect foresight (upper bound),0.1487525051264083,553,0.713064884806486,True
+EU,Conservative,Half foresight (upper bound),0.15331309681153074,553,0.7366074517589605,True
+EU,Conservative,All Weather (Bridgewater-style),0.11168275002968035,553,0.5026610859416389,True
+EU,Conservative,"All Weather (Bridgewater-style), unlevered",0.12482266343146388,553,0.5828378242109553,True
+EU,Conservative,Buy-and-hold (frozen v2 S0),0.14500801313730172,553,0.6946124155485384,True
+EU,Balanced,Clock rules,0.14977094238144545,553,0.7202643448394325,True
+EU,Balanced,"AI ranking, always on",0.15365000700334078,553,0.7415778024846889,True
+EU,Balanced,"AI ranking, with safety gate",0.1369985503033027,553,0.651446255203948,True
+EU,Balanced,Perfect foresight (upper bound),0.14393037608810894,553,0.6890770754461613,True
+EU,Balanced,Half foresight (upper bound),0.1467502851873098,553,0.7043342764404851,True
+EU,Balanced,All Weather (Bridgewater-style),0.1127661361350054,553,0.5093427804616606,True
+EU,Balanced,"All Weather (Bridgewater-style), unlevered",0.12482266343146388,553,0.5828378242109553,True
+EU,Balanced,Buy-and-hold (frozen v2 S0),0.13732792963498097,553,0.65321649782738,True
+EU,Growth,Clock rules,0.14094414043026346,553,0.6736156007378701,True
+EU,Growth,"AI ranking, always on",0.14368315125818287,553,0.6893809925382575,True
+EU,Growth,"AI ranking, with safety gate",0.13049886714961983,553,0.6145211079843923,True
+EU,Growth,Perfect foresight (upper bound),0.1367189589604549,553,0.6499801910669096,True
+EU,Growth,Half foresight (upper bound),0.13869388988456677,553,0.6611229723294086,True
+EU,Growth,All Weather (Bridgewater-style),0.1127661361350054,553,0.5093427804616606,True
+EU,Growth,"All Weather (Bridgewater-style), unlevered",0.12482266343146388,553,0.5828378242109553,True
+EU,Growth,Buy-and-hold (frozen v2 S0),0.13137416409446248,553,0.6195073630697513,True
+EU,Aggressive,Clock rules,0.14181783208177035,553,0.6790120702357371,True
+EU,Aggressive,"AI ranking, always on",0.14596995457954176,553,0.7021035697275705,True
+EU,Aggressive,"AI ranking, with safety gate",0.13020814145920934,553,0.6130925030816211,True
+EU,Aggressive,Perfect foresight (upper bound),0.1409035150884597,553,0.6740507711842181,True
+EU,Aggressive,Half foresight (upper bound),0.1411102566768688,553,0.6751813580450569,True
+EU,Aggressive,All Weather (Bridgewater-style),0.1127661361350054,553,0.5093427804616606,True
+EU,Aggressive,"All Weather (Bridgewater-style), unlevered",0.12482266343146388,553,0.5828378242109553,True
+EU,Aggressive,Buy-and-hold (frozen v2 S0),0.13203564020223144,553,0.6235572416025901,True
+IN,Conservative,Clock rules,0.10323884983616684,553,0.45027758158189274,True
+IN,Conservative,"AI ranking, always on",0.11606324843138457,553,0.5297497847740008,True
+IN,Conservative,"AI ranking, with safety gate",0.10808971663872104,553,0.4804329155004292,True
+IN,Conservative,Perfect foresight (upper bound),0.1024202706860305,553,0.4456682110988788,True
+IN,Conservative,Half foresight (upper bound),0.10330984774361722,553,0.45077543329375347,True
+IN,Conservative,All Weather (Bridgewater-style),0.09388302204637244,553,0.3904159223196072,True
+IN,Conservative,"All Weather (Bridgewater-style), unlevered",0.1225717236418265,553,0.5733165585315059,True
+IN,Conservative,Buy-and-hold (frozen v2 S0),0.1155164536901478,553,0.5264745955677553,True
+IN,Balanced,Clock rules,0.09808129577693459,553,0.4193299314881407,True
+IN,Balanced,"AI ranking, always on",0.1092848545263909,553,0.48788116233238976,True
+IN,Balanced,"AI ranking, with safety gate",0.10272127827849593,553,0.4477042225399364,True
+IN,Balanced,Perfect foresight (upper bound),0.10766810360455509,553,0.4780551989002235,True
+IN,Balanced,Half foresight (upper bound),0.1033403414859932,553,0.451351002644325,True
+IN,Balanced,All Weather (Bridgewater-style),0.11139320491930653,553,0.5009232345740445,True
+IN,Balanced,"All Weather (Bridgewater-style), unlevered",0.12913895119757204,553,0.6188505266687643,True
+IN,Balanced,Buy-and-hold (frozen v2 S0),0.10815062435039596,553,0.48093411134837805,True
+IN,Growth,Clock rules,0.10074970190242477,553,0.43558959316316803,True
+IN,Growth,"AI ranking, always on",0.10907821259209373,553,0.48658320928733423,True
+IN,Growth,"AI ranking, with safety gate",0.10382104297953804,553,0.4543433931643375,True
+IN,Growth,Perfect foresight (upper bound),0.1083306710523792,553,0.48207965767915484,True
+IN,Growth,Half foresight (upper bound),0.10478693977615534,553,0.46025067450088103,True
+IN,Growth,All Weather (Bridgewater-style),0.11786329793587012,553,0.5436856364078986,True
+IN,Growth,"All Weather (Bridgewater-style), unlevered",0.13101226898969093,553,0.6335652181988185,True
+IN,Growth,Buy-and-hold (frozen v2 S0),0.10781629852636206,553,0.47885435000323345,True
+IN,Aggressive,Clock rules,0.09845198015461772,553,0.4216625890476598,True
+IN,Aggressive,"AI ranking, always on",0.10564241793657288,553,0.4653002275401782,True
+IN,Aggressive,"AI ranking, with safety gate",0.10300452404876202,553,0.44929728746219494,True
+IN,Aggressive,Perfect foresight (upper bound),0.1102258803470925,553,0.4936983793639237,True
+IN,Aggressive,Half foresight (upper bound),0.10427117377873084,553,0.4570701090780989,True
+IN,Aggressive,All Weather (Bridgewater-style),0.12100966256305071,553,0.565825776668079,True
+IN,Aggressive,"All Weather (Bridgewater-style), unlevered",0.13204215364051267,553,0.64043551972514,True
+IN,Aggressive,Buy-and-hold (frozen v2 S0),0.10562262094646316,553,0.46534447702625065,True

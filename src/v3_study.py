@@ -34,8 +34,12 @@ MODELS_B = ["rf", "mlp"]                       # Tier B
 PROFILE_NAMES = list(ST.PROFILES)
 
 
+SUFFIX = {"tag": "", "prefix": ""}          # corrected run (stale India months, D85) writes t80_* and never touches the frozen names
+
+
 def _save(df, name, note=NOTE, floatfmt=".3f"):
     TAB.mkdir(parents=True, exist_ok=True)
+    name = SUFFIX["prefix"] + name
     df.to_csv(TAB / f"{name}.csv")
     (TAB / f"{name}.md").write_text(note.strip() + "\n\n" + df.to_markdown(floatfmt=floatfmt) + "\n")
     print(f"  wrote {name} {df.shape}")
@@ -115,7 +119,7 @@ def gate_table(S, FE, models, kinds, od):
 
 
 # ============================================================================ 3. strategies and backtests
-def build_strategy_set(S, FE, models, kinds, od, profile_list=PROFILE_NAMES):
+def build_strategy_set(S, FE, models, kinds, od, profile_list=PROFILE_NAMES, stale_rule=False):
     dd = S["dd"]
     od_dates = dd[od]
     out = {}
@@ -140,6 +144,15 @@ def build_strategy_set(S, FE, models, kinds, od, profile_list=PROFILE_NAMES):
         def off(d):
             return {q for q, v in cv.at(d).items() if v == "fails"}
 
+        def stale(d):
+            return bool(quad.loc[d, "growth_stale"]) or bool(quad.loc[d, "inflation_stale"])
+
+        def clock(d):
+            # D73d (corrected run, D85 only): in stale India months no Clock tilt (D20). The frozen run had no such rule.
+            if stale_rule and stale(d):
+                return {a: 0.0 for a in ST.ASSETS5}
+            return ST.clock_score(pr(d), off(d))
+
         def ai_dict(d):
             i = dd_idx[d]
             row = ens[i]
@@ -160,7 +173,7 @@ def build_strategy_set(S, FE, models, kinds, od, profile_list=PROFILE_NAMES):
             pidx = PROFILE_NAMES.index(profile)
             s = {}
             s["Buy-and-hold"] = ST.weights_frame(S, r, profile, od_dates, lambda d: None)
-            s["Clock rules"] = ST.weights_frame(S, r, profile, od_dates, lambda d: ST.clock_score(pr(d), off(d)))
+            s["Clock rules"] = ST.weights_frame(S, r, profile, od_dates, clock)
             s["AI ranking, always on"] = ST.weights_frame(S, r, profile, od_dates, ai_dict)
             g = gates[r]
             s["AI ranking, with safety gate"] = ST.weights_frame(S, r, profile, od_dates,
@@ -173,7 +186,7 @@ def build_strategy_set(S, FE, models, kinds, od, profile_list=PROFILE_NAMES):
                 use_perfect = rng.random(len(od_dates)) < 0.5
                 mp = dict(zip(od_dates, use_perfect))
                 W_h = ST.weights_frame(S, r, profile, od_dates,
-                                       lambda d: perfect(d) if mp[d] else ST.clock_score(pr(d), off(d)))
+                                       lambda d: perfect(d) if mp[d] else clock(d))
                 half_bt.append(ST.run_bt(S, r, W_h))
             ret = pd.concat([b["ret"] for b in half_bt], axis=1).mean(axis=1)
             cash = half_bt[0]["cash"]
@@ -244,9 +257,10 @@ def bootstrap_table(results, S):
 QUICK = "--quick" in sys.argv
 
 
-def run(quick=False):
+def run(quick=False, stale_rule=False):
     global QUICK
     QUICK = quick
+    SUFFIX["prefix"] = "t80_" if stale_rule else ""
     t0 = time.time()
     S = pickle.loads((C.OUT / "v2" / "cache" / "signals.pkl").read_bytes())
     FE = pickle.loads((CACHE / "features.pkl").read_bytes())
@@ -273,11 +287,15 @@ def run(quick=False):
     _save(T63, "t63_tuning_log", note=NOTE + " Inner walk-forward CV choice at every December refit (D72d); 'model not yet trained' when the core assets lack 36 rows.", floatfmt=".4f")
     gt = gate_table(S, FE, models, kinds, od)
     decision_power(S, FE, models, kinds, od)
-    strat, gates = build_strategy_set(S, FE, models, kinds, od)
+    strat, gates = build_strategy_set(S, FE, models, kinds, od, stale_rule=stale_rule)
     print(f"  strategies built [{time.time() - t0:.0f}s]")
     results = {}
     for (r, p), bundle in strat.items():
         results[(r, p)] = bt_all(S, r, p, bundle, v2bt)
+    tag = "stale" if stale_rule else "frozen"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    keep = {(r, p): {k: v[["ret", "cash", "turnover", "gross"]] for k, v in res.items()} for (r, p), res in results.items()}
+    (CACHE / f"bt_{tag}.pkl").write_bytes(pickle.dumps(keep))
     T70 = headline(S, results)
     T71 = bootstrap_table(results, S)
     print(f"  headline and bootstrap written [{time.time() - t0:.0f}s]")
@@ -287,7 +305,7 @@ def run(quick=False):
              "Half foresight (upper bound)", "All Weather (Bridgewater-style)", "All Weather (Bridgewater-style), unlevered"]
     T73 = deflated_sharpe_table(results, names)
     print(f"  Deflated Sharpe written [{time.time() - t0:.0f}s]")
-    T72 = placebo(S, FE, models, od, n_runs=10 if quick else 100)
+    T72 = placebo(S, FE, models, od, n_runs=10 if quick else 100) if not stale_rule else None
     print(f"[v3 engine] done in {time.time() - t0:.0f}s")
     return {"S": S, "FE": FE, "models": models, "strat": strat, "results": results, "gates": gates, "t63": T63, "t70": T70,
             "t71": T71, "t72": T72, "t73": T73}
@@ -425,4 +443,4 @@ def decision_log(S, FE, models, kinds, od, gates):
 
 
 if __name__ == "__main__":
-    run(quick="--quick" in sys.argv)
+    run(quick="--quick" in sys.argv, stale_rule="--stale-rule" in sys.argv)

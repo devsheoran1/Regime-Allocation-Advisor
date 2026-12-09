@@ -1,0 +1,325 @@
+{
+ "frameworks": [
+  {
+   "id": "clock",
+   "name": "Investment Clock",
+   "subtitle": "Greetham & Hartnell 2004 (Merrill Lynch)",
+   "question": "Does each phase of the growth and inflation cycle favour one asset class?",
+   "tests": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "cards": [
+    "greetham2004"
+   ],
+   "counts": {
+    "US": {
+     "partly": 3,
+     "holds": 1
+    },
+    "EU": {
+     "partly": 3,
+     "holds": 1
+    },
+    "IN": {
+     "not supported": 2,
+     "holds": 1,
+     "partly": 1
+    }
+   }
+  },
+  {
+   "id": "allweather",
+   "name": "All Weather",
+   "subtitle": "Bridgewater 2012, Bridgewater-style construction",
+   "question": "Do assets respond to growth and inflation in the way the framework expects?",
+   "tests": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "cards": [
+    "bridgewater2012"
+   ],
+   "counts": {
+    "US": {
+     "not supported": 2,
+     "partly": 2,
+     "fails": 2,
+     "holds": 1
+    },
+    "EU": {
+     "not supported": 3,
+     "partly": 2,
+     "fails": 1,
+     "holds": 1
+    },
+    "IN": {
+     "partly": 5,
+     "not supported": 2
+    }
+   }
+  },
+  {
+   "id": "ogcycle",
+   "name": "Output-gap cycle rules",
+   "subtitle": "Fidelity-style business cycle, the earlier human-rules strategy",
+   "question": "Do the four phases of the output-gap cycle favour the asset classes the rules say?",
+   "tests": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9",
+    "O10",
+    "O11",
+    "O12"
+   ],
+   "cards": [
+    "fidelity"
+   ],
+   "counts": {
+    "US": {
+     "not supported": 5,
+     "partly": 4,
+     "insufficient": 3
+    },
+    "EU": {
+     "partly": 6,
+     "holds": 3,
+     "not supported": 3
+    },
+    "IN": {
+     "partly": 6,
+     "insufficient": 3,
+     "not supported": 2,
+     "holds": 1
+    }
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "clock_peak",
+   "title": "When the economy is weak and prices are rising, cash beats the risky assets",
+   "rows": [
+    {
+     "id": "C3",
+     "region": "US",
+     "claim": "Peak: cash does better than the risky assets",
+     "estimate": 1.023684,
+     "lo": 0.472235,
+     "hi": 1.988183,
+     "verdict": "holds",
+     "n": 60,
+     "robust": true,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "C3",
+     "region": "EU",
+     "claim": "Peak: cash does better than the risky assets",
+     "estimate": 1.238057,
+     "lo": 0.513218,
+     "hi": 2.475151,
+     "verdict": "holds",
+     "n": 43,
+     "robust": true,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "C3",
+     "region": "IN",
+     "claim": "Peak: cash does better than the risky assets",
+     "estimate": -0.058183,
+     "lo": -0.499879,
+     "hi": 0.522099,
+     "verdict": "not supported",
+     "n": 66,
+     "robust": false,
+     "table": "t61_framework_verdicts"
+    }
+   ],
+   "kind": "claim"
+  },
+  {
+   "id": "inflation_down",
+   "title": "Equities do better when inflation is falling than when it is rising",
+   "rows": [
+    {
+     "id": "B6",
+     "region": "US",
+     "claim": "Home equity: stronger when inflation is falling than when it is rising",
+     "estimate": -0.853539,
+     "lo": -1.501999,
+     "hi": -0.309897,
+     "verdict": "holds",
+     "n": 120,
+     "robust": true,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "B6",
+     "region": "EU",
+     "claim": "Home equity: stronger when inflation is falling than when it is rising",
+     "estimate": -1.61201,
+     "lo": -2.805883,
+     "hi": -0.724249,
+     "verdict": "holds",
+     "n": 118,
+     "robust": true,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "B6",
+     "region": "IN",
+     "claim": "Home equity: stronger when inflation is falling than when it is rising",
+     "estimate": 0.804402,
+     "lo": -0.560154,
+     "hi": 1.975819,
+     "verdict": "not supported",
+     "n": 115,
+     "robust": false,
+     "table": "t61_framework_verdicts"
+    }
+   ],
+   "kind": "claim"
+  },
+  {
+   "id": "recession_bonds",
+   "title": "Bonds lead in a recession, as the Investment Clock says, but the evidence is weak",
+   "rows": [
+    {
+     "id": "C4",
+     "region": "US",
+     "claim": "Recession: home bonds above its average",
+     "estimate": 0.079695,
+     "lo": -0.069286,
+     "hi": 0.271104,
+     "verdict": "partly",
+     "n": 80,
+     "robust": false,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "C4",
+     "region": "EU",
+     "claim": "Recession: home bonds above its average",
+     "estimate": 0.000244,
+     "lo": -0.14943,
+     "hi": 0.128006,
+     "verdict": "partly",
+     "n": 79,
+     "robust": false,
+     "table": "t61_framework_verdicts"
+    },
+    {
+     "id": "C4",
+     "region": "IN",
+     "claim": "Recession: home bonds above its average",
+     "estimate": 0.044402,
+     "lo": -0.199155,
+     "hi": 0.22108,
+     "verdict": "partly",
+     "n": 76,
+     "robust": false,
+     "table": "t61_framework_verdicts"
+    }
+   ],
+   "kind": "claim"
+  },
+  {
+   "id": "ai_ranking",
+   "title": "The AI ranking of assets predicts next-quarter returns only weakly",
+   "ic": [
+    {
+     "region": "US",
+     "ic": 0.078715,
+     "t": 1.741545,
+     "months": 249
+    },
+    {
+     "region": "EU",
+     "ic": -0.008434,
+     "t": -0.188499,
+     "months": 249
+    },
+    {
+     "region": "IN",
+     "ic": 0.060563,
+     "t": 1.268954,
+     "months": 213
+    }
+   ],
+   "kind": "ic"
+  },
+  {
+   "id": "strategies",
+   "title": "AI strategies do not beat buy-and-hold with statistical confidence",
+   "diffs": [
+    {
+     "region": "US",
+     "diff": 0.01308,
+     "lo": -0.019815,
+     "hi": 0.048827
+    },
+    {
+     "region": "EU",
+     "diff": -0.001141,
+     "lo": -0.021581,
+     "hi": 0.016117
+    },
+    {
+     "region": "IN",
+     "diff": -0.018808,
+     "lo": -0.050341,
+     "hi": 0.001483
+    }
+   ],
+   "kind": "diff"
+  },
+  {
+   "id": "placebo",
+   "title": "Against shuffled data, the AI ranking is only a little better than chance",
+   "placebo": [
+    {
+     "region": "US",
+     "real": 0.0815,
+     "pct": 95.0,
+     "placebo_sd": 0.0494
+    },
+    {
+     "region": "EU",
+     "real": -0.0189,
+     "pct": 30.0,
+     "placebo_sd": 0.0491
+    },
+    {
+     "region": "IN",
+     "real": 0.0507,
+     "pct": 81.0,
+     "placebo_sd": 0.0493
+    }
+   ],
+   "kind": "placebo"
+  }
+ ],
+ "counts_total": {
+  "partly": 32,
+  "not supported": 19,
+  "holds": 9,
+  "insufficient": 6,
+  "fails": 3
+ },
+ "label": "post-v2 study, pre-registered in commit 11e0545 (amended in 15f4ee0)"
+}

@@ -1,0 +1,2989 @@
+{
+ "label": "",
+ "note": "",
+ "region_names": {
+  "US": "United States",
+  "EU": "Euro area",
+  "IN": "India"
+ },
+ "cards": [
+  {
+   "id": "greetham2004",
+   "authors": "Greetham, T. & Hartnell, M.",
+   "year": 2004,
+   "title": "The Investment Clock",
+   "venue": "Merrill Lynch (research report)",
+   "citation_status": "Practitioner (verified)",
+   "ref_no": 3,
+   "sample_period": null,
+   "markets": "Developed markets",
+   "asset_classes": "Equities, commodities, cash, bonds",
+   "chapter": "Frameworks",
+   "claim": "Each phase of the growth and inflation cycle favours one asset class: Recovery equities, Expansion (Overheat) commodities, Peak (Stagflation) cash, Recession (Reflation) bonds.",
+   "use": [
+    "S",
+    "T"
+   ],
+   "our_test": "Claims (asset against its own average in each phase, interval); the Clock rules strategy trades the mapping.",
+   "tests": [
+    {
+     "id": "C1",
+     "claim": "Recovery: home equity above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.3087,
+       "lo90": -0.3395,
+       "hi90": 0.9038,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.033,
+       "lo90": -0.5417,
+       "hi90": 0.5491,
+       "n": 54,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.2979,
+       "lo90": -1.3835,
+       "hi90": 1.0679,
+       "n": 39,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "C2",
+     "claim": "Expansion: commodities above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.1339,
+       "lo90": -0.8798,
+       "hi90": 1.0804,
+       "n": 60,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.3403,
+       "lo90": -0.5849,
+       "hi90": 1.2113,
+       "n": 75,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "holds",
+       "estimate": 1.07,
+       "lo90": 0.0105,
+       "hi90": 2.1259,
+       "n": 52,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "C3",
+     "claim": "Peak: cash does better than the risky assets",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "holds",
+       "estimate": 1.0237,
+       "lo90": 0.4722,
+       "hi90": 1.9882,
+       "n": 60,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "CASHRISK"
+      },
+      {
+       "region": "EU",
+       "verdict": "holds",
+       "estimate": 1.2381,
+       "lo90": 0.5132,
+       "hi90": 2.4752,
+       "n": 43,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "CASHRISK"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0582,
+       "lo90": -0.4999,
+       "hi90": 0.5221,
+       "n": 66,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "CASHRISK"
+      }
+     ]
+    },
+    {
+     "id": "C4",
+     "claim": "Recession: home bonds above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.0797,
+       "lo90": -0.0693,
+       "hi90": 0.2711,
+       "n": 80,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.0002,
+       "lo90": -0.1494,
+       "hi90": 0.128,
+       "n": 79,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.0444,
+       "lo90": -0.1992,
+       "hi90": 0.2211,
+       "n": 76,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_L"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "bridgewater2012",
+   "authors": "Bridgewater Associates",
+   "year": 2012,
+   "title": "The All Weather Story",
+   "venue": "Bridgewater Associates (practitioner paper)",
+   "citation_status": "Practitioner (verified)",
+   "ref_no": 2,
+   "sample_period": null,
+   "markets": "Developed markets",
+   "asset_classes": "Equities, bonds, commodities, gold",
+   "chapter": "Frameworks",
+   "claim": "Assets respond to growth and inflation surprises; a portfolio balanced for equal risk across the four environments is robust.",
+   "use": [
+    "S",
+    "T"
+   ],
+   "our_test": "Axis contrasts (mean in the two phases with the axis up minus the two with it down); All Weather (Bridgewater-style) strategy.",
+   "tests": [
+    {
+     "id": "B1",
+     "claim": "Home equity: stronger when growth is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": -0.1109,
+       "lo90": -0.8872,
+       "hi90": 0.6796,
+       "n": 111,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.5726,
+       "lo90": -1.4479,
+       "hi90": 0.2468,
+       "n": 122,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0993,
+       "lo90": -1.1862,
+       "hi90": 1.1037,
+       "n": 91,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "B2",
+     "claim": "Commodities: stronger when growth is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.3923,
+       "lo90": -0.8769,
+       "hi90": 1.6061,
+       "n": 111,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.363,
+       "lo90": -0.6793,
+       "hi90": 1.6948,
+       "n": 122,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 1.2534,
+       "lo90": -0.0073,
+       "hi90": 2.5009,
+       "n": 91,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "B3",
+     "claim": "Home bonds: stronger when growth is falling than when it is rising",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": 0.0412,
+       "lo90": -0.1758,
+       "hi90": 0.2493,
+       "n": 111,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": -0.1812,
+       "lo90": -0.4091,
+       "hi90": 0.0577,
+       "n": 122,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": -0.0696,
+       "lo90": -0.3823,
+       "hi90": 0.1544,
+       "n": 91,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_L"
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "claim": "Commodities: stronger when inflation is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "fails",
+       "estimate": -1.7162,
+       "lo90": -3.0706,
+       "hi90": -0.8596,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "fails",
+       "estimate": -1.5672,
+       "lo90": -2.8168,
+       "hi90": -0.5855,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.3136,
+       "lo90": -0.6459,
+       "hi90": 1.2886,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "B5",
+     "claim": "Gold: stronger when inflation is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "fails",
+       "estimate": -1.87,
+       "lo90": -2.8915,
+       "hi90": -1.2248,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.4685,
+       "lo90": -1.3857,
+       "hi90": 0.3116,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.1814,
+       "lo90": -0.8883,
+       "hi90": 0.9641,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      }
+     ]
+    },
+    {
+     "id": "B6",
+     "claim": "Home equity: stronger when inflation is falling than when it is rising",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "holds",
+       "estimate": -0.8535,
+       "lo90": -1.502,
+       "hi90": -0.3099,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "holds",
+       "estimate": -1.612,
+       "lo90": -2.8059,
+       "hi90": -0.7242,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": 0.8044,
+       "lo90": -0.5602,
+       "hi90": 1.9758,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "B7",
+     "claim": "Home bonds: stronger when inflation is falling than when it is rising",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": -0.0931,
+       "lo90": -0.3674,
+       "hi90": 0.1681,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": 0.0389,
+       "lo90": -0.2229,
+       "hi90": 0.3202,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_M"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": -0.0392,
+       "lo90": -0.3086,
+       "hi90": 0.3077,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "BD_L"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "fidelity",
+   "authors": "Fidelity Asset Allocation Research Team",
+   "year": null,
+   "title": "The Business Cycle Approach to Asset Allocation",
+   "venue": "Fidelity (practitioner paper)",
+   "citation_status": "Practitioner (verified)",
+   "ref_no": 4,
+   "sample_period": "Sector study 1962-2016",
+   "markets": "US",
+   "asset_classes": "Asset classes and sectors",
+   "chapter": "Frameworks",
+   "claim": "Asset-class leadership rotates with the stage of the business cycle (early, mid, late, recession).",
+   "use": [
+    "S",
+    "C"
+   ],
+   "our_test": "Output-gap cycle rules: claims are the signs of its score table, each tested as the asset against its own average in that output-gap phase.",
+   "tests": [
+    {
+     "id": "O1",
+     "claim": "OG cycle: Recovery: home equity above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.1182,
+       "lo90": -0.6156,
+       "hi90": 0.8252,
+       "n": 54,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "holds",
+       "estimate": 1.0496,
+       "lo90": 0.4161,
+       "hi90": 1.6953,
+       "n": 60,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.6329,
+       "lo90": -0.2176,
+       "hi90": 1.5117,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "O2",
+     "claim": "OG cycle: Expansion: home equity above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": -0.3333,
+       "lo90": -0.9377,
+       "hi90": 0.2503,
+       "n": 78,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.0972,
+       "lo90": -0.7116,
+       "hi90": 0.799,
+       "n": 70,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "holds",
+       "estimate": 1.1255,
+       "lo90": 0.2314,
+       "hi90": 2.2042,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "O3",
+     "claim": "OG cycle: Expansion: long minus short bonds below its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": 0.0163,
+       "lo90": -0.3164,
+       "hi90": 0.4347,
+       "n": 78,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": -0.1104,
+       "lo90": -0.3492,
+       "hi90": 0.1882,
+       "n": 70,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": -0.0143,
+       "lo90": -0.2377,
+       "hi90": 0.1516,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      }
+     ]
+    },
+    {
+     "id": "O4",
+     "claim": "OG cycle: Expansion: commodities above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.2666,
+       "lo90": -0.6987,
+       "hi90": 1.2158,
+       "n": 78,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.2726,
+       "lo90": -0.8579,
+       "hi90": 0.5993,
+       "n": 70,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.782,
+       "lo90": -0.1113,
+       "hi90": 1.4755,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "O5",
+     "claim": "OG cycle: Slowdown: home equity below its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "insufficient",
+       "estimate": 0.5798,
+       "lo90": -0.2897,
+       "hi90": 1.3033,
+       "n": 33,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "holds",
+       "estimate": -0.7238,
+       "lo90": -1.567,
+       "hi90": -0.0069,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": true,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "insufficient",
+       "estimate": -2.2474,
+       "lo90": -3.3067,
+       "hi90": -1.0287,
+       "n": 32,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "O6",
+     "claim": "OG cycle: Slowdown: long minus short bonds above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "insufficient",
+       "estimate": 0.349,
+       "lo90": -0.3601,
+       "hi90": 0.9958,
+       "n": 33,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.0356,
+       "lo90": -0.4407,
+       "hi90": 0.3459,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "IN",
+       "verdict": "insufficient",
+       "estimate": -0.0942,
+       "lo90": -0.4247,
+       "hi90": 0.2465,
+       "n": 32,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      }
+     ]
+    },
+    {
+     "id": "O7",
+     "claim": "OG cycle: Slowdown: gold above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "insufficient",
+       "estimate": -1.0565,
+       "lo90": -1.9789,
+       "hi90": -0.0874,
+       "n": 33,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.2441,
+       "lo90": -0.4437,
+       "hi90": 0.974,
+       "n": 59,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "IN",
+       "verdict": "insufficient",
+       "estimate": 0.5409,
+       "lo90": -0.6894,
+       "hi90": 1.6895,
+       "n": 32,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      }
+     ]
+    },
+    {
+     "id": "O8",
+     "claim": "OG cycle: Downturn: home equity below its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": 0.0056,
+       "lo90": -0.4674,
+       "hi90": 0.4904,
+       "n": 86,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": -0.4366,
+       "lo90": -1.2094,
+       "hi90": 0.3462,
+       "n": 62,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": -0.3835,
+       "lo90": -1.2299,
+       "hi90": 0.5284,
+       "n": 83,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "EQ"
+      }
+     ]
+    },
+    {
+     "id": "O9",
+     "claim": "OG cycle: Downturn: long minus short bonds above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": -0.1163,
+       "lo90": -0.616,
+       "hi90": 0.3545,
+       "n": 86,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.0337,
+       "lo90": -0.2976,
+       "hi90": 0.3144,
+       "n": 62,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.1582,
+       "lo90": -0.1607,
+       "hi90": 0.5305,
+       "n": 83,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "DUR"
+      }
+     ]
+    },
+    {
+     "id": "O10",
+     "claim": "OG cycle: Downturn: commodities below its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": 0.1534,
+       "lo90": -0.4626,
+       "hi90": 0.8741,
+       "n": 86,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": -0.869,
+       "lo90": -2.1759,
+       "hi90": 0.2344,
+       "n": 62,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": -0.3397,
+       "lo90": -1.411,
+       "hi90": 0.5963,
+       "n": 83,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "O11",
+     "claim": "OG cycle: Downturn: gold above its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.2475,
+       "lo90": -0.5246,
+       "hi90": 1.0385,
+       "n": 86,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "EU",
+       "verdict": "holds",
+       "estimate": 0.9199,
+       "lo90": 0.1652,
+       "hi90": 1.9014,
+       "n": 62,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.2212,
+       "lo90": -0.7745,
+       "hi90": 0.2657,
+       "n": 83,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      }
+     ]
+    },
+    {
+     "id": "O12",
+     "claim": "OG cycle: Downturn: alternatives below its average",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": -0.0442,
+       "lo90": -0.1439,
+       "hi90": 0.0341,
+       "n": 86,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "ALT"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": 0.1617,
+       "lo90": -0.3099,
+       "hi90": 0.6482,
+       "n": 62,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "ALT"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": 0.1337,
+       "lo90": -0.0535,
+       "hi90": 0.3754,
+       "n": 83,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "ALT"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "imr2014",
+   "authors": "Ilmanen, A., Maloney, T. & Ross, A.",
+   "year": 2014,
+   "title": "Exploring macroeconomic sensitivities: How investments respond to different economic environments",
+   "venue": "Journal of Portfolio Management (), -",
+   "citation_status": "Verified",
+   "ref_no": 47,
+   "sample_period": "1972-2013",
+   "markets": "US and global",
+   "asset_classes": "Asset classes and style premia",
+   "chapter": "Session",
+   "claim": "Asset classes and styles have distinct sensitivities to growth, inflation and other macro environments.",
+   "use": [
+    "T"
+   ],
+   "our_test": "Next-month excess return on the growth and inflation scores per asset and region (descriptive). Sign comparison with the paper is not claimed: its table was not checked.",
+   "tests": [
+    {
+     "id": "t60b",
+     "claim": "Sensitivity of each asset to the growth and inflation scores",
+     "unit": "percent per month per unit of score",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": -0.0808,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Home equity: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Home equity"
+      },
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": 0.0686,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Medium government bonds: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Medium government bonds"
+      },
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": -0.1513,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Commodities: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": -0.213,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Gold: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "EU",
+       "verdict": "descriptive",
+       "estimate": -0.1854,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Home equity: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Home equity"
+      },
+      {
+       "region": "EU",
+       "verdict": "descriptive",
+       "estimate": -0.071,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Medium government bonds: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Medium government bonds"
+      },
+      {
+       "region": "EU",
+       "verdict": "descriptive",
+       "estimate": 0.1808,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Commodities: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "EU",
+       "verdict": "descriptive",
+       "estimate": -0.0505,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Gold: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "IN",
+       "verdict": "descriptive",
+       "estimate": -0.5539,
+       "lo90": null,
+       "hi90": null,
+       "n": 233,
+       "table": "",
+       "row": "",
+       "note": "Home equity: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Home equity"
+      },
+      {
+       "region": "IN",
+       "verdict": "descriptive",
+       "estimate": 0.0589,
+       "lo90": null,
+       "hi90": null,
+       "n": 233,
+       "table": "",
+       "row": "",
+       "note": "Long government bonds: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Long government bonds"
+      },
+      {
+       "region": "IN",
+       "verdict": "descriptive",
+       "estimate": -0.0263,
+       "lo90": null,
+       "hi90": null,
+       "n": 233,
+       "table": "",
+       "row": "",
+       "note": "Commodities: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "IN",
+       "verdict": "descriptive",
+       "estimate": 0.1055,
+       "lo90": null,
+       "hi90": null,
+       "n": 233,
+       "table": "",
+       "row": "",
+       "note": "Gold: growth (t ), inflation (t ), percent per month per unit of score",
+       "robust": null,
+       "asset": "Gold"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "cooper2009",
+   "authors": "Cooper, I. & Priestley, R.",
+   "year": 2009,
+   "title": "Time-varying risk premiums and the output gap",
+   "venue": "Review of Financial Studies (), 2801-2833",
+   "citation_status": "Verified",
+   "ref_no": 48,
+   "sample_period": "G7, 1948-2005",
+   "markets": "G7",
+   "asset_classes": "Stocks, bonds",
+   "chapter": "Session",
+   "claim": "The output gap predicts stock and bond returns, in sample and out of sample.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Feature: Hamilton (2018) real-time output gap (US, euro area; India uses an OECD CLI proxy). Its weight in the AI ranking is reported in the AI engine page.",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; its importance in the AI ranking is not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; its importance in the AI ranking is not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; its importance in the AI ranking is not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "harvey1989",
+   "authors": "Harvey, C.",
+   "year": 1989,
+   "title": "Forecasts of economic growth from the bond and stock markets",
+   "venue": "Financial Analysts Journal (), - (and Harvey 1988, JFE (), -)",
+   "citation_status": "Verified",
+   "ref_no": 50,
+   "sample_period": "1953-1989",
+   "markets": "US",
+   "asset_classes": "Government bonds, stocks",
+   "chapter": "Session",
+   "claim": "The yield-curve slope predicts economic growth better than stock-market variables.",
+   "use": [
+    "F",
+    "T"
+   ],
+   "our_test": "Next-four-quarter real GDP growth on the -year minus -month slope, 1997 onward, Newey-West interval; the slope is also a feature in the AI ranking.",
+   "tests": [
+    {
+     "id": "t66",
+     "claim": "Next-year GDP growth rises with the slope",
+     "unit": "percentage points of growth per point of slope",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.0151,
+       "lo90": -0.2843,
+       "hi90": 0.3145,
+       "n": 112,
+       "table": "",
+       "row": "",
+       "note": "R2; -year minus -year: coefficient, verdict not supported",
+       "robust": null,
+       "asset": "GDP growth"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.5207,
+       "lo90": -0.1244,
+       "hi90": 1.1657,
+       "n": 112,
+       "table": "",
+       "row": "",
+       "note": "R2; -year minus -year: coefficient, verdict partly",
+       "robust": null,
+       "asset": "GDP growth"
+      },
+      {
+       "region": "IN",
+       "verdict": "not tested",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "No long quarterly GDP series for India.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "ilmanen2003",
+   "authors": "Ilmanen, A.",
+   "year": 2003,
+   "title": "Stock-bond correlations",
+   "venue": "Journal of Fixed Income (), -",
+   "citation_status": "Verified",
+   "ref_no": 31,
+   "sample_period": "From 1926",
+   "markets": "US",
+   "asset_classes": "Stocks, bonds",
+   "chapter": "Session",
+   "claim": "The stock-bond correlation is lower when inflation is low.",
+   "use": [
+    "F",
+    "G",
+    "T"
+   ],
+   "our_test": "Correlation of home equity and home bonds in inflation-down minus inflation-up months (bootstrap interval). The -month correlation is a feature; the existing correlation guardrail stays.",
+   "tests": [
+    {
+     "id": "t67",
+     "claim": "Correlation is lower when inflation is falling",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "holds",
+       "estimate": -0.3102,
+       "lo90": -0.53,
+       "hi90": -0.0162,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "Correlation when inflation is falling, when rising",
+       "robust": null,
+       "asset": "Medium government bonds"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": 0.0146,
+       "lo90": -0.3082,
+       "hi90": 0.349,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "Correlation when inflation is falling, when rising",
+       "robust": null,
+       "asset": "Medium government bonds"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": 0.0995,
+       "lo90": -0.1564,
+       "hi90": 0.284,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "Correlation when inflation is falling, when rising",
+       "robust": null,
+       "asset": "Long government bonds"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "page2018",
+   "authors": "Page, S. & Panariello, R.",
+   "year": 2018,
+   "title": "When diversification fails",
+   "venue": "Financial Analysts Journal (), -",
+   "citation_status": "Verified",
+   "ref_no": 51,
+   "sample_period": null,
+   "markets": "Developed markets",
+   "asset_classes": "Stocks, bonds, alternatives",
+   "chapter": "Session",
+   "claim": "Diversification weakens in the left tail: correlations with stocks rise exactly when losses are large.",
+   "use": [
+    "T",
+    "G"
+   ],
+   "our_test": "Correlation in the worst of equity months minus the best (simple tail split, bootstrap interval); the guardrail badge uses the same idea.",
+   "tests": [
+    {
+     "id": "t68",
+     "claim": "Home equity against home bonds: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": -0.0312,
+       "lo90": -0.3394,
+       "hi90": 0.228,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.2433,
+       "lo90": -0.4899,
+       "hi90": 0.038,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.2214,
+       "lo90": -0.6219,
+       "hi90": 0.1013,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against commodities: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "holds",
+       "estimate": 0.4569,
+       "lo90": 0.0641,
+       "hi90": 0.7081,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.1223,
+       "lo90": -0.3153,
+       "hi90": 0.4629,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0465,
+       "lo90": -0.5676,
+       "hi90": 0.3792,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against gold: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.3265,
+       "lo90": -0.0275,
+       "hi90": 0.6148,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.0184,
+       "lo90": -0.3427,
+       "hi90": 0.3674,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0812,
+       "lo90": -0.4706,
+       "hi90": 0.2299,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against alternatives: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.1107,
+       "lo90": -0.0638,
+       "hi90": 0.2623,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.0462,
+       "lo90": -0.2984,
+       "hi90": 0.2867,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.2233,
+       "lo90": -0.1985,
+       "hi90": 0.4944,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Regional equity markets: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "Pair",
+       "verdict": "partly",
+       "estimate": 0.2582,
+       "lo90": -0.0839,
+       "hi90": 0.4585,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "US and EU equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "EU equity"
+      },
+      {
+       "region": "Pair",
+       "verdict": "partly",
+       "estimate": 0.3489,
+       "lo90": -0.0628,
+       "hi90": 0.6673,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "US and IN equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "IN equity"
+      },
+      {
+       "region": "Pair",
+       "verdict": "holds",
+       "estimate": 0.4257,
+       "lo90": 0.0967,
+       "hi90": 0.9412,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "EU and IN equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "IN equity"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "kritzman2012",
+   "authors": "Kritzman, M., Page, S. & Turkington, D.",
+   "year": 2012,
+   "title": "Regime shifts: Implications for dynamic strategies",
+   "venue": "Financial Analysts Journal (), -",
+   "citation_status": "Verified",
+   "ref_no": 1,
+   "sample_period": null,
+   "markets": "Global",
+   "asset_classes": "Multi-asset",
+   "chapter": "Frameworks",
+   "claim": "Statistical regime probabilities (turbulence, inflation, growth) add value to dynamic strategies.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Regime probabilities are features. test H1 (frozen): does the AI regime beat the human phase read at forecasting next-month turbulence? Verdict by the rule on the frozen interval.",
+   "tests": [
+    {
+     "id": "H1",
+     "claim": "AI regime forecasts turbulence better than the human phase read",
+     "unit": "Brier loss difference",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": 0.0022,
+       "lo90": -0.0325,
+       "hi90": 0.0388,
+       "n": 250,
+       "table": "",
+       "row": "",
+       "note": "Brier loss on next-month turbulence: AI regime model minus human phase read; negative = AI better",
+       "robust": null,
+       "asset": "turbulence"
+      },
+      {
+       "region": "EU",
+       "verdict": "fails",
+       "estimate": 0.0681,
+       "lo90": 0.0379,
+       "hi90": 0.097,
+       "n": 250,
+       "table": "",
+       "row": "",
+       "note": "Brier loss on next-month turbulence: AI regime model minus human phase read; negative = AI better",
+       "robust": null,
+       "asset": "turbulence"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": 0.0233,
+       "lo90": -0.001,
+       "hi90": 0.062,
+       "n": 232,
+       "table": "",
+       "row": "",
+       "note": "Brier loss on next-month turbulence: AI regime model minus human phase read; negative = AI better",
+       "robust": null,
+       "asset": "turbulence"
+      }
+     ]
+    }
+   ],
+   "stars": 5,
+   "tier": "A",
+   "summary": null
+  },
+  {
+   "id": "lumholdt_s7",
+   "authors": "Lumholdt, H.",
+   "year": 2018,
+   "title": "Strategic and Tactical Asset Allocation: An Integrated Approach (course Session, factor cyclicality)",
+   "venue": "Palgrave Macmillan (book)",
+   "citation_status": "Verified",
+   "ref_no": "5b",
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Equity factors",
+   "chapter": "Session",
+   "claim": "Factor returns differ by phase of the cycle; OECD CLI phases signal the cycle.",
+   "use": [
+    "F",
+    "T"
+   ],
+   "our_test": "OECD CLI level and -month change are features; factor returns by output-gap phase are in the frozen table (descriptive).",
+   "tests": [
+    {
+     "id": "t45",
+     "claim": "Factor returns by output-gap phase",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "See table (descriptive, no test).",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "descriptive",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "See table (descriptive, no test).",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "descriptive",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "See table (descriptive, no test).",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "sheikh2012",
+   "authors": "Sheikh, A. & Sun, Q.",
+   "year": 2012,
+   "title": "Regime change: Implications of macroeconomic shifts on asset class and portfolio performance",
+   "venue": "Journal of Investing (), -",
+   "citation_status": "Verified",
+   "ref_no": 62,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Asset classes",
+   "chapter": "Session",
+   "claim": "Knowing the regime in advance is worth a lot; the value of foresight bounds what a regime model can earn.",
+   "use": [
+    "S"
+   ],
+   "our_test": "Perfect foresight and Half foresight strategies (upper bounds, never investable), CP6d.",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "biswas2014",
+   "authors": "Biswas, S.",
+   "year": 2014,
+   "title": "The output gap and expected security returns",
+   "venue": "Review of Financial Economics (), -",
+   "citation_status": "Verified",
+   "ref_no": 52,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Stocks",
+   "chapter": "Session",
+   "claim": "The output gap carries information about expected returns; its effect interacts with volatility.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Feature: output gap multiplied by realised volatility. Importance reported later.",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "taylor1993",
+   "authors": "Taylor, J.",
+   "year": 1993,
+   "title": "Discretion versus policy rules in practice",
+   "venue": "Carnegie-Rochester Conference Series on Public Policy, - (with Bernanke 2015, course reading)",
+   "citation_status": "Verified",
+   "ref_no": 53,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Rates, all assets",
+   "chapter": "Session",
+   "claim": "Policy rates follow inflation and the output gap; deviations signal policy that is easy or tight.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Feature: Taylor-rule gap (policy rate minus the rule), US and euro area; India with the BIS policy rate and the CLI-based gap, labelled proxy. Importance reported later.",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Feature built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "chua2009",
+   "authors": "Chua, D., Kritzman, M. & Page, S.",
+   "year": 2009,
+   "title": "The myth of diversification (with Longin & Solnik 2001, JF (), -; Ang & Bekaert 2002, RFS (), 1137-1187)",
+   "venue": "Journal of Portfolio Management (), -",
+   "citation_status": "Verified",
+   "ref_no": 54,
+   "sample_period": null,
+   "markets": "Global",
+   "asset_classes": "Stocks, bonds",
+   "chapter": "Session",
+   "claim": "Correlations rise in turbulent markets and bear markets; diversification is weakest when it is needed.",
+   "use": [
+    "T",
+    "C"
+   ],
+   "our_test": "Same question as the Page and Panariello card: tail correlations; correlations by AI regime are descriptive.",
+   "tests": [
+    {
+     "id": "t68",
+     "claim": "Home equity against home bonds: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not supported",
+       "estimate": -0.0312,
+       "lo90": -0.3394,
+       "hi90": 0.228,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.2433,
+       "lo90": -0.4899,
+       "hi90": 0.038,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.2214,
+       "lo90": -0.6219,
+       "hi90": 0.1013,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Home bonds"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against commodities: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "holds",
+       "estimate": 0.4569,
+       "lo90": 0.0641,
+       "hi90": 0.7081,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.1223,
+       "lo90": -0.3153,
+       "hi90": 0.4629,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0465,
+       "lo90": -0.5676,
+       "hi90": 0.3792,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Commodities"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against gold: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.3265,
+       "lo90": -0.0275,
+       "hi90": 0.6148,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.0184,
+       "lo90": -0.3427,
+       "hi90": 0.3674,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "IN",
+       "verdict": "not supported",
+       "estimate": -0.0812,
+       "lo90": -0.4706,
+       "hi90": 0.2299,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Gold"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Home equity against alternatives: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.1107,
+       "lo90": -0.0638,
+       "hi90": 0.2623,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.0462,
+       "lo90": -0.2984,
+       "hi90": 0.2867,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.2233,
+       "lo90": -0.1985,
+       "hi90": 0.4944,
+       "n": 47,
+       "table": "",
+       "row": "",
+       "note": "Correlation in the left tail, in the right tail, overall",
+       "robust": null,
+       "asset": "Alternatives"
+      }
+     ]
+    },
+    {
+     "id": "t68",
+     "claim": "Regional equity markets: correlation higher in the left tail",
+     "unit": "difference in correlation",
+     "regions": [
+      {
+       "region": "Pair",
+       "verdict": "partly",
+       "estimate": 0.2582,
+       "lo90": -0.0839,
+       "hi90": 0.4585,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "US and EU equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "EU equity"
+      },
+      {
+       "region": "Pair",
+       "verdict": "partly",
+       "estimate": 0.3489,
+       "lo90": -0.0628,
+       "hi90": 0.6673,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "US and IN equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "IN equity"
+      },
+      {
+       "region": "Pair",
+       "verdict": "holds",
+       "estimate": 0.4257,
+       "lo90": 0.0967,
+       "hi90": 0.9412,
+       "n": 51,
+       "table": "",
+       "row": "",
+       "note": "EU and IN equity (USD): correlation in the left tail, in the right tail",
+       "robust": null,
+       "asset": "IN equity"
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "asness2012",
+   "authors": "Asness, C., Frazzini, A. & Pedersen, L.H. (with Anderson, Bianchi & Goldberg 2012)",
+   "year": 2012,
+   "title": "Leverage aversion and risk parity",
+   "venue": "Financial Analysts Journal (), - (Anderson et al.: (), -)",
+   "citation_status": "Verified",
+   "ref_no": 55,
+   "sample_period": null,
+   "markets": "Global",
+   "asset_classes": "Stocks, bonds, commodities",
+   "chapter": "Session",
+   "claim": "Risk parity needs leverage to match equity-like returns, and its edge depends on the cost of leverage.",
+   "use": [
+    "S",
+    "T"
+   ],
+   "our_test": "All Weather (Bridgewater-style) levered and unlevered; cost-of-leverage sensitivity (CP6d, Tier B).",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Strategies not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "campbell1998",
+   "authors": "Campbell, J. & Shiller, R.",
+   "year": 1998,
+   "title": "Valuation ratios and the long-run stock market outlook",
+   "venue": "Journal of Portfolio Management (), -",
+   "citation_status": "Verified",
+   "ref_no": 57,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Stocks",
+   "chapter": "Session",
+   "claim": "The cyclically adjusted price-earnings ratio predicts long-run stock returns.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Not built: Shiller's public file stops in Sep 2023 and no free earnings series covers the rest of the window, so CAPE would be missing for months and is dropped, not approximated.",
+   "tests": [
+    {
+     "id": "none",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "not built",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Data end Sep 2023.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "not built",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Data end Sep 2023.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "not built",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Data end Sep 2023.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "demiguel2009",
+   "authors": "DeMiguel, V., Garlappi, L. & Uppal, R.",
+   "year": 2009,
+   "title": "Optimal versus naive diversification: How inefficient is the /N portfolio strategy?",
+   "venue": "Review of Financial Studies (), 1915-1953",
+   "citation_status": "Verified",
+   "ref_no": 13,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Stocks",
+   "chapter": "Frameworks",
+   "claim": "Optimised portfolios rarely beat the naive /N rule out of sample.",
+   "use": [
+    "S"
+   ],
+   "our_test": "/N is a benchmark in every comparison.",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Benchmark not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Benchmark not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Benchmark not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "neville2021",
+   "authors": "Neville, H., Draaisma, T., Funnell, B., Harvey, C. & Van Hemert, O. (with Campbell, Pflueger & Viceira 2020)",
+   "year": 2021,
+   "title": "The best strategies for inflationary times",
+   "venue": "Journal of Portfolio Management (), - (CPV: Journal of Political Economy (), 3148-3185)",
+   "citation_status": "Verified",
+   "ref_no": 10,
+   "sample_period": null,
+   "markets": "US",
+   "asset_classes": "Stocks, bonds, commodities",
+   "chapter": "Frameworks",
+   "claim": "In high-inflation regimes stocks and bonds are weak and the stock-bond correlation turns positive.",
+   "use": [
+    "G",
+    "C"
+   ],
+   "our_test": "Existing guardrails: the inflation-regime badge fired in of months and the bonds-not-a-hedge badge in.",
+   "tests": [
+    {
+     "id": "t19a",
+     "claim": "Guardrail fire rates",
+     "unit": "percent of months",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "descriptive",
+       "estimate": 6.3745,
+       "lo90": null,
+       "hi90": null,
+       "n": 251,
+       "table": "",
+       "row": "",
+       "note": "Inflation regime of months; bonds not a hedge",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "gold_commodities",
+   "authors": "Gorton, G. & Rouwenhorst, K.G. (2006); Baur, D. & Lucey, B. (2010); Erb, C. & Harvey, C. (2013)",
+   "year": 2013,
+   "title": "Commodities and gold as hedges and safe havens",
+   "venue": "Financial Analysts Journal (), -; Financial Review (), -; Financial Analysts Journal (), -",
+   "citation_status": "Verified",
+   "ref_no": "45, 43, 44",
+   "sample_period": null,
+   "markets": "US and global",
+   "asset_classes": "Commodities, gold",
+   "chapter": "Frameworks",
+   "claim": "Commodity futures hedge inflation and diversify over the cycle; gold hedges on average and is a short-lived safe haven in crises.",
+   "use": [
+    "T",
+    "C"
+   ],
+   "our_test": "Commodities and gold by phase: claims,,,; gold in the crisis months:.",
+   "tests": [
+    {
+     "id": "B2",
+     "claim": "Commodities: stronger when growth is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "partly",
+       "estimate": 0.3923,
+       "lo90": -0.8769,
+       "hi90": 1.6061,
+       "n": 111,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "partly",
+       "estimate": 0.363,
+       "lo90": -0.6793,
+       "hi90": 1.6948,
+       "n": 122,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 1.2534,
+       "lo90": -0.0073,
+       "hi90": 2.5009,
+       "n": 91,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "claim": "Commodities: stronger when inflation is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "fails",
+       "estimate": -1.7162,
+       "lo90": -3.0706,
+       "hi90": -0.8596,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "EU",
+       "verdict": "fails",
+       "estimate": -1.5672,
+       "lo90": -2.8168,
+       "hi90": -0.5855,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.3136,
+       "lo90": -0.6459,
+       "hi90": 1.2886,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "COMM"
+      }
+     ]
+    },
+    {
+     "id": "B5",
+     "claim": "Gold: stronger when inflation is rising than when it is falling",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "fails",
+       "estimate": -1.87,
+       "lo90": -2.8915,
+       "hi90": -1.2248,
+       "n": 120,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "EU",
+       "verdict": "not supported",
+       "estimate": -0.4685,
+       "lo90": -1.3857,
+       "hi90": 0.3116,
+       "n": 118,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      },
+      {
+       "region": "IN",
+       "verdict": "partly",
+       "estimate": 0.1814,
+       "lo90": -0.8883,
+       "hi90": 0.9641,
+       "n": 115,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": false,
+       "asset": "GOLD"
+      }
+     ]
+    },
+    {
+     "id": "t69",
+     "claim": "Gold does better in crisis months than in other months",
+     "unit": "percent per month",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "insufficient",
+       "estimate": 0.8717,
+       "lo90": -0.7648,
+       "hi90": 2.4057,
+       "n": 13,
+       "table": "",
+       "row": "",
+       "note": "Gold per month in the crisis months against otherwise. Only months, so no verdict",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "EU",
+       "verdict": "insufficient",
+       "estimate": 1.0893,
+       "lo90": -1.1071,
+       "hi90": 3.3058,
+       "n": 13,
+       "table": "",
+       "row": "",
+       "note": "Gold per month in the crisis months against otherwise. Only months, so no verdict",
+       "robust": null,
+       "asset": "Gold"
+      },
+      {
+       "region": "IN",
+       "verdict": "insufficient",
+       "estimate": 1.681,
+       "lo90": -0.3002,
+       "hi90": 3.9672,
+       "n": 13,
+       "table": "",
+       "row": "",
+       "note": "Gold per month in the crisis months against otherwise. Only months, so no verdict",
+       "robust": null,
+       "asset": "Gold"
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "momentum_carry",
+   "authors": "Moskowitz, T., Ooi, Y.H. & Pedersen, L. (2012); Asness, C., Moskowitz, T. & Pedersen, L. (2013); Koijen, R. et al. (2018); Rouwenhorst, K.G. (1998)",
+   "year": 2012,
+   "title": "Time series momentum; value and momentum everywhere; carry; international momentum",
+   "venue": "JFE (), -; JF (), -; JFE (), -; JF (), -",
+   "citation_status": "Verified",
+   "ref_no": "22, 23, 39, 59",
+   "sample_period": null,
+   "markets": "Global",
+   "asset_classes": "Stocks, bonds, commodities, gold",
+   "chapter": "Session",
+   "claim": "Past -month returns (momentum) and carry predict returns across asset classes.",
+   "use": [
+    "F"
+   ],
+   "our_test": "Features: - and -month momentum and own volatility per asset, bond carry. Importance reported later. Equity dividend-yield and commodity carry are not built (no free data).",
+   "tests": [
+    {
+     "id": "pending",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Features built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Features built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "pending",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "Features built; importance not yet computed.",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  },
+  {
+   "id": "dacunto2019",
+   "authors": "D'Acunto, F., Prabhala, N. & Rossi, A.",
+   "year": 2019,
+   "title": "The promises and pitfalls of robo-advising",
+   "venue": "Review of Financial Studies (), 1983-2020",
+   "citation_status": "Verified",
+   "ref_no": 27,
+   "sample_period": null,
+   "markets": "India (robo-advisor)",
+   "asset_classes": "Household portfolios",
+   "chapter": "Advisor",
+   "claim": "A robo-advisor helps undiversified investors and reduces behavioural biases, but gains are uneven.",
+   "use": [
+    "C"
+   ],
+   "our_test": "Context for the Your IPS page; no test of ours.",
+   "tests": [
+    {
+     "id": "none",
+     "claim": "",
+     "unit": "",
+     "regions": [
+      {
+       "region": "US",
+       "verdict": "context only",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "EU",
+       "verdict": "context only",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": null,
+       "asset": null
+      },
+      {
+       "region": "IN",
+       "verdict": "context only",
+       "estimate": null,
+       "lo90": null,
+       "hi90": null,
+       "n": null,
+       "table": "",
+       "row": "",
+       "note": "",
+       "robust": null,
+       "asset": null
+      }
+     ]
+    }
+   ],
+   "stars": 4,
+   "tier": "B",
+   "summary": null
+  }
+ ]
+}

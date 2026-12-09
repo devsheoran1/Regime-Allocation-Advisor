@@ -1,0 +1,479 @@
+/* What the research says, and what it means for you (dashboard v4).
+   Every number on screen comes from data/v4/*.json through format.js (window.F). No internal labels in the page text.
+   Text is plain English; the page wording lives here, the numbers live in the data. */
+"use strict";
+
+const REG = { US: "United States", EU: "Euro area", IN: "India" };
+const PROFILES = ["Conservative", "Balanced", "Growth", "Aggressive"];
+const PAGE_NAMES = { home: "Home", research: "Research", today: "Today", ai: "How the AI decides", plan: "Your plan", methods: "Methods" };
+const CLOCK_WORD = { Recovery: "Recovery", Expansion: "Expansion", Peak: "Peak", Recession: "Recession" };
+const VERDICT_WORD = { holds: "holds", partly: "partly holds", "not supported": "not supported", fails: "fails", insufficient: "too little data",
+  pending: "to come", "context only": "context", "not built": "not built", "not tested": "not tested", descriptive: "descriptive" };
+const ASSET_LABEL = { EQ: "Home equity", BD: "Government bonds", COMM: "Commodities", GOLD: "Gold", ALT: "Global alternatives (unhedged)", CASH: "Cash" };
+const ROLE = { F: "Input to the AI model", G: "Guardrail", S: "Strategy", T: "Test", C: "Context" };
+
+const D = {};
+function J(name) {
+  if (!D[name]) D[name] = fetch(`data/v4/${name}.json`).then(r => { if (!r.ok) throw new Error(name); return r.json(); });
+  return D[name];
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const S = { r: "US", p: "Balanced" };
+const FMT_FIELDS = { pct: F.pct, chg: F.chg, weight: F.weight, ratio: F.ratio, diff: F.diff, count: F.count, level: F.level, share: F.share };
+
+function readQuery(q) {
+  const out = {};
+  (q || "").split("&").forEach(kv => { const [k, v] = kv.split("="); if (k && v) out[k] = decodeURIComponent(v); });
+  return out;
+}
+function setState(query) {
+  if (query.r && REG[query.r]) S.r = query.r;
+  if (query.p && PROFILES.includes(query.p)) S.p = query.p;
+}
+function currentPage() {
+  const [page, q] = (location.hash || "#home").slice(1).split("?");
+  setState(readQuery(q));
+  return PAGE_NAMES[page] ? page : "home";
+}
+function link(page, extra) {
+  const q = extra ? `?${extra}` : "";
+  return `#${page}${q}`;
+}
+function regionTabs(page) {
+  return `<div class="pills"><span class="seg">${Object.keys(REG).map(k =>
+    `<a class="chip ${S.r === k ? "on" : ""}" href="${link(page, `r=${k}&p=${S.p}`)}">${REG[k]}</a>`).join("")}</span></div>`;
+}
+function profileTabs(page) {
+  return `<div class="pills"><span class="seg">${PROFILES.map(p =>
+    `<a class="chip ${S.p === p ? "on" : ""}" href="${link(page, `r=${S.r}&p=${p}`)}">${p}</a>`).join("")}</span></div>`;
+}
+function header(title, lead) {
+  return `<section class="page-head"><h1>${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}</section>`;
+}
+function plot(id, traces, layout) {
+  const run = () => {
+    if (!window.Plotly) return setTimeout(run, 120);
+    Plotly.newPlot(id, traces, Object.assign({ margin: { l: 56, r: 16, t: 16, b: 48 }, paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)", font: { family: "Inter, system-ui, sans-serif", size: 12, color: "#2B3340" },
+      legend: { orientation: "h", y: -0.2 } }, layout || {}), { displayModeBar: false, responsive: true });
+  };
+  run();
+}
+function verdictClass(v) {
+  return { holds: "v-holds", partly: "v-partly", "not supported": "v-no", fails: "v-fail", insufficient: "v-few" }[v] || "v-few";
+}
+function clearWord(lo, hi) {
+  if (lo == null || hi == null) return "not statistically clear";
+  return lo > 0 || hi < 0 ? "clear at the 90% level" : "not statistically clear";
+}
+function tStatWord(t) {
+  if (t == null) return "not statistically clear";
+  const a = Math.abs(t);
+  return a >= 1.96 ? "clear at the 95% level" : a >= 1.645 ? "clear at the 90% level, not at 95%" : "not statistically clear";
+}
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function monthLabel(iso) {
+  const [y, m] = iso.split("-");
+  return `${MONTHS[+m - 1]} ${y}`;
+}
+function confidenceWord(c) {
+  return c == null ? "not available" : c >= 0.6 ? "high" : "low";
+}
+function agreementWord(v) {
+  return v == null ? "not available" : v >= 0.5 ? "high" : v >= 0.2 ? "medium" : "low";
+}
+
+/* ============================================================================ HOME */
+async function pageHome(el) {
+  const L = await J("landing");
+  const engine = await J("engine");
+  const charts = await J("charts");
+  const hl = engine.headline;
+  const bal = (r, s) => hl.find(x => x.region === r && x.profile === "Balanced" && x.strategy === s);
+  const foresight = REGIONSEQ().map(r => {
+    const a = bal(r, "Perfect foresight (upper bound)"), b = bal(r, "Buy-and-hold");
+    return a && b ? a["CE at profile gamma %"] - b["CE at profile gamma %"] : null;
+  }).filter(x => x != null);
+  const lo = Math.min(...foresight), hi = Math.max(...foresight);
+  const counts = L.frameworks.map(fw => {
+    const tot = { holds: 0, partly: 0, "not supported": 0, fails: 0, insufficient: 0 };
+    REGIONSEQ().forEach(r => Object.keys(tot).forEach(k => { tot[k] += (fw.counts[r][k] || 0); }));
+    return { fw, tot };
+  });
+  const perm = (r) => bal(r, "Benchmark Permanent");
+  const og = (r) => ({ og: bal(r, "Output-gap cycle rules (frozen v2 S1)"), bh: bal(r, "Buy-and-hold") });
+  const frameworks = counts.map(({ fw, tot }) => {
+    const n = Object.values(tot).reduce((a, b) => a + b, 0);
+    const label = `${F.count(tot.holds)} holds, ${F.count(tot.partly)} partly, ${F.count(tot["not supported"])} not supported, ${F.count(tot.fails)} fail, ${F.count(tot.insufficient)} too little data`;
+    return `<div class="tile"><p class="k">${esc(fw.name)} (${esc(fw.subtitle)})</p><p class="v">${label}</p><p class="note">${esc(fw.question)} Out of ${F.count(n)} tests across the three countries.</p></div>`;
+  }).join("");
+  const findings = L.findings.map(f => renderFinding(f, bal)).join("");
+  const sc = charts.scatter;
+  const byRegion = r => sc.filter(x => x.region === r);
+  setTimeout(() => plot("scatter-plot", REGIONSEQ().map(r => ({ type: "scatter", mode: "markers", name: REG[r],
+      x: byRegion(r).map(x => x["Max DD %"]), y: byRegion(r).map(x => x["CE at profile gamma %"]),
+      text: byRegion(r).map(x => x.strategy), hovertemplate: "%{text}<extra>" + REG[r] + "</extra>" })),
+    { xaxis: { title: "Worst fall from the peak (%)" }, yaxis: { title: "Certainty-equivalent return (% a year)" } }), 0);
+  el.innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">2006–2026 · United States, euro area and India</p>
+      <h1>What 20 years of data says about the classic allocation frameworks, and what it means for you</h1>
+      <p class="lead">We tested the frameworks investors use most, one country at a time, in the investor's own currency. Most claims hold only in part. An AI model adds little so far, and the strongest result is about protection in falling markets, not extra return.</p>
+      <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn alt" href="#research">Explore the research</a></div>
+    </section>
+    <section class="sec"><h2>Three frameworks, and how they fared</h2><div class="g3 tiles">${frameworks}</div>
+      <p class="note">Counts are over every test and country. Each verdict is a 90% interval over 20 years of monthly returns, and "too little data" means fewer than 36 months or 3 separate spells.</p></section>
+    <section class="sec"><h2>Six findings</h2><div class="g2">${findings}</div></section>
+    <section class="sec"><h2>Risk and return, Balanced profile</h2><div class="card"><div id="scatter-plot" class="plot" style="height:420px"></div>
+      <p class="note">Each point is one strategy in one country. Left is a bigger worst fall; up is a higher certainty-equivalent return (the return an investor would accept instead of the risky mix, after a penalty for variance).</p></div></section>
+    <section class="sec"><div class="card finding"><p class="k">Upper bound</p><h3>Even knowing next month's phase in advance adds little</h3>
+      <p class="b">For a Balanced investor inside the normal bands, perfect knowledge of the next month's phase would have added between ${F.pct(lo)} and ${F.pct(hi)} a year of certainty-equivalent return across the three countries. This is the most a phase model can earn with this mapping; it is not something an investor can buy.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="k">Permanent Portfolio</p><h3>The best Sharpe ratio of the strategies tested, with a gold caveat</h3>
+      <p class="b">In the United States, the Permanent Portfolio (${F.share(25)} each in equity, long bonds, gold and cash) had a Sharpe ratio of ${F.ratio(perm("US")["Sharpe"])} against ${F.ratio(bal("US", "Buy-and-hold")["Sharpe"])} for the strategic mix, with a worst drawdown of ${F.pct(perm("US")["Max DD %"])}. Its gold holding is ${F.share(25)} of the mix. Whether the result depends on gold, on the crisis months or on the cost assumption is tested in a separate breakdown that is still to come.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="k">Output-gap rules</p><h3>They buy protection in falls, not extra return</h3>
+      <p class="b">For a Balanced investor in the United States, the output-gap cycle rules had a worst drawdown of ${F.pct(og("US").og["Max DD %"])} against ${F.pct(og("US").bh["Max DD %"])} for the strategic mix, while their yearly growth was ${F.pct(og("US").og["CAGR %"])} against ${F.pct(og("US").bh["CAGR %"])}. Less pain in falls, less return in rises.</p></div></section>
+    <section class="sec"><div class="card finding"><p class="k">Limits</p><h3>What this site does not show</h3>
+      <p class="b">The AI results are small and not statistically clear in every country. Several tests have too little data. The site uses the data as it was in the period covered; it does not claim the findings will hold in future.</p></div></section>`;
+}
+function REGIONSEQ() { return ["US", "EU", "IN"]; }
+function renderFinding(f, bal) {
+  let body = "";
+  if (f.kind === "claim") {
+    body = f.rows.map(x => `<li><b>${REG[x.region]}:</b> ${VERDICT_WORD[x.verdict]}, a monthly difference of ${F.diff(x.estimate)} points (90% interval ${F.diff(x.lo)} to ${F.diff(x.hi)})${x.robust ? ", and it holds without the 2008 and 2020 crises" : ""}.</li>`).join("");
+  } else if (f.kind === "ic") {
+    body = f.ic.map(x => `<li><b>${REG[x.region]}:</b> average rank correlation ${F.ratio(x.ic)} over ${F.count(x.months)} months, ${tStatWord(x.t)}.</li>`).join("");
+  } else if (f.kind === "diff") {
+    body = f.diffs.map(x => `<li><b>${REG[x.region]}:</b> Sharpe difference ${F.diff(x.diff)} against buy-and-hold (90% interval ${F.diff(x.lo)} to ${F.diff(x.hi)}), ${clearWord(x.lo, x.hi)}.</li>`).join("");
+  } else if (f.kind === "placebo") {
+    body = f.placebo.map(x => `<li><b>${REG[x.region]}:</b> the real ranking sits at the ${F.count(x.pct)} percentile of the shuffled runs.</li>`).join("");
+  }
+  const KICK = { clock_peak: "Investment Clock", inflation_down: "All Weather", recession_bonds: "Investment Clock",
+    ai_ranking: "How the AI decides", strategies: "Strategies", placebo: "Against shuffled data" };
+  return `<div class="card finding"><p class="k">${esc(KICK[f.id] || "Finding")}</p><h3>${esc(f.title)}</h3><ul class="plain">${body}</ul></div>`;
+}
+
+/* ============================================================================ RESEARCH */
+const ROLE_CODE = { F: "F", G: "G", S: "S", T: "T", C: "C" };
+let FILTER = { role: "", chapter: "", region: "", asset: "" };
+async function pageResearch(el) {
+  const R = await J("research");
+  const H = await J("charts");
+  const cards = R.cards.filter(c => (!FILTER.role || c.use.includes(FILTER.role)) &&
+    (!FILTER.chapter || c.chapter === FILTER.chapter) &&
+    (!FILTER.region || (c.markets || "").toLowerCase().includes(FILTER.region.toLowerCase())) &&
+    (!FILTER.asset || (c.asset_classes || "").toLowerCase().includes(FILTER.asset.toLowerCase())));
+  const chapters = [...new Set(R.cards.map(c => c.chapter))].filter(Boolean);
+  const chips = (key, items, labels) => `<span class="seg">${items.map(v =>
+    `<button class="${FILTER[key] === v ? "on" : ""}" data-f="${key}" data-v="${esc(v)}">${esc(labels ? labels[v] || v : v)}</button>`).join("")}</span>`;
+  const timeline = timelineHTML(R.cards);
+  const cardsHTML = cards.map(c => cardHTML(c)).join("");
+  el.innerHTML = header("Research", "Each study, what we tested, and the verdict in each country. Click a filter to narrow the list.") +
+    `<div class="filters">
+       <p><b>Role</b></p>${chips("role", ["F", "G", "S", "T", "C"], ROLE)}
+       <p><b>Chapter</b></p>${chips("chapter", chapters, null)}
+       <p><b>Country</b></p>${chips("region", ["US", "Europe", "India", "global"], { US: "United States", Europe: "Europe", India: "India", global: "Global" })}
+       <p><b>Asset class</b></p>${chips("asset", ["Stocks", "Bonds", "Commodities", "gold"], null)}
+     </div>
+     <section class="sec"><h2>Timeline</h2><div class="card timeline">${timeline}</div></section>
+     <section class="sec"><h2>Phase by asset, by country</h2><p class="sub">Next-month excess return in each phase, against that asset's own average. Green: the 90% interval is above zero. Red: below zero. Grey: not statistically clear. Hover for the number of months, the separate spells and the value without the 2008 and 2020 crises.</p>
+       ${heatHTML(H.heat)}</section>
+     <section class="sec"><h2>Studies (${F.count(cards.length)})</h2><div class="cards">${cardsHTML}</div></section>`;
+  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const key = b.dataset.f, v = b.dataset.v;
+    FILTER[key] = FILTER[key] === v ? "" : v;
+    pageResearch(el);
+  });
+}
+function timelineHTML(cards) {
+  const x0 = 1920, x1 = 2030, pct = y => ((y - x0) / (x1 - x0)) * 100;
+  const rows = cards.map(c => {
+    const m = /(\d{4})\s*[–-]\s*(\d{4})/.exec(c.sample_period || "");
+    const bar = m ? `<span class="bar-s" style="left:${pct(+m[1]).toFixed(2)}%;width:${(pct(+m[2]) - pct(+m[1])).toFixed(2)}%"></span>` : "";
+    const dot = c.year ? `<span class="dot-y" style="left:${pct(c.year).toFixed(2)}%" title="${esc(c.title)}"></span>` : "";
+    return `<div class="tl-row"><span class="tl-name">${esc(c.authors.split(",")[0])} ${c.year || ""}</span><div class="tl-track">${bar}${dot}</div></div>`;
+  }).join("");
+  const ticks = [1950, 1980, 2000, 2026].map(y => `<span style="left:${pct(y).toFixed(2)}%">${y}</span>`).join("");
+  return `${rows}<div class="tl-axis">${ticks}</div><p class="note">Dot: publication year. Bar: the sample period the study used.</p>`;
+}
+function cardHTML(c) {
+  const tests = c.tests.map(t => `<div class="test"><p class="tname">${esc(t.claim || "")}</p>
+      <ul class="verdicts">${t.regions.map(r => `<li><b>${REG[r.region] || r.region}:</b> <span class="${verdictClass(r.verdict)}">${VERDICT_WORD[r.verdict] || r.verdict}</span>${r.estimate != null ? ` · ${F.diff(r.estimate)} (90%: ${F.diff(r.lo90)} to ${F.diff(r.hi90)})` : ""}${r.note ? ` <span class="note">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+  return `<article class="card study"><p class="k">${esc(ROLE[c.use[0]] || "")}${c.use.length > 1 ? ` · ${c.use.slice(1).map(u => ROLE[u]).join(" · ")}` : ""} · ${esc(c.chapter || "")}</p>
+    <h3>${esc(c.authors)} ${c.year || ""}</h3><p class="sub">${esc(c.title)}</p>
+    <p><b>Claim:</b> ${esc(c.claim)}</p><p><b>How we tested it:</b> ${esc(c.our_test)}</p>${tests || ""}
+    <p class="note">Source status: ${esc(c.citation_status)}${c.sample_period ? ` · sample ${esc(c.sample_period)}` : ""}</p></article>`;
+}
+function heatHTML(cells) {
+  const phases = [["Recovery", "Recovery"], ["Expansion", "Overheat"], ["Peak", "Stagflation"], ["Recession", "Reflation"]];
+  const assets = [["EQ", "Home equity"], ["BOND", "Government bonds"], ["COMM", "Commodities"], ["GOLD", "Gold"], ["ALT", "Global alternatives (unhedged)"], ["CASHRISK", "Cash versus risky assets"]];
+  const bondAsset = r => (r === "IN" ? "BD_L" : "BD_M");
+  return Object.keys(REG).map(r => {
+    const rows = phases.map(([shown, key]) => {
+      const tds = assets.map(([a, label]) => {
+        const asset = a === "BOND" ? bondAsset(r) : a;
+        const cell = cells.find(c => c.region === r && c.phase === key && c.asset === asset);
+        if (!cell) return `<td class="na">n/a</td>`;
+        const col = cell.lo90 > 0 ? "h-pos" : cell.hi90 < 0 ? "h-neg" : "h-grey";
+        const tip = `${shown}, ${label}: ${F.diff(cell.diff)} (90%: ${F.diff(cell.lo90)} to ${F.diff(cell.hi90)}); ${F.count(cell.n)} months, ${F.count(cell.spells)} separate spells; without 2008-09 and 2020: ${F.diff(cell.ex_crisis)}`;
+        return `<td class="${col}" title="${esc(tip)}">${F.diff(cell.diff)}</td>`;
+      }).join("");
+      return `<tr><th class="l">${shown}</th>${tds}</tr>`;
+    }).join("");
+    return `<h3>${REG[r]}</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Phase</th>${assets.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join("");
+}
+
+/* ============================================================================ TODAY */
+async function pageToday(el) {
+  const T = await J("today");
+  const r = T.regions[S.r];
+  const probs = ["Recovery", "Expansion", "Peak", "Recession"].map((k, i) => {
+    const key = ["Recovery", "Overheat", "Stagflation", "Reflation"][i];
+    return `<div class="bar-row"><span class="bl">${k}</span><div class="bar"><i style="width:${(r.probs[key] * 100).toFixed(1)}%"></i></div><span class="bv">${F.weight(r.probs[key])}</span></div>`;
+  }).join("");
+  const ind = r.indicators;
+  const ven = (x, f) => (x == null ? "not available" : f(x));
+  const vixLine = `Over 2006–2026, a rule that flags turbulence when the VIX is above ${F.count(25)} had the lowest forecast error for next-month turbulence in all three markets. In the United States that gap is clear against the human phase reading; in Europe and India it is clear against the regime model.`;
+  el.innerHTML = header("Today", "Signals as of 27 November 2026. Data cut-off 30 November 2026.") +
+    regionTabs("today") +
+    `<section class="sec"><div class="g2">
+       <div class="card"><h3>Economic phase</h3>
+         <p class="light">${esc(r.phase)}${r.phase_clock ? ` <span class="note">(${esc(r.phase_clock)} in the Investment Clock)</span>` : ""}</p>
+         ${r.stale ? `<p class="capnote">The growth and inflation readings for India are more than six months old, so today's phase reading is neutral. Probabilities are shown for completeness.</p>` : ""}
+         <p class="note">Confidence: ${confidenceWord(r.confidence)} (${F.weight(r.confidence)} for the most likely phase; "high" means at least ${F.share(60)}).</p>
+         <div class="bars">${probs}</div>
+       </div>
+       <div class="card"><h3>Turbulence</h3>
+         <p class="light">${F.weight(r.p_turb)} chance of a turbulent month next</p>
+         <p class="note">The turbulence probability comes from a regime model fitted to each country's own data. Current VIX: ${ven(r.vix, F.level)}.</p>
+         <p class="note">${esc(vixLine)}</p>
+       </div>
+     </div></section>
+     <section class="sec"><h2>Indicators</h2><div class="card"><table class="ind">
+       <tr><th class="l">Indicator</th><th>Reading</th><th class="l">What it tells you</th></tr>
+       <tr><td class="l">Yield curve, 10-year minus 3-month</td><td>${ven(ind.slope_3m, F.ratio)} points</td><td class="l">Flat or inverted curves have come before slowdowns (Harvey 1989).</td></tr>
+       <tr><td class="l">Yield curve, 10-year minus 2-year</td><td>${ven(ind.slope_2y, F.ratio)} points</td><td class="l">The same signal, using the two-year yield.</td></tr>
+       <tr><td class="l">Output gap, measured in real time</td><td>${ven(ind.gap, F.ratio)} percent</td><td class="l">How far output runs above (positive) or below trend. ${r.note_gap ? esc(r.note_gap) : ""}</td></tr>
+       <tr><td class="l">Taylor-rule gap</td><td>${ven(ind.taylor, F.ratio)} points</td><td class="l">Policy rate against what the Taylor rule suggests (Taylor 1993).</td></tr>
+       <tr><td class="l">Stock-bond correlation, 36 months</td><td>${ven(ind.stock_bond_corr, F.ratio)}</td><td class="l">Low or negative correlation means bonds still hedge stocks (Ilmanen 2003).</td></tr>
+     </table><p class="note">Not shown: a current CAPE valuation (its data stops in 2023 in the public series) and any output-gap series that is revised later.</p></div></section>`;
+}
+
+/* ============================================================================ AI */
+let AIMONTH = null;
+async function pageAI(el) {
+  const E = await J("engine");
+  const C = await J("charts");
+  window.CHARTS_HEAT = C.heat;
+  const log = E.log.filter(x => x.region === S.r);
+  if (!AIMONTH || !log.some(x => x.date === AIMONTH)) AIMONTH = log[log.length - 1].date;
+  const row = log.find(x => x.date === AIMONTH);
+  const tilt = E.tilts_balanced[S.r].find(x => x.date === AIMONTH);
+  const agree = E.agreement[S.r].find(x => x.date === AIMONTH);
+  const dr = row.drivers.map(d => `<li><b>${esc(d.label)}</b> ${d.coef >= 0 ? "pushes the score up" : "pushes the score down"} (${F.diff(d.coef)})<br><span class="note">${esc(d.meaning)}</span></li>`).join("");
+  const tiltRows = tilt ? ["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"].map(k => `<tr><td class="l">${ASSET_LABEL[k]}</td><td>${F.weight(tilt.ai[k])}</td></tr>`).join("") : "";
+  const dates = log.map(x => x.date);
+  const idx = dates.indexOf(AIMONTH);
+  el.innerHTML = header("How the AI decides", "For each month and country: the predicted ranking, the tilt it implies for a Balanced investor, whether the safety gate is open, and why.") +
+    regionTabs("ai") +
+    `<section class="sec"><div class="card"><div class="pills"><label>Month <select id="mon">${dates.map(d => `<option value="${d}" ${d === AIMONTH ? "selected" : ""}>${monthLabel(d)}</option>`).join("")}</select></label>
+       <span class="note">${idx + 1} of ${F.count(dates.length)}</span></div>
+       <div class="g3">
+         <div><h3>Predicted ranking</h3><p>${esc(row.ranking || "no ranking that month")}</p>
+           <p class="note">Phase that month: ${esc(row.phase || "not available")}.</p>
+           <p><b>Safety gate:</b> ${row.gate ? "open: the tilt is applied" : "closed: the strategic mix is held"}.</p>
+           <p><b>Model agreement:</b> ${agreementWord(agree && agree.agreement)} (${agree && agree.agreement != null ? F.ratio(agree.agreement) : "not available"}). Four models; this is display only and changes no result.</p></div>
+         <div><h3>Tilt, Balanced profile</h3><table class="ind">${tiltRows}</table></div>
+         <div><h3>Model explanation</h3>${dr ? `<ul class="plain">${dr}</ul>` : `<p class="note">No driver list for this month.</p>`}</div>
+       </div>
+       <div class="g2" style="margin-top:20px">
+         <div><h3>What it means economically</h3><p>${row.drivers.length ? esc(row.drivers[0].meaning) : "No driver to explain this month."}</p></div>
+         <div><h3>Historical evidence</h3>${historicalEvidence(row, S.r)}</div>
+       </div></div></section>
+     <section class="sec"><h2>Gate timeline</h2><div class="card"><div id="gate-plot" class="plot"></div></div></section>
+     <section class="sec"><h2>Rank skill against shuffled data</h2><div class="card"><div id="placebo-plot" class="plot"></div>
+       <p class="note">Each bar counts how many of the shuffled runs (per country) reached that average rank correlation. The vertical line is the real ranking.</p></div></section>
+     <section class="sec"><h2>Decision power by model</h2><div class="scroll">${decisionTable(E.ic)}</div></section>`;
+  el.querySelector("#mon").onchange = e => { AIMONTH = e.target.value; pageAI(el); };
+  const g = E.gate_monthly.filter(x => x.region === S.r || true);
+  const gx = g.filter(x => x.region === S.r).map(x => x.date);
+  const gy = g.filter(x => x.region === S.r).map(x => (x.gate ? 1 : 0));
+  plot("gate-plot", [{ x: gx, y: gy, type: "bar", marker: { color: "#2F6B9A" }, name: "Gate open" }],
+    { yaxis: { range: [0, 1], tickvals: [0, 1], ticktext: ["closed", "open"] }, showlegend: false });
+  const pr = E.placebo_runs.filter(x => x.region === S.r).map(x => x.ic);
+  const real = E.ic.filter(x => x.region === S.r && x.model === "ensemble")[0];
+  plot("placebo-plot", [{ x: pr, type: "histogram", marker: { color: "#B9C4D2" }, name: "Shuffled runs" }],
+    { shapes: real ? [{ type: "line", x0: real["mean rank IC"] || real.ic, x1: real["mean rank IC"] || real.ic, y0: 0, y1: 1, yref: "paper", line: { color: "#B45309", width: 2 } }] : [],
+      xaxis: { title: "Average rank correlation" }, yaxis: { title: "Runs" }, showlegend: false });
+}
+const PHASE_KEY = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" };
+const ASSET_KEY = { EQ: "EQ", BD: null, COMM: "COMM", GOLD: "GOLD", ALT: "ALT", CASH: null };
+function historicalEvidence(row, region) {
+  const first = (row.ranking || "").split(" > ")[0];
+  const cells = (window.CHARTS_HEAT || []);
+  const key = PHASE_KEY[row.phase];
+  const asset = first === "BD" ? (region === "IN" ? "BD_L" : "BD_M") : ASSET_KEY[first];
+  const cell = cells.find(c => c.region === region && c.phase === key && c.asset === asset);
+  if (!key || !cell) return `<p class="note">No matching phase and asset result for this month.</p>`;
+  return `<p>In ${esc(row.phase)} months, ${esc(ASSET_LABEL[first] || first)} did ${F.diff(cell.diff)} percentage points a month against its own average (90%: ${F.diff(cell.lo90)} to ${F.diff(cell.hi90)}), over ${F.count(cell.n)} months in ${F.count(cell.spells)} separate spells.</p>`;
+}
+function decisionTable(ic) {
+  const rows = ic.filter(x => x.region === S.r).map(x => `<tr><td class="l">${esc(x.model === "ensemble" ? "Combined (equal weight)" : x.model)}</td><td>${F.ratio(x.ic)}</td><td>${F.ratio(x.t)}</td><td>${F.count(x.months)}</td><td>${F.share(x.hit)}</td><td>${F.share(x.top_hit)}</td></tr>`).join("");
+  return `<table><thead><tr><th class="l">Model</th><th>Average rank correlation</th><th>Test value (t)</th><th>Months</th><th>Months with positive rank correlation</th><th>Top pick was the best asset</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ============================================================================ PLAN */
+const QUESTIONS = [
+  ["Which is your home market?", ["United States", "Euro area", "India"], null],
+  ["What is your investment horizon?", ["Less than 3 years", "3 to 5 years", "5 to 10 years", "More than 10 years"], [1, 2, 3, 4]],
+  ["If your portfolio fell by 20% over a few months, what would you do?", ["Sell all holdings", "Reduce my exposure", "Hold my positions", "Invest more"], [1, 2, 3, 4]],
+  ["How much of this portfolio do you expect to withdraw within three years?", ["More than half", "Between a quarter and a half", "Less than a quarter", "None"], [1, 2, 3, 4]],
+  ["How would you describe your investment experience?", ["No prior experience", "Deposits and mutual funds", "Direct holdings of equities and bonds", "Active investing through several market cycles"], [1, 2, 3, 4]],
+  ["What is the largest one-year decline you could tolerate?", ["Up to 12%", "Up to 22%", "Up to 32%", "Up to 42%"], [1, 2, 3, 4]],
+  ["How much might you need from this portfolio within one year?", ["None, or under 10%", "10 to 25%", "More than 25%"], null],
+  ["Do you need this portfolio to pay you a regular income?", ["No", "Some", "Yes, regularly"], null],
+];
+let ANS = {};
+const PROFILE_LINE = {
+  Conservative: "You put protecting capital first and accept slower growth for smaller falls.",
+  Balanced: "You accept moderate falls in exchange for steadier long-run growth.",
+  Growth: "You accept deeper falls in exchange for higher long-run growth.",
+  Aggressive: "You accept large falls in pursuit of the highest long-run growth.",
+};
+function scorePlan(a) {
+  // Same scoring as the v3 questionnaire (DECISIONS D74): total of the five scores, then the tolerable-decline cap.
+  const total = [a[1], a[2], a[3], a[4], a[5]].reduce((x, y) => x + y, 0);
+  const byTotal = total <= 8 ? 0 : total <= 12 ? 1 : total <= 16 ? 2 : 3;
+  const cap = a[5] - 1;
+  let idx = Math.min(byTotal, cap);
+  const liq = a[6];
+  if (liq === 1) idx = Math.min(idx, 1);
+  if (liq === 2) idx = Math.min(idx, 0);
+  return { profile: PROFILES[idx], capped: idx < byTotal, liquidityCapped: liq > 0 };
+}
+async function pagePlan(el) {
+  const I = await J("ips");
+  const T = await J("today");
+  const E = await J("engine");
+  const answered = Object.keys(ANS).length;
+  const q = QUESTIONS.map((qq, i) => {
+    const opts = qq[1].map((o, j) => `<button class="${ANS[i] === j ? "on" : ""}" data-q="${i}" data-a="${j}">${esc(o)}</button>`).join("");
+    return `<div class="card q"><p class="tname">${esc(qq[0])}</p><div class="chips">${opts}</div></div>`;
+  }).join("");
+  let result = `<p class="note">Answer every question to see your plan.</p>`;
+  if (answered === QUESTIONS.length) {
+    const scores = [...Array(QUESTIONS.length).keys()].map(i => ANS[i]);
+    const score = scorePlan([0, scores[1] + 1, scores[2] + 1, scores[3] + 1, scores[4] + 1, scores[5] + 1, scores[6]]);
+    const region = Object.keys(REG)[ANS[0]];
+    const p = score.profile;
+    const rd = I.regions[region];
+    const pdata = rd.profiles[p];
+    const today = T.regions[region];
+    const gate = rd.gate_open;
+    const agreeToday = E.agreement[region].slice(-1)[0].agreement;
+    const confW = today.confidence;
+    const clockWord = confW >= 0.6 ? "full" : "reduced";
+    const aiWord = !gate ? "none" : (agreeToday != null && agreeToday >= 0.5 ? "full" : "reduced");
+    const pr = I.profiles[p];
+    const horizon = scores[1] === 0 ? "3 years or less: the tactical view matters most" : scores[1] === 3 ? "10 years or more: the strategic mix matters most" : "3 to 10 years: both the strategic mix and the tilt matter";
+    const hist = pdata.history["Buy-and-hold"] || {};
+    const warn = pr.maxdd * 0.75;
+    const seg = a => `<tr><td class="l">${ASSET_LABEL[a]}</td><td>${F.weight(pdata.saa[a])}</td><td>${F.weight(pdata.clock[a])}</td><td>${F.weight(pdata.ai[a])}</td></tr>`;
+    const claims = rd.claims.map(c => `<li>${esc(c.phase)} phase: ${VERDICT_WORD[c.verdict]}${c.switched_off_today ? " (the tilt is switched off today)" : ""}</li>`).join("");
+    result = `<section class="sec"><div class="card"><h3>Growth of 1 over 2006–2026, ${REG[region]}, ${esc(p)} profile</h3><div id="wealth-plot" class="plot" style="height:380px"></div>
+      <p class="note">Monthly, net of costs. Lines are the strategies on this site; the strategic mix is the starting point for every profile.</p></div></section>
+      <section class="sec"><div class="g2">
+      <div class="card"><h3>Your profile: ${esc(p)}</h3>
+        <p>${esc(PROFILE_LINE[p])}</p>
+        <p>Maximum loss limit: ${F.pct(pr.maxdd)}. Ideal range for equity: ${F.share(pr.eq[0])} to ${F.share(pr.eq[1])}. Tilt band: ±${F.share(pr.band)}.</p>
+        ${score.capped ? `<p class="note">Your answers would have placed you higher; the tolerable-decline answer caps the profile.</p>` : ""}
+        ${score.liquidityCapped ? `<p class="note">Your need for cash within one year caps the profile.</p>` : ""}
+        <p class="note">Horizon: ${esc(horizon)}.</p>
+      </div>
+      <div class="card"><h3>Drawdown monitor</h3>
+        <table class="ind"><tr><th class="l">State</th><th class="l">Meaning</th></tr>
+        <tr><td class="l">Normal</td><td class="l">Losses from the peak are smaller than ${F.pct(warn)}.</td></tr>
+        <tr><td class="l">Warning</td><td class="l">Losses reach ${F.pct(warn)} (${F.share(75)} of the limit).</td></tr>
+        <tr><td class="l">Breach</td><td class="l">Losses reach ${F.pct(pr.maxdd)} (the limit).</td></tr></table>
+        <p class="note">This is a risk-monitoring threshold, not a guarantee. Your live state needs your holdings, which this site does not see.</p>
+        <p><b>History for this profile in this country:</b> the strategic mix's worst drawdown was ${F.pct(hist.maxdd)}, and it breached the limit in ${F.share(hist.breach)} of months.</p>
+      </div></div></section>
+      <section class="sec"><h2>Your mix</h2><div class="scroll"><table class="ind">
+        <tr><th class="l">Asset</th><th>Strategic mix</th><th>Today, Clock rules</th><th>Today, AI with safety gate</th></tr>
+        ${["EQ", "BD", "COMM", "GOLD", "ALT", "CASH"].map(seg).join("")}</table>
+        <p class="note">Conviction, from frozen states only: Clock tilt ${esc(clockWord)} (phase confidence ${confidenceWord(confW)}). AI tilt ${esc(aiWord)} (safety gate ${gate ? "open" : "closed"}; model agreement ${agreementWord(agreeToday)}).</p></div>
+        <div class="card"><h3>Why the tilt</h3><p>Claims behind the phase tilt, for ${REG[region]}:</p><ul class="plain">${claims}</ul></div></section>`;
+  }
+  el.innerHTML = header("Your plan", "Answer the questions and see a strategic mix, today's tilt and the monitoring thresholds for your profile. Educational, not investment advice.") +
+    `<div class="g2">${q}</div><section class="sec">${result}</section>`;
+  if (answered === QUESTIONS.length) {
+    const C = await J("charts");
+    const reg = Object.keys(REG)[ANS[0]], p = PROFILES.includes(S.p) ? S.p : "Balanced";
+    const sets = C.wealth[`${reg}|${p}`];
+    if (sets) {
+      const traces = Object.keys(sets).map(name => ({ type: "scatter", mode: "lines", name, x: sets[name].months, y: sets[name].wealth }));
+      setTimeout(() => plot("wealth-plot", traces, { yaxis: { title: "Growth of 1" }, xaxis: { type: "date" } }), 0);
+    }
+  }
+  el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { ANS[+b.dataset.q] = +b.dataset.a; pagePlan(el); });
+}
+
+/* ============================================================================ METHODS */
+async function pageMethods(el) {
+  const M = await J("methods");
+  const timeline = `<svg viewBox="0 0 960 150" class="timeline-svg" role="img" aria-label="Timeline from data cut-off to holding month">
+    <g font-family="Inter, sans-serif" font-size="13">
+      <rect x="10" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="95" y="56" text-anchor="middle">Data cut-off</text><text x="95" y="76" text-anchor="middle">each series as known that day</text>
+      <rect x="205" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="290" y="56" text-anchor="middle">Decision date</text><text x="290" y="76" text-anchor="middle">second-to-last trading day</text>
+      <rect x="400" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="485" y="56" text-anchor="middle">Trade at close</text><text x="485" y="76" text-anchor="middle">last trading day of the month</text>
+      <rect x="595" y="30" width="170" height="60" rx="10" fill="#E3EAF4"/><text x="680" y="56" text-anchor="middle">Holding month</text><text x="680" y="76" text-anchor="middle">the next calendar month</text>
+      <rect x="790" y="30" width="160" height="60" rx="10" fill="#E3EAF4"/><text x="870" y="56" text-anchor="middle">Next decision</text><text x="870" y="76" text-anchor="middle">the holding month is known</text>
+      <line x1="180" y1="60" x2="205" y2="60" stroke="#2F6B9A" stroke-width="2"/><line x1="375" y1="60" x2="400" y2="60" stroke="#2F6B9A" stroke-width="2"/>
+      <line x1="570" y1="60" x2="595" y2="60" stroke="#2F6B9A" stroke-width="2"/><line x1="765" y1="60" x2="790" y2="60" stroke="#2F6B9A" stroke-width="2"/>
+      <text x="10" y="120" font-size="12">Publication lags: monthly releases one month, quarterly releases two months, surveys on their release date. A figure is used only once its release date has passed.</text>
+    </g></svg>`;
+  const vint = `<div class="scroll"><table class="ind"><tr><th class="l">Country</th><th class="l">Series type</th><th class="l">Examples</th></tr>
+    <tr><td class="l">United States</td><td class="l">First release, from the St. Louis Fed vintage archive</td><td class="l">GDP, prices, payrolls, unemployment, industrial output, the Chicago activity index</td></tr>
+    <tr><td class="l">Euro area</td><td class="l">Latest vintage, with publication lags applied</td><td class="l">Economic sentiment, industry confidence, inflation, GDP (Eurostat)</td></tr>
+    <tr><td class="l">India</td><td class="l">Latest vintage, with publication lags applied</td><td class="l">Industrial production and prices (IMF), leading indicator (OECD)</td></tr></table></div>
+    <p class="note">For the euro area and India, a figure revised later is used in its revised form. That is a real look-ahead risk, stated plainly.</p>`;
+  const strat = `<div class="scroll"><table class="ind"><tr><th class="l">Name on this site</th><th class="l">What it is</th></tr>${M.strategies.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</table></div>`;
+  const phases = `<div class="scroll"><table class="ind"><tr><th class="l">Phase on this site</th><th class="l">Investment Clock term</th></tr>${M.phases.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.clock)}</td></tr>`).join("")}</table></div>`;
+  el.innerHTML = header("Methods and limits", "How the numbers were made, what is a proxy, and what the site cannot tell you.") +
+    `<p class="note">${esc(M.footnote)}</p>` +
+    `<section class="sec"><h2>Information and trading timeline</h2><div class="card">${timeline}</div></section>
+     <section class="sec"><h2>Where each macro series comes from</h2><div class="card">${vint}</div></section>
+     <section class="sec"><h2>Proxies</h2><div class="card"><ul class="plain">
+       <li>India's output gap is the leading-indicator deviation from its 36-month average, a proxy.</li>
+       <li>India's Taylor-rule gap uses that proxy and the inflation series, which is stale in recent months.</li>
+       <li>India has one cash line, the 3-month interbank rate; the 10-year G-Sec index is the bond line.</li>
+       <li>Euro-area output gap is measured in real time from quarterly GDP; the leading indicator covers four large economies.</li>
+       <li>Government bond returns for Germany are built from yields (2y, 5y, 10y).</li>
+     </ul></div></section>
+     <section class="sec"><h2>Names on this site</h2><div class="g2"><div>${strat}</div><div>${phases}</div></div></section>
+     <section class="sec"><div class="card"><h3>Limits</h3><ul class="plain">
+       <li>All results are over one 20-year period and three countries. A null result is a valid result.</li>
+       <li>The safety gate, the Clock tilts and the AI ranking are switched on by rules fixed before the results; they are not tuned.</li>
+       <li>Deflated Sharpe ratios correct for the number of variants tried; none of the new strategies clears the threshold.</li>
+       <li>Educational, not investment advice. Past performance does not predict future results.</li>
+     </ul></div></section>`;
+}
+
+/* ============================================================================ ROUTER */
+const PAGE_FN = { home: pageHome, research: pageResearch, today: pageToday, ai: pageAI, plan: pagePlan, methods: pageMethods };
+async function render() {
+  const page = currentPage();
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
+  const el = document.getElementById("page");
+  el.innerHTML = `<div class="loading">Loading…</div>`;
+  try {
+    await PAGE_FN[page](el);
+    document.getElementById("status").textContent = "Data cut-off 30 Nov 2026";
+  } catch (e) {
+    el.innerHTML = `<p class="capnote">Something did not load (${esc(e.message)}). Please reload.</p>`;
+    document.getElementById("status").textContent = "Error";
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", render);
+window.addEventListener("load", render);

@@ -1,0 +1,99 @@
+{
+ "footnote": "India stale-month fix: a corrected run zeroes the Clock tilt in months where India's growth or inflation reading is stale. It changes India's Balanced Clock Sharpe only in the fourth decimal (0.33975 to 0.33976). The frozen numbers are the ones shown; the corrected outputs are kept separately.",
+ "strategies": [
+  {
+   "name": "Strategic mix (rebalanced monthly)",
+   "what": "The frozen starting mix for each profile, held with a monthly rebalance."
+  },
+  {
+   "name": "Output-gap cycle rules",
+   "what": "Asset weights set by the output-gap phase, the earlier human-rules strategy."
+  },
+  {
+   "name": "AI model (earlier version)",
+   "what": "The earlier AI model, frozen; it is not re-run here."
+  },
+  {
+   "name": "Clock rules",
+   "what": "Tilts set by the Investment Clock phase, switched off where its claim fails."
+  },
+  {
+   "name": "AI ranking, always on",
+   "what": "Tilts set by the AI ranking every month."
+  },
+  {
+   "name": "AI ranking, with safety gate",
+   "what": "The AI ranking, applied only when the safety gate is open."
+  },
+  {
+   "name": "Perfect foresight (upper bound)",
+   "what": "Clock rules with next month's phase known in advance. Never investable."
+  },
+  {
+   "name": "Half foresight (upper bound)",
+   "what": "Perfect foresight in a random half of months. Never investable."
+  },
+  {
+   "name": "60/40",
+   "what": "Sixty percent equity and forty percent government bonds."
+  },
+  {
+   "name": "Diversified 60/20",
+   "what": "Sixty percent equity, twenty percent bonds, and five percent each of commodities, gold, alternatives and cash."
+  },
+  {
+   "name": "Permanent Portfolio (Browne)",
+   "what": "A quarter each in equity, long bonds, gold and cash."
+  },
+  {
+   "name": "All Weather (Bridgewater-style)",
+   "what": "Equal risk across the four phases, with borrowing allowed."
+  },
+  {
+   "name": "1/N",
+   "what": "Equal weight across the asset classes."
+  },
+  {
+   "name": "Risk parity",
+   "what": "Equal risk contribution from each asset class."
+  }
+ ],
+ "assets": [
+  {
+   "name": "Home equity"
+  },
+  {
+   "name": "Government bonds"
+  },
+  {
+   "name": "Commodities"
+  },
+  {
+   "name": "Gold"
+  },
+  {
+   "name": "Alternatives"
+  },
+  {
+   "name": "Cash"
+  }
+ ],
+ "phases": [
+  {
+   "name": "Recovery",
+   "clock": "Recovery"
+  },
+  {
+   "name": "Expansion",
+   "clock": "Overheat"
+  },
+  {
+   "name": "Peak",
+   "clock": "Stagflation"
+  },
+  {
+   "name": "Recession",
+   "clock": "Reflation"
+  }
+ ]
+}

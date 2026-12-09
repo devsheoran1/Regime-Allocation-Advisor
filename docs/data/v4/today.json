@@ -1,0 +1,77 @@
+{
+ "signals_as_of": "2026-11-27",
+ "regions": {
+  "US": {
+   "name": "United States",
+   "phase": "Expansion",
+   "phase_clock": "Overheat",
+   "label": "Overheat",
+   "probs": {
+    "Recovery": 0.194359,
+    "Overheat": 0.410357,
+    "Stagflation": 0.268238,
+    "Reflation": 0.127046
+   },
+   "confidence": 0.410357,
+   "stale": false,
+   "p_turb": 0.639136,
+   "vix": 23.809999,
+   "indicators": {
+    "slope_3m": 0.59,
+    "slope_2y": 0.25,
+    "gap": 0.776938,
+    "taylor": -1.227113,
+    "stock_bond_corr": 0.303609
+   },
+   "note_gap": ""
+  },
+  "EU": {
+   "name": "Euro area",
+   "phase": "Peak",
+   "phase_clock": "Stagflation",
+   "label": "Stagflation",
+   "probs": {
+    "Recovery": 0.162445,
+    "Overheat": 0.26836,
+    "Stagflation": 0.354566,
+    "Reflation": 0.214629
+   },
+   "confidence": 0.354566,
+   "stale": false,
+   "p_turb": 0.548917,
+   "vix": 23.809999,
+   "indicators": {
+    "slope_3m": 0.724955,
+    "slope_2y": 0.28,
+    "gap": 1.695653,
+    "taylor": -2.097826,
+    "stock_bond_corr": 0.465517
+   },
+   "note_gap": ""
+  },
+  "IN": {
+   "name": "India",
+   "phase": "Neutral (stale data)",
+   "phase_clock": "",
+   "label": "Neutral",
+   "probs": {
+    "Recovery": 0.25,
+    "Overheat": 0.25,
+    "Stagflation": 0.25,
+    "Reflation": 0.25
+   },
+   "confidence": 0.25,
+   "stale": true,
+   "p_turb": 0.00385,
+   "vix": 23.809999,
+   "indicators": {
+    "slope_3m": 2.1,
+    "slope_2y": null,
+    "gap": 2.073598,
+    "taylor": null,
+    "stock_bond_corr": null
+   },
+   "note_gap": "Leading-indicator proxy (OECD), labelled as a proxy in the methods"
+  }
+ }
+}
