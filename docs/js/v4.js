@@ -166,11 +166,12 @@ async function pageHome(el) {
     legend: { orientation: "h", y: -0.28 }, margin: { l: 56, r: 16, t: 16, b: 96 } }), 0);
   el.innerHTML = `
     <section class="hero compact">
+      <div class="hero-grid"><div>
       <p class="eyebrow">2006–2026 · United States, Europe and India</p>
       <h1>What 20 years of data says</h1>
-      <p class="lead">Most claims about the classic allocation frameworks hold only in part, and an AI model adds little so far. The strongest result is protection in falling markets, not extra return.</p>
+      <p class="lead">Most claims about the classic allocation frameworks hold only in part, and an AI model adds little so far. The strongest result is protection in falling markets, not extra return.</p></div>
       <div class="chips-row"><span class="stat"><b>${F.count(nClaims)}</b> claims tested</span><span class="stat"><b>${F.count(nHold)}</b> hold</span>
-        <span class="stat">Perfect foresight adds at most <b>${F.pct(hi)}</b> a year</span></div>
+        <span class="stat">Perfect foresight adds at most <b>${F.pct(hi)}</b> a year</span></div></div>
       <div class="actions"><a class="btn" href="#plan">Build your plan</a><a class="btn alt" href="#research">Explore the research</a></div>
     </section>
     <section class="sec tight"><h2>Three frameworks, and how they fared</h2><div class="g3 fwgrid">${fwCards}</div>
@@ -812,6 +813,7 @@ async function render() {
   const page = currentPage();
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
   const el = document.getElementById("page");
+  el.dataset.page = page;
   el.innerHTML = `<div class="loading">Loading…</div>`;
   try {
     GLOSS = (await J("methods")).strategies;
