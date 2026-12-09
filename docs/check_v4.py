@@ -9,12 +9,14 @@ Serves docs/ on a local port and checks, for every page at six screen sizes (SIZ
   * every number on screen is a formatted string produced by format.js (window.FMT_LOG), or a date,
     a year or a fixed method constant (confidence levels, window lengths) from the whitelist below;
   * no internal labels on screen (report codes, table names, model ids, checkpoint codes).
-Screenshots go to outputs/v3/figures/check_v4/<page>_<width>x<height>.png. Exit 1 on any failure.
+Screenshots go to outputs/v3/figures/check_v4/<page>_<width>x<height>.png; the 1440x900 ones are also copied to
+outputs/v3/figures/dashboard_v4_<page>_1440.png, the fallback pictures for the demo. Exit 1 on any failure.
 """
 import functools
 import http.server
 import json
 import re
+import shutil
 import sys
 import threading
 from pathlib import Path
@@ -134,6 +136,8 @@ def main():
                     if not gaps or max(gaps) > 2:
                         fails.append(f"{tag}: finding rows do not line up: {gaps}")
                 page.screenshot(path=str(SHOTS / f"{name}_{w}x{h}.png"), full_page=True)
+                if (w, h) == (1440, 900):
+                    shutil.copy(SHOTS / f"{name}_{w}x{h}.png", FIG / f"dashboard_v4_{name}_{w}.png")
                 report.append(f"{tag}: {len(tokens)} numbers checked, {len(fmt)} formatted strings")
             page.close()
         # profile and region switches on the plan and AI pages
@@ -152,7 +156,18 @@ def main():
         page.wait_for_timeout(800)
         if "Edit profile" not in page.inner_text("#page"):
             fails.append("plan: answering every question did not show a profile")
-        page.screenshot(path=str(SHOTS / "plan_done_1280x800.png"), full_page=True)
+        for w, h in SIZES:
+            page.set_viewport_size({"width": w, "height": h})
+            page.wait_for_timeout(500)
+            if page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") > 2:
+                fails.append(f"plan with answers {w}x{h}: horizontal scroll")
+            layout = page.evaluate(LAYOUT_JS)
+            if layout:
+                fails.append(f"plan with answers {w}x{h}: layout: {layout[:6]}")
+            page.screenshot(path=str(SHOTS / f"plan_done_{w}x{h}.png"), full_page=True)
+            if (w, h) == (1440, 900):
+                shutil.copy(SHOTS / f"plan_done_{w}x{h}.png", FIG / f"dashboard_v4_plan_done_{w}.png")
+        page.set_viewport_size({"width": 1280, "height": 800})
         if page.query_selector_all("#wealth-plot .main-svg") == []:
             fails.append("plan: the growth chart did not draw")
         # explorer click, Today slider and phase-explorer text must also be free of internal labels

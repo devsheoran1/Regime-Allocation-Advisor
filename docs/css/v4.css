@@ -312,3 +312,4 @@ table.mix th,table.mix td{overflow-wrap:anywhere}
 .gstate.open{color:#1a7f37;background:#e6f4ea;border-color:#b7dfc3}
 .gstate.closed{color:#57606a;background:#eef0f2;border-color:#d0d7de}
 .greason{margin-top:10px}
+@media (max-width:640px){table.mix col:first-child{width:31%}}
