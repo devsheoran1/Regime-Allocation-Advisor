@@ -90,6 +90,11 @@ def public_text(s):
     return out[:1].upper() + out[1:] if out else out
 
 
+# the four growth and inflation phases a study's claim can be about, and the grid asset the claim names.
+# Output-gap claims ("OG cycle: ...") use their own stages and are deliberately not mapped onto these.
+PHASE_CLAIMS = {"Recovery": "EQ", "Expansion": "COMM", "Peak": "CASHRISK", "Recession": "BOND"}
+
+
 def research_public():
     cards = json.loads((DOCS / "data" / "research_cards.json").read_text())
     for c in cards["cards"]:
@@ -98,10 +103,14 @@ def research_public():
                 c[k] = public_text(c[k])
         for t in c.get("tests", []):
             t["claim"] = public_text(t.get("claim", ""))
+            head = t["claim"].split(":")[0]
+            if head in PHASE_CLAIMS:
+                t["phase"], t["asset"] = head, PHASE_CLAIMS[head]
             for r in t.get("regions", []):
                 r["note"] = public_text(r.get("note", ""))
                 r["row"] = ""
                 r["table"] = ""
+        c["phases"] = [p for p in PHASE_CLAIMS if any(t.get("phase") == p for t in c.get("tests", []))]
     cards["label"] = ""
     cards["note"] = ""
     return cards

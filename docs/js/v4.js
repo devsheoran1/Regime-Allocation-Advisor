@@ -214,12 +214,12 @@ const ROLE_LABEL = { F: "Feeds the AI model", G: "Safety rule", S: "Strategy or 
 const REGION_TEST = { US: /\bUS\b/i, Europe: /europe|euro/i, India: /india/i, global: /global|developed|g7/i };
 const REGION_LABEL = { US: "United States", Europe: "Europe", India: "India", global: "Global" };
 const ASSET_TEST = { Stocks: /stock|equit/i, Bonds: /bond|rates/i, Commodities: /commodit/i, Gold: /gold/i, "Multi-asset": /multi|all assets|asset classes|alternatives/i };
-let FILTER = { role: "", region: "", asset: "" };
+let FILTER = { role: "", region: "", asset: "", phase: "" };
 const REGION_CODE = { US: "US", Europe: "EU", India: "IN" };
 const NO_RESULT = ["not tested", "not built", "context only", "pending"];
 // a study counts for a country if its authors studied it or we have a result of our own there
 const inCountry = (c, k) => REGION_TEST[k].test(c.markets || "") || (!!REGION_CODE[k] && c.tests.some(t => t.regions.some(r => r.region === REGION_CODE[k] && !NO_RESULT.includes(r.verdict))));
-const matchCard = (c, f) => (!f.role || c.use.includes(f.role)) && (!f.region || inCountry(c, f.region)) &&
+const matchCard = (c, f) => (!f.phase || c.phases.includes(f.phase)) && (!f.role || c.use.includes(f.role)) && (!f.region || inCountry(c, f.region)) &&
   (!f.asset || ASSET_TEST[f.asset].test(c.asset_classes || ""));
 async function pageResearch(el) {
   const R = await J("research");
@@ -228,7 +228,7 @@ async function pageResearch(el) {
   const fwSel = FWL.find(f => f.id === S.fw);
   const base = R.cards.filter(c => !fwSel || fwSel.cards.includes(c.id));
   const cards = base.filter(c => matchCard(c, FILTER));
-  const assetOff = FILTER.region && !base.some(c => matchCard(c, { role: "", region: FILTER.region, asset: "" }) && Object.values(ASSET_TEST).some(t => t.test(c.asset_classes || "")));
+  const assetOff = FILTER.region && !base.some(c => matchCard(c, { role: "", region: FILTER.region, asset: "", phase: "" }) && Object.values(ASSET_TEST).some(t => t.test(c.asset_classes || "")));
   const chips = (key, items, labels) => `<span class="seg">${items.map(v => {
     const would = base.some(c => matchCard(c, Object.assign({}, FILTER, { [key]: v })));
     const off = (key === "asset" && assetOff) || (!would && FILTER[key] !== v);
@@ -248,17 +248,19 @@ async function pageResearch(el) {
            <p><b>Country</b></p>${chips("region", Object.keys(REGION_LABEL), REGION_LABEL)}
            <p><b>Asset class</b></p>${chips("asset", Object.keys(ASSET_TEST), null)}
            <p><b>How the study is used</b></p>${chips("role", ["F", "G", "S", "T", "C"], ROLE_LABEL)}
+           <p><b>Phase</b></p>${phasePicker(base)}
          </div>
          <h2 class="count">Studies (${F.count(cards.length)})</h2>
          <div class="slist">${cards.map(c => `<button type="button" class="srow ${c.id === STUDY_SEL ? "on" : ""}" data-s="${esc(c.id)}"><b>${esc(c.authors.split(",")[0])} ${c.year || ""}</b><span>${esc(c.title)}</span></button>`).join("")}</div>
        </div>
        <div class="pane-r" id="study"></div>
      </div>
-     <section class="sec"><h2>Phase explorer</h2><p class="sub">Pick a phase to see, for each country, the asset with the best average month in that phase.</p>${explorerHTML(H.heat)}</section>
-     <section class="sec"><h2>Timeline</h2><div class="card timeline">${timelineHTML(cards)}</div></section>
-     <section class="sec"><h2>Phase by asset, by country</h2><p class="heat-sub">How each asset did in the month after each phase was identified (return above cash, % a month, versus the asset's usual average)</p>
+     <section class="sec evidence"><h2>Evidence by phase</h2>
+       <p class="heat-sub">How each asset did in the month after each phase was identified (return above cash, % a month, versus the asset's usual average).</p>
+       ${stripHTML(H.heat, R.cards)}
        <p class="sub">Green: the 90% range is above zero. Red: below zero. Grey: not statistically clear. Hover any cell for the detail.</p>
-       ${heatHTML(H.heat)}</section>`;
+       ${heatHTML(H.heat)}</section>
+     <section class="sec"><h2>Timeline</h2><div class="card timeline">${timelineHTML(cards)}</div></section>`;
   const showStudy = () => {
     const box = el.querySelector("#study"), c = cards.find(x => x.id === STUDY_SEL);
     box.innerHTML = c ? cardHTML(c) : `<p class="note">No study matches these filters.</p>`;
@@ -276,26 +278,33 @@ async function pageResearch(el) {
     FILTER[key] = FILTER[key] === v ? "" : v;
     pageResearch(el).then(() => { decorate(el); window.scrollTo(0, y); });
   });
-  el.querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { const y = window.scrollY; PHASE_SEL = b.dataset.ph; pageResearch(el).then(() => { decorate(el); window.scrollTo(0, y); }); });
 }
 let STUDY_SEL = "";
-let PHASE_SEL = "";
-const QUAD_POS = [["Peak", "Stagflation"], ["Expansion", "Overheat"], ["Recession", "Reflation"], ["Recovery", "Recovery"]];   // top-left, top-right, bottom-left, bottom-right
-function explorerHTML(cells) {
-  const grid = QUAD_POS.map(([n]) => `<button class="quad ${PHASE_SEL === n ? "on" : ""}" data-ph="${n}">${n}</button>`).join("");
-  let detail = `<p class="note">Choose a phase.</p>`;
-  const sel = QUAD_POS.find(q => q[0] === PHASE_SEL);
-  if (sel) {
-    const rows = REGIONSEQ().map(r => {
-      const cs = cells.filter(c => c.asset === (r === "IN" ? "BD_L" : "BD_M") || ["EQ", "COMM", "GOLD", "ALT"].includes(c.asset)).filter(c => c.region === r && c.phase === sel[1] && c.diff != null);
-      if (!cs.length) return `<div class="frow"><span class="cn">${REG[r]}</span><span class="muted">no result</span></div>`;
-      const b = cs.reduce((m, c) => (c.diff > m.diff ? c : m));
-      const nm = { EQ: "Home equity", BD_M: "Government bonds", BD_L: "Government bonds", COMM: "Commodities", GOLD: "Gold", ALT: "Global alternatives (unhedged)" }[b.asset] || b.asset;
-      return `<div class="frow"><span class="cn">${REG[r]}</span><b>${nm}</b>${pill(b.lo90 > 0 ? "clear" : "unclear")}<span>${F.month(b.diff)} vs usual</span><span class="muted">range ${F.range(b.lo90, b.hi90)}</span></div>`;
-    }).join("");
-    detail = `<div class="frows">${rows}</div><p class="note">From the phase-by-asset table below. "Clear" means the 90% range is above zero. <a href="#research?fw=clock">Studies on the Investment Clock</a>.</p>`;
-  }
-  return `<div class="card explorer"><div class="quadgrid">${grid}</div><div>${detail}</div></div>`;
+const PHASE_GRID = ["Recovery", "Expansion", "Recession", "Peak"];   // top-left, top-right, bottom-left, bottom-right
+const PHASE_HEAT = { Recovery: "Recovery", Expansion: "Overheat", Peak: "Stagflation", Recession: "Reflation" };
+const GRID_ASSETS = [["EQ", "Home equity"], ["BOND", "Government bonds"], ["COMM", "Commodities"], ["GOLD", "Gold"], ["ALT", "Global alternatives (unhedged)"], ["CASHRISK", "Cash versus risky assets"]];
+const heatCell = (cells, r, phase, a) => cells.find(c => c.region === r && c.phase === PHASE_HEAT[phase] && c.asset === (a === "BOND" ? (r === "IN" ? "BD_L" : "BD_M") : a));
+function phasePicker(base) {
+  const quad = p => {
+    const off = FILTER.phase !== p && !base.some(c => matchCard(c, Object.assign({}, FILTER, { phase: p })));
+    return `<button type="button" class="quad q-${p} ${FILTER.phase === p ? "on" : ""}" data-f="phase" data-v="${p}" aria-pressed="${FILTER.phase === p}" ${off ? `disabled title="No studies for this combination"` : ""}>${p}</button>`;
+  };
+  const [a, b, c, d] = PHASE_GRID.map(quad);
+  return `<div class="quadgrid"><span></span><span class="ax">Inflation ↓</span><span class="ax">Inflation ↑</span>
+    <span class="ax">Growth ↑</span>${a}${b}<span class="ax">Growth ↓</span>${c}${d}</div>`;
+}
+function stripHTML(cells, cards) {
+  const p = FILTER.phase;
+  if (!p) return `<p class="strip-empty">Pick a phase on the left to see which asset did best there.</p>`;
+  const tests = cards.flatMap(c => c.tests).filter(t => t.phase === p);
+  return `<div class="g3 strip">${REGIONSEQ().map(r => {
+    const best = GRID_ASSETS.map(([a, label]) => ({ a, label, c: heatCell(cells, r, p, a) })).filter(x => x.c && x.c.diff != null)
+      .reduce((m, x) => (!m || x.c.diff > m.c.diff ? x : m), null);
+    if (!best) return `<article class="card"><h3>${REG[r]}</h3><p class="note">No result.</p></article>`;
+    const v = tests.filter(t => t.asset === best.a).flatMap(t => t.regions).find(x => x.region === r && PILL[x.verdict]);
+    return `<article class="card"><h3>${REG[r]}</h3><p class="best">${best.label}</p><p class="num">${F.month(best.c.diff)} vs usual</p>
+      <p class="rng">range ${F.range(best.c.lo90, best.c.hi90)}</p><p class="vd">${v ? pill(v.verdict) : `<span class="muted">No framework claim for this asset</span>`}</p></article>`;
+  }).join("")}</div>`;
 }
 function timelineHTML(cards) {
   const x0 = 1920, x1 = 2026, pct = y => ((Math.min(Math.max(y, x0), x1) - x0) / (x1 - x0)) * 100;
@@ -326,23 +335,21 @@ function cardHTML(c) {
     <p class="note">Source status: ${esc(c.citation_status)}</p></article>`;
 }
 function heatHTML(cells) {
-  const phases = [["Recovery", "Recovery"], ["Expansion", "Overheat"], ["Peak", "Stagflation"], ["Recession", "Reflation"]];
-  const assets = [["EQ", "Home equity"], ["BOND", "Government bonds"], ["COMM", "Commodities"], ["GOLD", "Gold"], ["ALT", "Global alternatives (unhedged)"], ["CASHRISK", "Cash versus risky assets"]];
-  const bondAsset = r => (r === "IN" ? "BD_L" : "BD_M");
+  const mark = p => (!FILTER.phase ? "" : FILTER.phase === p ? "ph-on" : "ph-off");
+  const phases = ["Recovery", "Expansion", "Peak", "Recession"];
   return Object.keys(REG).map(r => {
-    const rows = phases.map(([shown, key]) => {
-      const tds = assets.map(([a, label]) => {
-        const asset = a === "BOND" ? bondAsset(r) : a;
-        const cell = cells.find(c => c.region === r && c.phase === key && c.asset === asset);
-        if (!cell) return `<td class="na">n/a</td>`;
+    const rows = GRID_ASSETS.map(([a, label]) => {
+      const tds = phases.map(shown => {
+        const cell = heatCell(cells, r, shown, a);
+        if (!cell) return `<td class="na ${mark(shown)}">n/a</td>`;
         const col = cell.lo90 > 0 ? "h-pos" : cell.hi90 < 0 ? "h-neg" : "h-grey";
         const dir = cell.diff >= 0 ? "more" : "less", ab = F.mo(Math.abs(cell.diff));
         const tip = `In ${shown} months in ${REG[r]}, ${label.toLowerCase()} earned ${ab} a month ${dir} than usual (90% range ${F.range(cell.lo90, cell.hi90)}; ${F.count(cell.n)} months in ${F.count(cell.spells)} separate spells). Colour: green means the range is above zero, red below zero, grey not clear.`;
-        return `<td class="${col}" title="${esc(tip)}">${F.diff(cell.diff)}</td>`;
+        return `<td class="${col} ${mark(shown)}" title="${esc(tip)}">${F.diff(cell.diff)}</td>`;
       }).join("");
-      return `<tr><th class="l">${shown}</th>${tds}</tr>`;
+      return `<tr><th class="l">${label}</th>${tds}</tr>`;
     }).join("");
-    return `<h3 class="heat-h">${REG[r]}</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Phase</th>${assets.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<h3 class="heat-h">${REG[r]}</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Asset</th>${phases.map(p => `<th class="${mark(p)}">${p}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }).join("");
 }
 

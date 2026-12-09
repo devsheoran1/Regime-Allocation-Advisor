@@ -158,11 +158,22 @@ def main():
         # explorer click, Today slider and phase-explorer text must also be free of internal labels
         page.goto(f"{base}#research", wait_until="load")
         page.wait_for_selector(".quad", timeout=15000)
-        page.click('[data-ph="Peak"]')
-        page.wait_for_timeout(300)
-        t = page.inner_text(".explorer")
+        page.click('.quad[data-v="Peak"]')
+        page.wait_for_timeout(500)
+        t = page.inner_text(".evidence")
         if FORBIDDEN.search(t) or re.search(r"\b[A-Z]{2,}_[A-Z]\b", t):
-            fails.append(f"research explorer: internal label on screen: {t[:80]!r}")
+            fails.append(f"research evidence: internal label on screen: {t[:80]!r}")
+        if len(page.query_selector_all(".strip .card")) != 3 or not page.query_selector_all("td.ph-on"):
+            fails.append("research: choosing a phase did not fill the strip and mark its column")
+        for w, h in SIZES:
+            page.set_viewport_size({"width": w, "height": h})
+            page.wait_for_timeout(300)
+            if page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") > 2:
+                fails.append(f"research with a phase {w}x{h}: horizontal scroll")
+            layout = page.evaluate(LAYOUT_JS)
+            if layout:
+                fails.append(f"research with a phase {w}x{h}: layout: {layout[:6]}")
+            page.screenshot(path=str(SHOTS / f"research_phase_{w}x{h}.png"), full_page=True)
         page.goto(f"{base}#today?r=IN", wait_until="load")
         page.wait_for_selector("#mslider", timeout=15000)
         page.evaluate("const s=document.getElementById('mslider'); s.value=0; s.dispatchEvent(new Event('input'))")
