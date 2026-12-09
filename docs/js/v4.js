@@ -250,7 +250,7 @@ function explorerHTML(cells) {
   const sel = QUAD_POS.find(q => q[0] === PHASE_SEL);
   if (sel) {
     const rows = REGIONSEQ().map(r => {
-      const cs = cells.filter(c => c.region === r && c.phase === sel[1] && c.asset !== "CASHRISK" && c.diff != null);
+      const cs = cells.filter(c => c.asset === (r === "IN" ? "BD_L" : "BD_M") || ["EQ", "COMM", "GOLD", "ALT"].includes(c.asset)).filter(c => c.region === r && c.phase === sel[1] && c.diff != null);
       if (!cs.length) return `<div class="frow"><span class="cn">${REG[r]}</span><span class="muted">no result</span></div>`;
       const b = cs.reduce((m, c) => (c.diff > m.diff ? c : m));
       const nm = { EQ: "Home equity", BD_M: "Government bonds", BD_L: "Government bonds", COMM: "Commodities", GOLD: "Gold", ALT: "Global alternatives (unhedged)" }[b.asset] || b.asset;
