@@ -39,6 +39,7 @@ window.F = (() => {
     rate: x => ok(x) ? out(num(x, 2, false) + "%") : NA,                      // yields and policy rates, 2 decimals
     price: x => ok(x) ? out(Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("en-US") : num(x, 2, false)) : NA,
     fx: (x, d) => ok(x) ? out(num(x, d, false)) : NA,
+    mo: x => ok(x) ? out(num(x, 2, false) + "%") : NA,                      // an unsigned monthly difference, 2 decimals
     ratio: x => ok(x) ? out(num(x, 2, false)) : NA,          // Sharpe, correlations, skew
     diff: x => ok(x) ? out(num(x, 2, true)) : NA,            // Sharpe differences
     brier: x => ok(x) ? out(num(x, 3, true)) : NA,           // Brier differences are small

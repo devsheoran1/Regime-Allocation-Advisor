@@ -167,3 +167,16 @@ table.lefty th,table.lefty td{text-align:left!important;white-space:normal!impor
 .gyears b{font-size:11px;font-weight:400;color:var(--ink3);text-align:left;white-space:nowrap;overflow:visible}
 tr.basel td{border-top:2px solid var(--edge);font-style:italic}
 @media (max-width:760px){.grow,.gaxis{grid-template-columns:1fr;gap:4px}.gblocks i{height:20px}}
+
+/* Research */
+.filters .seg button:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+.heat-sub{font-size:20px;font-weight:600;line-height:1.4;max-width:900px;margin:8px 0 8px}
+.heat-h{margin-top:32px}
+.heat-h+.scroll{margin-bottom:32px}
+.tl-track .from{position:absolute;left:4px;top:-1px;font-size:11px;color:var(--ink3);background:var(--card);padding:0 4px;border-radius:4px}
+
+.explorer{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:32px;align-items:start}
+.quadgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad{height:84px;border-radius:12px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:15px}
+.quad.on{background:var(--tint);border-color:var(--accent)}
+@media (max-width:760px){.explorer{grid-template-columns:1fr}}
