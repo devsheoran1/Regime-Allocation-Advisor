@@ -1,6 +1,6 @@
-# Does the Investment Clock Travel?
+# Regime Allocation Advisor
 
-**Growth, inflation and machine learning in tactical asset allocation for US, European and Indian investors**
+**Does the Investment Clock Travel? Growth, inflation and machine learning in tactical asset allocation for US, European and Indian investors**
 
 Dev Sheoran · IE Business School, Master in Finance · AI for Finance capstone (Prof. Josep Gisbert), Type A
 

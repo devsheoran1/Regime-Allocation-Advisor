@@ -1,4 +1,4 @@
-# 60-second demo (defense), dashboard v4
+# Regime Allocation Advisor: 60-second demo (defense)
 
 Open https://devsheoran1.github.io/Regime-Allocation-Advisor/ (or run locally: cd docs && python3 -m http.server 8765, then open http://localhost:8765).
 If anything fails, show the screenshots in `outputs/v3/figures/dashboard_v4_*.png`.
