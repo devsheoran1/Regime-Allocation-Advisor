@@ -181,19 +181,28 @@ if not ref_key:
     fails.append("no References heading")
     print("  no 'References' heading found")
 ref_list = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", p.strip()) for p in re.split(r"\n\s*\n|\n(?=[-*] |\d+\. )", S.get(ref_key, ""))]
-ref_list = [p for p in ref_list if re.match(r"^[A-Z][^*]*\(\d{4}\)", p)]
+# a person is "Surname, I."; anything else is an organisation, which may have no year
+PERSON = r"^([^,(*]+), (?:[A-Z]\.)"
+ref_list = [p for p in ref_list if re.match(r"^[A-Z][^*]*\(\d{4}\)|^[A-Z][^*(]*\. \*", p)]
 cite_text = abstract + "\n" + "\n".join(body.values())
 ref_keys = []
 for r in ref_list:
-    sur = re.match(r"^([^,]+),", r).group(1).strip()
-    yr = re.search(r"\((\d{4})\)", r).group(1)
-    ref_keys.append((sur, yr))
-    if not any(sur in l and f"({yr})" in l for l in ok_rows):
-        fails.append(f"reference not ✅ in REFERENCES.md: {sur} {yr}")
-        print(f"  NOT ✅: {sur} ({yr})")
-    if not re.search(re.escape(sur) + r"[^()]{0,80}?\(?" + yr, cite_text):
-        fails.append(f"reference never cited: {sur} {yr}")
-        print(f"  not cited in text: {sur} ({yr})")
+    person = re.match(PERSON, r)
+    sur = (person.group(1) if person else re.split(r" \(\d{4}\)|\. ", r)[0]).strip()
+    found = None if r.startswith(sur + ". *") else re.search(r"\((\d{4})\)", r)
+    yr = found.group(1) if found else ""
+    names = [sur]
+    if not person and sur.endswith((" Associates", " Team")):     # "Bridgewater (2012)", "Fidelity's ..."
+        names.append(sur.split()[0])
+    ref_keys += [(n, yr) for n in names]
+    label = f"{sur} ({yr})" if yr else sur
+    if not any(sur in l and (not yr or f"({yr})" in l) for l in ok_rows):
+        fails.append(f"reference not ✅ in REFERENCES.md: {label}")
+        print(f"  NOT ✅: {label}")
+    tail = r"[^()]{0,80}?\(?" + yr if yr else r"\b"
+    if not any(re.search(re.escape(n) + tail, cite_text) for n in names):
+        fails.append(f"reference never cited: {label}")
+        print(f"  not cited in text: {label}")
 for mt in re.finditer(r"\((\d{4})\)|, (\d{4})[);]", cite_text):
     yr = mt.group(1) or mt.group(2)
     before = cite_text[max(0, mt.start() - 90):mt.start()]
