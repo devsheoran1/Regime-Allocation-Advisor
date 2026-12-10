@@ -221,7 +221,7 @@ def build():
         "holding_month_label": month_label(today["holding_month"]),
         "backtest_start": month_label(strat["months"][0]),
         "backtest_end": month_label(last),
-        "repo_url": "REPO_URL",
+        "repo_url": "https://github.com/devsheoran1/Regime-Allocation-Advisor",
         "profiles": PROFILES,
         "built_from": "outputs/v2 (v2.1 freeze a894a95)",
     }

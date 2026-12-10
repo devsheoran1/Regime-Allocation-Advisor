@@ -4,7 +4,7 @@
  "holding_month_label": "Dec 2026",
  "backtest_start": "Jan 2006",
  "backtest_end": "Nov 2026",
- "repo_url": "REPO_URL",
+ "repo_url": "https://github.com/devsheoran1/Regime-Allocation-Advisor",
  "profiles": {
   "Conservative": {
    "sigma": 7,

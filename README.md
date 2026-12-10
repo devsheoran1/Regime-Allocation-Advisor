@@ -1,198 +1,152 @@
-# Regime-Aware Volatility Targeting for Multi-Asset Portfolios
+# Does the Investment Clock Travel?
 
-AI for Finance capstone (Type A), IE Business School, Prof. Josep Gisbert. Author: Dev Sheoran.
+**Growth, inflation and machine learning in tactical asset allocation for US, European and Indian investors**
 
-**Question.** Can machine-learning volatility forecasts and a market-regime model improve a
-volatility-targeted, risk-parity portfolio of nine asset classes, net of costs, against
-60/40, 1/N, plain risk parity and RiskMetrics (EWMA) volatility targeting?
+Dev Sheoran · IE Business School, Master in Finance · AI for Finance capstone (Prof. Josep Gisbert), Type A
 
-## Reproduce everything
+[**Live dashboard**](https://devsheoran1.github.io/Regime-Allocation-Advisor/) · [60-second demo path](docs/DEMO.md) · [Research log](research/DECISIONS.md)
 
+![Dashboard home page](outputs/v3/figures/dashboard_v4_home_1440.png)
+
+---
+
+## The question
+
+Advisers tilt portfolios toward whatever asset should do best in the current phase of the economy. The maps they use, the Merrill Lynch **Investment Clock**, Bridgewater's **All Weather** and the **Fidelity business cycle**, were built mostly on US data. This project tests them for three home investors, in their own currency, over 251 months (January 2006 to November 2026):
+
+| | United States | Euro area | India |
+|---|---|---|---|
+| Currency | USD | EUR | INR |
+| Equity | MSCI USA | MSCI Europe | MSCI India |
+| Government bonds | US Treasuries | German Bunds (2, 5, 10y) | Nifty 10y G-Sec |
+| Global sleeves (unhedged) | commodities, gold, global alternatives | same, in EUR | same, in INR |
+
+It asks three things:
+
+1. **Economic validity:** do the frameworks' claims about asset classes hold in each market?
+2. **Predictive validity:** can machine learning read the phase and rank asset classes better than the frameworks' own rules?
+3. **Economic value:** does better prediction leave an investor better off, after costs and inside the limits of an investment policy statement (IPS)?
+
+## What the data says
+
+| Question | Result (90% block-bootstrap intervals) |
+|---|---|
+| Do the frameworks hold? | Of 69 claim-by-country tests, **9 hold**, 32 point the right way without statistical support, 19 are not supported, 3 fail, 6 have too little data. The Clock's *Peak → cash* call holds in the US (+1.02% a month vs usual, 0.47% to 1.99%) and Europe (+1.24%, 0.51% to 2.48%) and survives without the 2008 and 2020 crises. In India it does not (−0.06%). |
+| Can machine learning rank asset classes? | Ensemble rank information coefficient: **0.079** in the US (Newey-West t 1.74), **−0.008** in Europe, **0.061** in India. It beats 95, 30 and 81 of 100 shuffled-target runs. A ranking by each asset's **historical average** does about as well (0.056, 0.033, 0.049). |
+| Does it pay? | No tactical strategy differs from the base portfolio in Sharpe ratio at the 90% level, and none passes the Deflated Sharpe test over 553 variants. **Perfect knowledge of next month's phase** would add at most **0.29 percentage points a year** of certainty-equivalent return for a Balanced investor. Output-gap cycle rules cut the worst Balanced drawdown by about 10 points in every region. |
+
+In this sample, macro information was worth more for limiting losses than for adding return, and a fixed, diversified mix with gold was hard to beat.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Point-in-time data<br/>3 countries, home currency] --> B[Phase nowcast<br/>growth x inflation surprises]
+    A --> C[Turbulence<br/>Gaussian mixture, VIX twin]
+    B --> D[Framework tests<br/>69 claims, block bootstrap]
+    A --> E[AI engine<br/>ridge, random forest,<br/>gradient boosting, neural net]
+    B --> E
+    C --> E
+    E --> F[Strategies inside IPS bands<br/>base, cycle-based tilt,<br/>AI-guided tilt, benchmarks]
+    B --> F
+    F --> G[Evaluation<br/>CE, Sharpe, drawdown, costs,<br/>placebo, Deflated Sharpe]
+    D --> H[Dashboard<br/>research, economy today,<br/>inside the AI, your plan]
+    G --> H
+```
+
+- **Phases.** Growth and inflation surprises (against survey expectations where they exist, otherwise against trend), standardised on an expanding window of at least 60 months, give the probability of Recovery, Expansion, Peak or Recession each month.
+- **AI engine.** Four models rank five asset classes by next-three-month excess return from 23 inputs, each taken from a published study (output gap, yield-curve slopes, Taylor-rule gap, leading indicator, stock-bond correlation, momentum, carry, volatility, phase probabilities). Walk-forward refits every December, a three-month embargo, tuning inside each training window only, fixed seeds.
+- **Turning forecasts into weights.** Each asset moves from the base portfolio by its IPS band times a score between −1 and +1; cash absorbs the rest; no leverage, no shorting; 10 bp per unit of turnover. The record-checked AI tilt trades only in years when its past 36 months of ranking skill passed a test.
+- **Upper bounds.** Two non-investable strategies that know next month's phase (perfectly, or half the time) measure what any phase forecast could be worth.
+
+## Research integrity
+
+| Control | How |
+|---|---|
+| Pre-registration | Every design was written down and committed before its results existed ([research log](research/DECISIONS.md), [v3 pre-registration](docs/preregistration_v3.md)). |
+| Look-ahead | First-release US macro data (ALFRED vintages), publication lags everywhere, expanding-window scaling, embargo, trades one day after the decision. A perturbation test replaces all data after a cut-off with noise and confirms nothing earlier moves. |
+| Luck | Stationary block bootstrap, Newey-West t-statistics, 100-run shuffled-target placebo, Deflated Sharpe ratio over all 553 variants, a separate |t| ≥ 3 flag. |
+| Simple baselines | Every model faces a simple twin, and the AI ranking is compared with historical-average, momentum-only, macro-only and phase-only baselines. |
+| Reproducibility | A full rerun of the frozen rules reproduces every reported table. |
+
+Frozen versions (never changed after freezing):
+
+| Version | Commit | Content |
+|---|---|---|
+| v1 | `d727a9e` | Global volatility-targeting design |
+| v2 | `823c828` (pre-registration), `a894a95` (freeze) | Regional home investors, rule-based vs AI |
+| v3 | `11e0545` (pre-registration, amended `15f4ee0`), `bddf61a` (freeze) | Framework tests, AI ranking engine, strategies |
+| Dashboard | `b64c250` and later | Display only; never recomputes a result |
+
+## Reproduce it
+
+### Level 0: look at it (no install)
+Open the [live dashboard](https://devsheoran1.github.io/Regime-Allocation-Advisor/), or run it locally:
 ```bash
+cd docs && python3 -m http.server 8765    # then open http://localhost:8765
+```
+
+### Level 1: check the paper's numbers against the frozen results (about a minute)
+```bash
+python3 -m venv .venv && source .venv/bin/activate     # Python 3.13
 pip install -r requirements.txt
-python 01_download_data.py      # once, needs internet: writes data/prices_daily.csv
-python run_all.py               # about 5-10 minutes on a laptop, fully offline
+python paper/check_paper.py <path-to-paper.md>        # every number in the paper must match a frozen table
 ```
 
-Checkpoint 1 data upgrades and audit (needs `FRED_API_KEY` in `.env`; see DECISIONS.md):
+### Level 2: rebuild everything from raw data
+Tested on macOS (Apple M2, 8 cores) with Python 3.13; Linux works the same way. A free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) goes in `.env` as `FRED_API_KEY=...`.
 
 ```bash
-python 04_download_cp1.py       # NSE, ALFRED, AQR, Nareit, Eurostat, ECB, OECD, MSCI, Bundesbank, Cboe, Fed surveys...
-python 05_audit.py              # writes outputs/tables/t0_data_audit.md (spec 2c) and t0a..t0l CSVs
+# 1. Data (needs internet; licensed files are re-downloaded, never committed; check each folder's SHA256.txt)
+python 01_download_data.py && python 02_download_extension.py && python 03_download_more.py
+python 04_download_cp1.py && python 06_download_v2.py && python 08_download_macro.py
+
+# 2. Studies, in this order (add --quick for fewer bootstrap draws)
+python run_all.py --v2 --quick          # regional study; also saves the signals the v3 steps read   (about 15 min)
+python run_all.py --v3 --quick          # phase evidence, features, framework tests                  (about 5 min)
+python run_all.py --v3-engine --quick   # AI engine, strategies, placebo, Deflated Sharpe            (about 15 min)
+
+# 3. Tests
+python -m tests.test_no_lookahead --v3  # look-ahead perturbation test                                (about 10 min)
+
+# 4. Dashboard data
+python docs/build_v4.py && python3 docs/check_v4.py
 ```
+Without `--quick` the runs use the full number of bootstrap draws and placebo runs, as in the paper.
 
-CP2/CP2b study (regime-aware multi-asset allocation for US, Europe and India; see `../CAPSTONE_SPEC.md`):
+## Repository map
 
-```bash
-python run_all.py --quick       # end-to-end check (~6 min cold: Chronos-Bolt forecasts are cached afterwards)
-python run_all.py               # full run (more bootstrap and Monte Carlo draws)
-python -m tests.test_no_lookahead   # perturbs every input after 15 Jun 2016; nothing dated before may move
-```
+| Path | What it holds |
+|---|---|
+| `src/v3_quadrants.py` | Phase × asset evidence and the framework verdicts |
+| `src/v3_features.py` | The 23 real-time inputs and their source studies |
+| `src/v3_engine.py`, `src/v3_strategies.py`, `src/v3_study.py` | Models, safety check, strategies, evaluation |
+| `src/v3_baselines.py`, `src/v3_permanent.py`, `src/v3_vix.py` | Extra checks run after the freeze (labelled exploratory) |
+| `src/v3_tests.py`, `src/v3_cards.py`, `src/v3_names.py` | Research-card tests, card data, public names |
+| `outputs/v3/tables/` | Every result table of the current study |
+| `docs/` | The dashboard (static site, GitHub Pages) and its build and check scripts |
+| `paper/` | Scripts that build the paper and check every number in it against the frozen tables (the paper itself is submitted separately) |
+| `research/` | Research log (every design decision, dated), verified references, fact sheet |
+| `tests/` | Look-ahead and validator tests |
 
-`run_all.py --with-cp0` also re-runs the original CP0 study (tables t1-t8, figures f1-f6).
-`run_all.py --quick` uses fewer bootstrap draws for a fast check. Every table and figure
-in the paper is written to `outputs/tables` and `outputs/figures`. Check the data snapshot
-against `data/SHA256.txt`: Yahoo Finance revises history, so a new download can differ slightly.
+<details>
+<summary>Earlier versions (v1 and v2), kept for reproducibility</summary>
 
-## Structure
+`src/` without the `v3_` prefix holds the v1 and v2 code (`run_all.py`, `run_all.py --v2`); their tables are in `outputs/tables/` and `outputs/v2/tables/`. The older dashboard pages and scripts (`docs/js/app.js`, `docs/js/explore.js`, `docs/build_data.py`, `docs/check_site.py`) belong to v2 and are no longer used by the site.
+</details>
 
-| Path | What it does |
-| --- | --- |
-| `01_download_data.py` | Downloads the daily price snapshot (Yahoo Finance via yfinance) |
-| `run_all.py` | Runs the whole study and writes every table and figure |
-| `src/config.py` | Every setting: universe, horizon, embargo, target vol, costs, lags |
-| `src/data.py` | Returns, risk-free rate, state variables; no backfilling |
-| `src/features.py` | HAR-type features and the 21-day-ahead volatility target |
-| `src/regimes.py` | Walk-forward two-component Gaussian mixture (calm vs turbulent) |
-| `src/lstm.py` | LSTM volatility forecaster (PyTorch, optional) |
-| `src/volmodels.py` | EWMA, HAR, gradient-boosting and LSTM forecasts, walk-forward with embargo and inner tuning |
-| `src/portfolio.py` | Equal-risk-contribution weights, vol targeting, regime correlations, daily backtest |
-| `src/evaluation.py` | Performance metrics, QLIKE, Diebold-Mariano, block-bootstrap Sharpe tests |
-| `02_download_extension.py`, `03_download_more.py` | Extension downloads (Europe, India, FX, macro, factors; more assets, ISM, forecasts, Chronos weights) into `data/extension/` and `data/more/` |
-| `08_download_macro.py` | Public series for the dashboard macro table into `data/macro_snapshot/` (display only) |
-| `04_download_cp1.py` | Checkpoint 1 downloads; one folder per provider under `data/`, each with `SHA256.txt` and `download_log.txt` |
-| `05_audit.py` | Data audit (coverage, gaps, stale prices, outliers, cross-source reconciliation, price vs total return) |
-| `src/sources.py` | Parsers for every raw file (read-only) |
-| `src/audit.py` | The audit checks |
-| `data/processed/` | Derived tables rebuilt by code: `macro_catalog.csv` (publication lags), `weo_forecasts.csv` |
-| `src/bundle.py` | CP2 raw-data bundle (daily, monthly, point-in-time macro, ALFRED vintages) and the look-ahead perturbation |
-| `src/universe.py` | Buckets and sub-assets (D24), monthly holding returns, weekly risk proxies (D18), decision dates (D25) |
-| `src/macro.py` | First-release US macro, growth x inflation surprise quadrants with probabilities, survey rule (D19, D20, D27) |
-| `src/signals.py` | Technical signals per bucket; filtered GMM regimes per region and their twins (D28) |
-| `src/models.py` | P(bucket beats cash): twins, logistic, GBM; vol: EWMA, HAR, GBM, Chronos-Bolt; the ML gate (D22, D29, D30) |
-| `src/engine.py` | Investor profiles, VT on the risky sleeve, high-VIX rule, ablation ladders, benchmarks, monthly backtest (D31, D32) |
-| `src/lab.py` | Allocation Lab grid (53,130 mixes), bootstrap tools, Monte Carlo helpers |
-| `src/guardrails.py` | Research guardrails (spec 8) and the Deflated Sharpe ratio |
-| `src/study.py` | Runs CP2/CP2b and writes tables t10-t19, figures f10-f20, `outputs/dashboard/*.json` |
-| `src/figures.py`, `src/dashboard.py` | Paper figures; dashboard data |
-| `src/baseline.py` | Monthly returns of the original strategy (baseline_v1), cached in `outputs/baseline_v1/returns_daily.csv` |
-| `tests/test_no_lookahead.py` | Look-ahead unit test for every feature, model and weight |
-| `outputs/baseline_v1/` | Original results (untouched code and data, commit `6fc36e9`), kept for comparison |
+## Data and licensing
 
-## Paper table and figure map
+Public sources: FRED and ALFRED (Federal Reserve Bank of St. Louis), Philadelphia Fed and ECB surveys of professional forecasters, OECD, Eurostat, ECB, European Commission, Deutsche Bundesbank, IMF, BIS, Ken French Data Library, Yahoo Finance. Licensed sources, **not redistributed** (re-download with the scripts above and compare with the committed `SHA256.txt`): MSCI, NSE Indices, FTSE Nareit, AQR Data Library ("AQR Capital Management, LLC"), Cboe, STOXX. The dashboard publishes only derived figures.
 
-| Paper item | Output file |
-| --- | --- |
-| Table 1 Data | `t1_data` |
-| Table 2 Regimes | `t2a_regime_bic`, `t2b_regime_refits`, `t2c_regime_outofsample` |
-| Table 3 Volatility forecasts | `t3a_vol_accuracy`, `t3b_diebold_mariano`, `t3c_qlike_by_asset`, `t3d_gbm_tuning` |
-| Table 4 Portfolio performance | `t4_performance` |
-| Table 5 Significance | `t5_sharpe_significance`, `t5b_economic_value` |
-| Table 6 Sub-periods, tails, regimes | `t6a_subperiods`, `t6b_tail_months`, `t6c_by_regime` |
-| Table 7 Robustness | `t7a_robustness_sharpe`, `t7b_breakeven`, `t7c_etf_universe` |
-| Figures 1-6 | `outputs/figures/f1_...png` to `f6_...png` |
-| CP2: quadrants, regimes | `t10a_quadrants`, `t10b_quadrant_excess_returns`, `t11a_regime_signals`, `t11b_regime_vs_nber`, `t11c_gmm_refits` |
-| CP2: probabilities | `t12a_probability_accuracy`, `t12b_brier_by_bucket`, `t12c_probability_gate`, `t12d_reliability` |
-| CP2: volatility | `t13a_vol_accuracy_weekly`, `t13b_vol_diebold_mariano`, `t13c_vol_gate`, `t13d_vol_accuracy_daily_nonsmoothed`, `t13e_chronos_clean_window`, `t13f_vol_qlike_by_series` |
-| CP2: ML gate | `t14_ml_gate_summary` |
-| CP2b: portfolios | `t15a_headline`, `t15b_ablation_ladder`, `t15c_sharpe_bootstrap`, `t15d_all_strategies`, `t15e_vt_scaling_factor` |
-| CP2b: robustness | `t16a_robustness`, `t16b_subperiod_total_returns` |
-| CP2b: Allocation Lab | `t17a`-`t17h` |
-| CP2b: Monte Carlo | `t18a_monte_carlo`, `t18b_mc_calibration` |
-| CP2b: guardrails, DSR | `t19a_guardrail_fire_table`, `t19b_guardrails_monthly`, `t19c_deflated_sharpe`, `t19d_does_our_data_agree`, `trials_log` |
-| Figures 10-20 | `outputs/figures/f10_...png` to `f20_...png` |
-| Annex: data audit | `t0_data_audit.md` (+ `t0a`...`t0l` CSVs) |
+## Limitations
 
-## v2: regional home investors, human vs AI (DECISIONS D35-D50)
+Three or four full cycles in 20 years; euro-area and Indian macro data are revised values (with publication lags); Indian growth data are stale from mid-2025; the European bond sleeve is German; the alternatives sleeve is a US fund exposure in every currency; cash is not ranked by the AI; across three designs 553 variants were run, which the Deflated Sharpe ratio accounts for. The most valuable next step is a US-only test from the 1960s, which would cover about eight cycles.
 
-Question: can AI identify market regimes from each region's own data and allocate better than a human
-analyst following Lumholdt's four phases, for US, European and Indian investors at four IPS risk
-profiles, versus buy-and-hold and standard benchmarks? The v1 global design above is kept unchanged
-(commit d727a9e) and reported as "v1, global design (robustness)".
+## Use of generative AI
 
-```bash
-python 06_download_v2.py            # VFISX, ARBFX, CVSIX, Bund 2y/5y, VSTOXX, NSE G-Sec tenors, Ken French, IIMA, Nifty sectors
-python run_all.py --v2              # v2 incl. Tier 2, about 15 minutes (placebo, v1 rebuild); --quick: 200 draws
-python -m tests.test_badges         # hand-computed check of the re-derived tilt-edge badge (T14)
-python -m tests.test_no_lookahead --v2   # every v2 signal, SAA review and weight dated <= 15 Jun 2016
-python -m tests.test_own_days       # D52: one holiday NaN must not blank a 21-day rolling input
-python 07_rerun_v2_fix.py           # targeted v2 rerun after the D52 fix (reuses the cache) + t49_fix_impact.md
-```
+Claude (Anthropic), through Claude Code, wrote and ran the data pipeline, models, backtests, tests and dashboard under research designs and decisions set and logged by the author, checked citations and helped draft the paper, which the author revised. Gemini (Google) writes the display-only market brief on the dashboard, with web sources and a validator that checks every number it uses; it never enters data, signals, weights or results. The author checked every reported number against the frozen outputs.
 
-| Path | What it does |
-| --- | --- |
-| `src/v2_data.py` | v2 raw parsers, the T1 audit (t30), `load_bundle_v2`, `V2Universe` (home-currency returns per region) |
-| `src/v2_signals.py` | Regional GMMs on own data, Lumholdt phases and S1 scores, AI return models and S2 scores, ML vol per region, H1 target, Markov switching |
-| `src/v2_engine.py` | Profiles (D39), SAA reviews (D40), tactical rules and risk check (D41), benchmarks, toggles (D42) |
-| `src/v2_study.py` | Tasks T1-T9: tables t30-t43, dashboard JSON, `paper_numbers_v2.json` |
-| `src/v2_figures.py` | Figures f30-f34 |
-| `src/v2_ci_levels.py` | t50: 95% and 99% intervals from the same bootstrap draws as the 90% tests (D58) |
-| `src/v2_tier2.py` | Tier 2 (T10-T14): alternatives, factors/sectors, regional lab, placebo, EWMA robustness, v1 badge fixes, H1 CIs |
+---
 
-| Output | Content |
-| --- | --- |
-| `outputs/v2/tables/t30*` | New data audit |
-| `t31`-`t33` | Regimes and phases per region, asset statistics by state, cross-region regime agreement and correlations |
-| `t34*` | H1: turbulence and equity-sign forecasts (human phase vs GMM vs Markov), gate logs |
-| `t35*`-`t39` | Backtest headline, costs/REIT robustness, SAA reviews, bootstrap differences, subperiods, by regime/phase, Deflated Sharpe (`trials_log_v2`) |
-| `t40`, `t41`, `t42*`, `t43` | Duration by state, real-asset toggles, forward Monte Carlo and calibration, ADF |
-| `t34e`, `t44*`-`t48*` | H1 bootstrap CIs; alternatives lab; factors and sectors by regime; regional Allocation Lab; placebo; EWMA lambda robustness and v1 badge fixes |
-| `outputs/v2/figures/f30`-`f34` | Regime timelines, correlation heatmaps, cross-region P_turb, cumulative returns, CE difference S2-S1 |
-| `outputs/v2/dashboard/` | regimes, strategies, correlations, montecarlo, today, toggles, lab_US/EU/IN (JSON, each < 5 MB; schema in its README) |
-| `t50*` | Confidence-level robustness (D58) |
-| `paper/build_paper.py`, `paper/check_paper.py` | Paper build and checks |
-| `t49_fix_impact.md` | Internal: before/after of the D52 holiday fix (not a paper table) |
-| `outputs/v2/paper_numbers_v2.json` | Every number the paper quotes, with its source table, row and column |
-
-## v3: AI engine, quadrant evidence, research cards (DECISIONS D67-D88)
-
-```bash
-python run_all.py --v2 --quick          # first: v3 reads the v2 cache (outputs/v2/cache, not in git)
-python run_all.py --v3 --quick          # quadrant evidence, features, card tests (t60-t62, t66-t69); --quick: 200 draws
-python run_all.py --v3-engine --quick   # AI engine, strategies, decision power, placebo (t63-t65, t70-t73); --quick: 10 placebo runs
-python -m src.v3_baselines              # exploratory (t82); also src.v3_permanent (t83) and src.v3_vix (t85, t86)
-python -m tests.test_no_lookahead --v3  # look-ahead test for the v3 features, models and weights
-```
-
-| Path | What it does |
-| --- | --- |
-| `src/v3_quadrants.py` | Phase x asset evidence per country (t60, t61) |
-| `src/v3_features.py` | 23 real-time features (t62) |
-| `src/v3_tests.py`, `src/v3_cards.py` | Research-card tests (t66-t69) and `docs/data/research_cards.json` |
-| `src/v3_engine.py`, `src/v3_strategies.py`, `src/v3_study.py` | Models, safety gate, strategies, tables t63-t73 |
-| `src/v3_names.py` | Public names used on the site |
-| `src/v3_baselines.py`, `v3_permanent.py`, `v3_vix.py` | Extra checks added after the freeze (t81-t86); exploratory |
-| `outputs/v3/tables/` | All v3 tables (frozen at commit bddf61a; t80-t86 added later) |
-
-## Dashboard v4 (GitHub Pages)
-
-Static site in `docs/` over the frozen v3 outputs. `python docs/build_v4.py` writes `docs/data/v4/*.json`;
-`.venv/bin/python docs/market_snapshot.py` refreshes the market tiles and `.venv/bin/python docs/make_brief.py` writes the AI market brief (needs a Gemini key with web-search quota; the box stays hidden without one);
-`python3 docs/check_v4.py` runs the headless check and writes screenshots to `outputs/v3/figures/check_v4/` (and the demo fallbacks `outputs/v3/figures/dashboard_v4_*.png`);
-`docs/DEMO.md` is the 60-second click path. Display only: it never recomputes a result.
-
-## Dashboard v3 (older, GitHub Pages)
-
-Static site in `docs/` over the frozen v2.1 outputs (no build step, no model runs). See `docs/README.md`.
-
-```bash
-python run_all.py --dashboard          # copy frozen outputs into docs/data; licensing whitelist + size checks
-python docs/make_commentary.py         # optional Gemini "Today's view" (display only, validated); then --dashboard again
-python -m tests.test_commentary_validator
-python docs/check_site.py              # headless check + screenshots outputs/v2/figures/dashboard_v3_*.png
-cd docs && python -m http.server 8765  # view locally
-```
-
-## Leakage controls
-
-- Walk-forward only: models refitted each January on an expanding window, never on later data.
-- 21-day embargo: a training row is used only once its forecast window has fully closed.
-- Hyper-parameters chosen on the last two years of each training window, never on test data.
-- Scalers and mixtures fitted on the training window only; the mixture has no smoothing step.
-- Weights decided at the close of t trade at the close of t+1; costs of 10 bp per unit of turnover.
-- No backfilling of prices; at most three days of forward fill for holiday mismatches.
-
-## Data sources
-
-Yahoo Finance daily adjusted closes: Vanguard index funds (VFINX, VGTSX, VEIEX, VGSIX, VUSTX,
-VFITX, VWESX, VWEHX), gold futures (GC=F), ETFs (SPY, EFA, EEM, VNQ, TLT, IEF, LQD, HYG, GLD),
-and the VIX, 10-year yield and 13-week T-bill indices (^VIX, ^TNX, ^IRX).
-
-Checkpoint 1 sources: NSE Indices (Nifty 50 TRI, Nifty 10y G-Sec), FRED/ALFRED (St. Louis Fed),
-AQR Data Library ("AQR Capital Management, LLC"), FTSE Nareit, Eurostat, ECB (SPF), OECD (CLI),
-Bundesbank (Bund yields), MSCI end-of-day index levels, Cboe (PUT, BXM), Fed H.10 FX, regional Fed
-surveys (Philadelphia, New York, Dallas, Richmond), IMF WEO historical forecasts and IMF IFS (via DBnomics),
-Ken French Data Library. **Licensed files (MSCI, NSE, Nareit, AQR, Cboe) are not committed**: run
-`04_download_cp1.py` and compare with the committed `SHA256.txt` in each folder.
-
-Generative AI (Claude) helped write and debug the code; all design choices and results were checked by the author.
+*Educational research, not investment advice.* · [LinkedIn](https://www.linkedin.com/in/dev-sheoran)
