@@ -2,7 +2,7 @@
 
 Public names used on the site (9 Dec 2026): base portfolio (was strategic mix / buy-and-hold), cycle-based tilt (was Clock rules), AI-guided tilt record-checked / always on (was AI ranking with safety gate / always on). Numbers and table names are unchanged.
 
-Table names are files in `code/outputs/v2/tables/`. S0 = Base portfolio, S1 = Human analyst, S2 = AI model, S3 = Human + AI. Intervals are 90% unless labelled.
+Table names are files in `outputs/v2/tables/`. S0 = Base portfolio, S1 = Human analyst, S2 = AI model, S3 = Human + AI. Intervals are 90% unless labelled.
 
 ## 1. Data and sample
 - Home investors: US (USD), Europe (EUR), India (INR) [D37]
@@ -1049,7 +1049,7 @@ v1 global design, all rows [outputs/tables/t15a_headline]
 | Benchmark    | RP                              | 4.25     | 5.76    | 0.46     | -19.54     | 1.63                    |
 | Benchmark    | baseline_v1 (VT: GBM + regimes) | 6.42     | 10.68   | 0.48     | -27.87     | 1.69                    |
 
-Figures (`code/outputs/v2/figures/`)
+Figures (`outputs/v2/figures/`)
 - dashboard_v3_explore_regimes.png
 - dashboard_v3_landing.png
 - dashboard_v3_mobile_landing.png
@@ -1083,8 +1083,8 @@ Figures (`code/outputs/v2/figures/`)
 - v1 run 5 to 13 minutes; v2 about 15 minutes; look-ahead test about 10 minutes [CHECKPOINTS]
 - Bootstrap: stationary block, mean 12 months, 2,000 resamples [D44, D48k]
 - Monte Carlo: 2,000 paths, 5-year horizon [D45, D47]
-- Commands: python run_all.py; python run_all.py --v2; python -m src.v2_ci_levels; python run_all.py --dashboard; python -m tests.test_no_lookahead [code/README]
-- Licensed raw files not committed; SHA-256 checksums committed [code/.gitignore]
+- Commands: python run_all.py; python run_all.py --v2; python -m src.v2_ci_levels; python run_all.py --dashboard; python -m tests.test_no_lookahead [README]
+- Licensed raw files not committed; SHA-256 checksums committed [.gitignore]
 
 ## 12. Citable references (✅ in REFERENCES.md)
 
@@ -1184,7 +1184,7 @@ Figures (`code/outputs/v2/figures/`)
 
 ## 13. v3 quadrant evidence (CP6b; post-v2 study, pre-registered in commit 11e0545, amended in 15f4ee0)
 
-Table names are files in `code/outputs/v3/tables/`. Full-sample and descriptive only (D69): nothing here is used by a strategy. Generated from the tables by `src/v3_quadrants.py`; 2,000 bootstrap draws, mean block 12 months, seeds 6000 + 100·region + asset [D69d]. Units: percent per month, next-month return minus home cash, home currency. 'Estimate' = the asset's mean in that phase minus its mean over all labelled months (for an axis contrast: mean with the axis up minus mean with it down). Intervals are 90% unless labelled.
+Table names are files in `outputs/v3/tables/`. Full-sample and descriptive only (D69): nothing here is used by a strategy. Generated from the tables by `src/v3_quadrants.py`; 2,000 bootstrap draws, mean block 12 months, seeds 6000 + 100·region + asset [D69d]. Units: percent per month, next-month return minus home cash, home currency. 'Estimate' = the asset's mean in that phase minus its mean over all labelled months (for an axis contrast: mean with the axis up minus mean with it down). Intervals are 90% unless labelled.
 
 - Phase names shown to users: Recovery (Investment Clock: Recovery); Expansion (Investment Clock: Overheat); Peak (Investment Clock: Stagflation); Recession (Investment Clock: Reflation) [D68, `src/v3_names.py`]
 - Window: holding months 2006-01 to 2026-11 (251 months) in every region [D76, t60_quadrant_evidence]
@@ -1449,12 +1449,12 @@ Crisis months [t69_crisis_months]: mean next-month excess return (percent) in th
 
 - Feature set frozen on 9 Dec 2026: 23 features (19 date-level, 4 asset-level) built; CAPE and the real earnings-yield gap dropped because Shiller's public file ends Sep 2023 [t62_features, D80]
 - US Hamilton output gap at selected dates (percent of GDP, real-time): 2006-06 +2.17; 2009-03 −3.67; 2014-06 −1.48; 2020-05 −1.15; 2023-06 +3.27; 2026-10 +0.56 [src/v3_features.py check, not a table]
-- Research cards: 21 (9 Tier A, 12 Tier B) in `code/docs/data/research_cards.json`; 14 results 'holds', 53 'partly', 36 'not supported', 7 'fails', 9 'insufficient'; 21 'pending' until the AI engine runs (CP6d) [research_cards.json]
+- Research cards: 21 (9 Tier A, 12 Tier B) in `docs/data/research_cards.json`; 14 results 'holds', 53 'partly', 36 'not supported', 7 'fails', 9 'insufficient'; 21 'pending' until the AI engine runs (CP6d) [research_cards.json]
 - Citation checks (Crossref, 9 Dec 2026): Hamilton 2018, Ilmanen, Maloney & Ross 2014 (JPM 40(3) 87–99), Cooper & Priestley 2009, Harvey 1988 and 1989, Page & Panariello 2018, Ilmanen 2003 (Journal of Fixed Income 13(2), 55–66), Biswas 2014, Taylor 1993, Chua, Kritzman & Page 2009, Asness, Frazzini & Pedersen 2012, Anderson, Bianchi & Goldberg 2012, Campbell & Shiller 1998, Asness 2003, Rouwenhorst 1998, Conover et al. 2008, Laubach & Williams 2003, Sheikh & Sun 2012 (Journal of Investing 21(3), 36–54, now verified), Harvey, Liu & Zhu 2016, Hou, Xue & Zhang 2020, Brinson et al. 1986 and 1991, Perold & Sharpe 1988, Bodie 1995 [REFERENCES.md #46–67]
 
 ## 14. v3 engine (CP6d; post-v2 study, pre-registered in commit 11e0545, amended in 15f4ee0; results frozen after the look-ahead test passed)
 
-Table names are files in `code/outputs/v3/tables/`; every number is also in `paper_numbers_v3.json` with its table and row. One evaluation window for all strategies: holding months Jan 2006 to Nov 2026 (D76), home currency, net of 10 bp per unit of turnover. The Balanced profile is the headline; the other profiles are in t70. Intervals are 90% (95 and 99% not computed, D83d).
+Table names are files in `outputs/v3/tables/`; every number is also in `paper_numbers_v3.json` with its table and row. One evaluation window for all strategies: holding months Jan 2006 to Nov 2026 (D76), home currency, net of 10 bp per unit of turnover. The Balanced profile is the headline; the other profiles are in t70. Intervals are 90% (95 and 99% not computed, D83d).
 
 - Models: ridge, gradient boosting, random forest and MLP (Tier B built), each on 3-month cross-asset ranking; primary = equal-weight ensemble of the four (D72a). Inner walk-forward CV at each December refit, fixed seeds [t63_tuning_log].
 - Rank IC, 3-month, 249 months (India 213) [t64a_ic_by_model]: US ensemble 0.079 (NW t 1.74); Europe ensemble −0.008 (t −0.19); India ensemble 0.061 (t 1.27). No model reaches |t| ≥ 3 in any region.
@@ -1529,7 +1529,7 @@ Table names are files in `code/outputs/v3/tables/`; every number is also in `pap
 
 ## 15. Part B extra checks (exploratory, after the v3 freeze; decided in D87 and D88; frozen numbers unchanged)
 
-Table names are files in `code/outputs/v3/tables/`. Outputs t81 to t86 are new files; no frozen table was touched.
+Table names are files in `outputs/v3/tables/`. Outputs t81 to t86 are new files; no frozen table was touched.
 
 ### 15a. Point-in-time audit [t81_pit_audit]
 - United States: GDP, prices, payrolls, unemployment, industrial output and the activity index use the first release from the vintage archive. Other US series are latest values with publication lags applied.

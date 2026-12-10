@@ -56,4 +56,4 @@ FAIL  IMF WEO historical forecasts  HTTP Error 403: Forbidden
 FAIL  ecb_spf_hicp_1y              HTTP Error 404: Not Found
 FAIL  ecb_spf_gdp_1y               HTTP Error 404: Not Found
 OK    Philly Fed SPF medians       543 KB
-OK    Chronos-Bolt small weights   saved to /Users/dev/Desktop/IE - Masters/AI FOR FINANCE/Capstone/code/models/chronos-bolt-small
+OK    Chronos-Bolt small weights   saved to models/chronos-bolt-small

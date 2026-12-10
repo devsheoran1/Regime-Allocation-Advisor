@@ -1,6 +1,6 @@
 # 60-second demo (defense), dashboard v4
 
-Start the site before the slot: `cd docs && python3 -m http.server 8765`, open http://localhost:8765.
+Open https://devsheoran1.github.io/Regime-Allocation-Advisor/ (or run locally: cd docs && python3 -m http.server 8765, then open http://localhost:8765).
 If anything fails, show the screenshots in `outputs/v3/figures/dashboard_v4_*.png`.
 
 | # | Click | Say (one sentence) | Fallback screenshot |

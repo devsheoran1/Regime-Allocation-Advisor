@@ -186,8 +186,8 @@ except Exception as e:  # noqa: BLE001
 try:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub"], check=True)
     from huggingface_hub import snapshot_download
-    p = snapshot_download("amazon/chronos-bolt-small", local_dir=str(ROOT / "models" / "chronos-bolt-small"))
-    log.append(f"OK    Chronos-Bolt small weights   saved to {p}")
+    snapshot_download("amazon/chronos-bolt-small", local_dir=str(ROOT / "models" / "chronos-bolt-small"))
+    log.append(f"OK    Chronos-Bolt small weights   saved to models/chronos-bolt-small")
 except Exception as e:  # noqa: BLE001
     log.append(f"FAIL  Chronos weights              {e}")
 

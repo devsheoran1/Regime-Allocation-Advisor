@@ -6,7 +6,7 @@ no build step; Plotly.js (basic bundle) loads from a CDN. It never recomputes a 
 ## Run it locally
 
 ```bash
-cd "/Users/dev/Desktop/IE - Masters/AI FOR FINANCE/Capstone/code/docs"
+cd docs
 ```
 
 ```bash
