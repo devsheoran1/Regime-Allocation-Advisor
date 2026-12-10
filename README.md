@@ -87,7 +87,9 @@ cd docs && python3 -m http.server 8765    # then open http://localhost:8765
 ```
 
 ### Level 1: check the paper's numbers against the frozen results (about a minute)
-Fastest: on the repo page click Code → Codespaces → Create codespace, then run the two lines below in its terminal.
+Fastest: Code → Codespaces → Create codespace (Python 3.13 and packages install automatically). Upload the paper (submitted on Blackboard) as `paper.md`, then run `python paper/check_paper.py paper.md`.
+
+Or run it locally:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate     # Python 3.13
 pip install -r requirements.txt
