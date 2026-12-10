@@ -91,6 +91,13 @@ Cite **only** this list. Status: ✅ = journal, volume and pages confirmed again
 | 66 | Perold, A. & Sharpe, W. (1988). Dynamic strategies for asset allocation. *Financial Analysts Journal* 44(1), 16–27. | Rebalancing rules | ✅ |
 | 67 | Bodie, Z. (1995). On the risk of stocks in the long run. *Financial Analysts Journal* 51(3), 18–22. | Stocks and horizon | ✅ |
 
+## Added 10 Dec 2026 (v3 paper). Checked on the publisher's own page on 10 Dec 2026. These are official releases and a preprint, so there is no volume or page.
+| # | Reference | What we use it for | Status |
+|---|---|---|---|
+| 68 | Eurostat (2026). Euro area annual inflation, flash estimate, November 2026. Released 1 December 2026. | Euro area inflation 3.7% in November (flash, can be revised) | ✅ ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap |
+| 69 | Reserve Bank of India (2026). Monetary Policy Statement, 2026-27: Resolution of the Monetary Policy Committee, December 2 to 4, 2026. | Repo rate raised to 6.00%; CPI 6.1% in October 2026 | ✅ rbi.org.in press release 2026-2027/1638, 4 Dec 2026 |
+| 70 | Lopez-Lira, A., Tang, Y. & Zhu, M. (2025). The memorization problem: Can we trust LLMs' economic forecasts? arXiv:2504.14765. | Language models memorise past economic data | ✅ arXiv abstract page (v2, 15 Dec 2025); preprint, not peer reviewed |
+
 Not verified on 9 Dec (shown as "course reading, Lumholdt Session N", never as a journal citation): Fidelity sector study, Bernanke (2015) blog, Goldman Sachs return-expectations notes, Estrada 2013, Siegel 2022 (book), Pastor & Stambaugh 2012, Dimson et al. 2002 (book), Ibbotson & Kaplan 2000, Ilmanen & Maloney 2015, Asness 2012 (Shiller P/E white paper), Asness 2016, Arnott et al. 2016.
 
 Data sources to cite: FRED/ALFRED (St. Louis Fed), Ken French Data Library, AQR Data Library ("AQR Capital Management, LLC"), Philadelphia Fed SPF, OECD, Eurostat, ECB, NSE Indices, Nareit, Cboe, Yahoo Finance.

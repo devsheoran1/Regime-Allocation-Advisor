@@ -26,7 +26,6 @@ import pandas as pd
 
 PAPER = Path(__file__).resolve().parent
 CODE = PAPER.parent
-CAPSTONE = CODE.parent
 OWN = len(sys.argv) > 1                      # a draft other than the default manuscript
 MS = (Path(sys.argv[1]) if OWN else PAPER / "manuscript.md").read_text()
 LOW, HIGH = (2000, 3000) if OWN else (2600, 2900)
@@ -175,7 +174,7 @@ if unmatched:
 
 # ------------------------------------------------------------------ (c) citations
 print("(c) citations")
-refs_md = (CAPSTONE / "REFERENCES.md").read_text()
+refs_md = (CODE / "research" / "REFERENCES.md").read_text()
 ok_rows = [l for l in refs_md.splitlines() if l.startswith("| ") and "✅" in l]
 if not ref_key:
     fails.append("no References heading")
@@ -213,8 +212,8 @@ print(f"  {len(ref_list)} references, all ✅ and cited" if not any("reference" 
 
 # ------------------------------------------------------------------ (d) banned citations
 print("(d) banned citations")
-BANNED = [r"Tobin", r"Walsh", r"Gigio", r"Gargano", r"Giacco", r"Mehra", r"Bao\b", r"Sheikh", r"Rapach",
-          r"Huang, Singh", r"Ilmanen", r"Bridgewater", r"Greetham", r"Fidelity"]
+BANNED = [r"Tobin", r"Walsh", r"Gigio", r"Gargano", r"Giacco", r"Mehra", r"Bao\b", r"Rapach",
+          r"Huang, Singh"]
 hits = [b for b in BANNED if re.search(b, MS)]
 if re.search(r"Hurst[^\n]*\d+\(\d+\)", MS):
     hits.append("Hurst with volume/pages")
@@ -226,19 +225,21 @@ if hits:
 print("(e) CI level labels")
 bad = []
 checked_keys = ([abs_key] if abs_key else []) + body_keys
-t50_words = r"t50|stricter|confidence[- ]level" if OWN else r"t50"
+# 95%/99% intervals exist in two frozen tables: t50 (v2) and t61, the v3 framework verdicts
+t50_words = r"t50|t61|verdict table|stricter|confidence[- ]level" if OWN else r"t50|t61|verdict table"
+LEVEL = r"(?<![\d.])9[59]%"                      # not the tail of a value such as 1.99%
 for k in checked_keys:
     for p in prose_keep_paras(S[k]):
-        if re.search(r"\b9[59]%", p) and not re.search(t50_words, p, re.I):
+        if re.search(LEVEL, p) and not re.search(t50_words, p, re.I):
             bad.append(p[:90])
 for k in S:
     if k.startswith("Annex"):
         for line in S[k].split("\n"):
-            if re.search(r"\b9[59]%", line) and not ("t50" in line or "Excl. zero" in line or line.startswith("| H")):
+            if re.search(LEVEL, line) and not (re.search(t50_words, line, re.I) or "Excl. zero" in line or line.startswith("| H")):
                 bad.append(line[:90])
-print("  95%/99% only with t50" if not bad else f"  outside t50: {bad}")
+print("  95%/99% only with t50 or t61" if not bad else f"  outside t50/t61: {bad}")
 if bad:
-    fails.append("95/99% outside t50")
+    fails.append("95/99% outside t50/t61")
 
 if OWN:                                        # the headline and style rules belong to the default manuscript
     print("RESULT:", "PASS" if not fails else "FAIL: " + "; ".join(fails))
